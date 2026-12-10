@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+<title>GameZone circular brand mark</title>
+<desc>Geometric circular badge with a clean outlined ring, restrained graphic accents and a custom italic GAMEZONE wordmark. The Z is coral red.</desc>
+<defs>
+  <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#182332"/>
+    <stop offset="0.55" stop-color="#111923"/>
+    <stop offset="1" stop-color="#0B1119"/>
+  </linearGradient>
+  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1C2938"/>
+    <stop offset="1" stop-color="#111A25"/>
+  </linearGradient>
+  <clipPath id="discClip"><circle cx="600" cy="600" r="526"/></clipPath>
+</defs>
+<!-- Transparent canvas outside the circular brand badge -->
+<circle cx="600" cy="600" r="548" fill="#0D131B" stroke="#FF624F" stroke-width="8"/>
+<circle cx="600" cy="600" r="531" fill="url(#disc)" stroke="#667487" stroke-width="2.5"/>
+<g clip-path="url(#discClip)">
+  <!-- Quiet, broad geometric facets add depth without visual noise -->
+  <path d="M60 330 L340 54 L575 54 L250 395 L60 485 Z" fill="#1C2937" opacity=".56"/>
+  <path d="M1140 850 L870 1145 L635 1145 L955 800 L1140 710 Z" fill="#1B2837" opacity=".58"/>
+  <path d="M95 840 L260 675 L310 675 L150 840 Z" fill="#253447" opacity=".45"/>
+  <path d="M1105 360 L945 520 L900 520 L1050 360 Z" fill="#253447" opacity=".42"/>
+  <!-- Thin inner ring and measured accent arcs -->
+  <circle cx="600" cy="600" r="490" fill="none" stroke="#39495B" stroke-width="2" opacity=".9"/>
+  <path d="M222 300 A480 480 0 0 1 428 151" fill="none" stroke="#FF624F" stroke-width="7" stroke-linecap="round"/>
+  <path d="M772 1049 A480 480 0 0 1 978 900" fill="none" stroke="#FF624F" stroke-width="7" stroke-linecap="round"/>
+  <path d="M472 118 A480 480 0 0 1 728 118" fill="none" stroke="#738196" stroke-width="3" opacity=".75"/>
+  <path d="M472 1082 A480 480 0 0 0 728 1082" fill="none" stroke="#738196" stroke-width="3" opacity=".75"/>
+  <!-- Corner slash motifs: repeated with consistent geometry -->
+  <g transform="translate(0,0)">
+    <path d="M820 220 L864 220 L824 275 L780 275 Z" fill="#FF624F"/>
+    <path d="M884 220 L928 220 L888 275 L844 275 Z" fill="#F1F2F0" opacity=".88"/>
+    <path d="M948 220 L992 220 L952 275 L908 275 Z" fill="#53657A"/>
+  </g>
+  <g transform="translate(1200,1200) rotate(180)">
+    <path d="M820 220 L864 220 L824 275 L780 275 Z" fill="#FF624F"/>
+    <path d="M884 220 L928 220 L888 275 L844 275 Z" fill="#F1F2F0" opacity=".88"/>
+    <path d="M948 220 L992 220 L952 275 L908 275 Z" fill="#53657A"/>
+  </g>
+  <!-- Main nameplate: clean cut corners and restrained outline -->
+  <path d="M133 507 L1067 507 L1096 536 L1096 664 L1067 693 L133 693 L104 664 L104 536 Z" fill="url(#band)" stroke="#4A5A6D" stroke-width="3"/>
+  <path d="M136 516 L1064 516" stroke="#94A1B1" stroke-width="2" opacity=".35"/>
+  <path d="M136 684 L1064 684" stroke="#080D13" stroke-width="3" opacity=".9"/>
+  <!-- Small red insets on the nameplate edges -->
+  <path d="M104 548 L104 652 L125 632 L125 568 Z" fill="#FF624F"/>
+  <path d="M1096 548 L1096 652 L1075 632 L1075 568 Z" fill="#FF624F"/>
+  <!-- The only large lettering: crisp, outlined wordmark -->
+  <g transform="translate(150.00,647) scale(0.18765638,-0.18765638)">
+    <path d="M284 -10Q171 -10 107.5 57.0Q44 124 44 252Q44 338 67.5 422.0Q91 506 138.5 574.5Q186 643 259.5 684.0Q333 725 433 725Q488 725 540.5 710.5Q593 696 627 672L557 529Q530 546 497.0 558.0Q464 570 425 570Q373 570 336.0 539.5Q299 509 276.0 461.5Q253 414 242.0 360.5Q231 307 231 262Q231 202 250.5 173.5Q270 145 305 145Q319 145 330.0 146.5Q341 148 356 151L382 272H292L325 418H592L510 32Q458 13 401.0 1.5Q344 -10 284 -10Z" transform="translate(0.00,0)" fill="#F1F2F0"/>
+<path d="M-56 0 277 715H512L545 0H362L363 136H189L136 0ZM255 285H364L365 483Q365 507 365.5 530.5Q366 554 368 578H365Q354 533 336 487Z" transform="translate(609.00,0)" fill="#F1F2F0"/>
+<path d="M6 0 157 714H397L392 242H395L596 714H843L690 0H522L583 288Q600 367 611.5 407.5Q623 448 627 471H624L423 0H258L264 469H260Q255 436 248.5 398.0Q242 360 236.0 326.0Q230 292 226 271L172 0Z" transform="translate(1205.00,0)" fill="#F1F2F0"/>
+<path d="M6 0 157 714H534L501 563H307L284 445H465L430 294H250L222 153H416L382 0Z" transform="translate(2015.00,0)" fill="#F1F2F0"/>
+<path d="M-43 0 -19 118 290 562H81L115 714H549L524 595L212 152H444L410 0Z" transform="translate(2498.00,0)" fill="#FF624F"/>
+<path d="M283 -10Q162 -10 103.0 58.0Q44 126 44 250Q44 317 58.0 384.5Q72 452 101.0 513.0Q130 574 173.0 622.0Q216 670 273.5 697.5Q331 725 403 725Q521 725 579.0 656.0Q637 587 637 466Q637 402 624.0 335.5Q611 269 583.5 207.5Q556 146 514.0 96.5Q472 47 414.5 18.5Q357 -10 283 -10ZM300 145Q333 145 360.5 174.0Q388 203 408.5 250.5Q429 298 440.0 354.0Q451 410 451 465Q451 516 434.0 543.5Q417 571 386 571Q350 571 321.5 540.5Q293 510 272.5 461.0Q252 412 241.0 356.5Q230 301 230 251Q230 195 247.5 170.0Q265 145 300 145Z" transform="translate(2972.00,0)" fill="#F1F2F0"/>
+<path d="M6 0 157 714H366L469 260H472Q474 268 477.5 288.0Q481 308 484.5 334.0Q488 360 491.5 385.0Q495 410 498 427L558 714H723L572 0H362L260 472H257Q255 453 251.0 419.5Q247 386 242.0 350.5Q237 315 231 288L171 0Z" transform="translate(3614.00,0)" fill="#F1F2F0"/>
+<path d="M6 0 157 714H534L501 563H307L284 445H465L430 294H250L222 153H416L382 0Z" transform="translate(4303.00,0)" fill="#F1F2F0"/>
+  </g>
+  <!-- Small descriptor; separate from the wordmark and optically centered -->
+  <g transform="translate(600.00,830) scale(0.01269531,-0.01269531)">
+    <g transform="translate(-10844.00,0)"><path d="M136 0H358V561H681C1000 561 1207 740 1207 1026C1207 1311 1007 1490 688 1490H136ZM358 753V1297H677C869 1297 988 1194 988 1026C988 858 869 753 677 753Z" transform="translate(0.00,0)" fill="#C3CCD7"/>
+<path d="M136 0H1063V195H358V1490H136Z" transform="translate(1371.00,0)" fill="#C3CCD7"/>
+<path d="M16 0H252L388 387H989L1121 0H1362L825 1490H557ZM455 576 548 840C589 963 632 1094 692 1287C751 1094 793 963 834 840L924 576Z" transform="translate(2587.00,0)" fill="#C3CCD7"/>
+<path d="M566 0H786V595L1332 1490H1077L797 1020C755 950 716 881 677 812C638 881 598 950 556 1020L273 1490H16L566 595Z" transform="translate(4071.00,0)" fill="#C3CCD7"/></g>
+<circle cx="-5000.00" cy="300" r="150" fill="#FF624F"/>
+<g transform="translate(-4575.00,0)"><path d="M776 -24C1101 -24 1353 177 1404 494H1179C1132 292 980 179 778 179C484 179 304 407 304 744C304 1083 484 1311 778 1311C981 1311 1134 1197 1178 994H1404C1352 1312 1101 1514 776 1514C364 1514 81 1203 81 744C81 288 365 -24 776 -24Z" transform="translate(0.00,0)" fill="#C3CCD7"/>
+<path d="M136 0H358V564H688C691 564 695 564 698 564L995 0H1245L923 601C1109 668 1222 818 1222 1026C1222 1311 1022 1490 703 1490H136ZM358 753V1298H693C885 1298 1003 1194 1003 1026C1003 858 886 753 694 753Z" transform="translate(1587.00,0)" fill="#C3CCD7"/>
+<path d="M136 0H1138V195H358V663H1080V856H358V1295H1138V1490H136Z" transform="translate(2999.00,0)" fill="#C3CCD7"/>
+<path d="M16 0H252L388 387H989L1121 0H1362L825 1490H557ZM455 576 548 840C589 963 632 1094 692 1287C751 1094 793 963 834 840L924 576Z" transform="translate(4310.00,0)" fill="#C3CCD7"/>
+<path d="M48 1295H523V0H746V1295H1219V1490H48Z" transform="translate(5794.00,0)" fill="#C3CCD7"/>
+<path d="M136 0H1138V195H358V663H1080V856H358V1295H1138V1490H136Z" transform="translate(7166.00,0)" fill="#C3CCD7"/></g>
+<circle cx="4222.00" cy="300" r="150" fill="#FF624F"/>
+<g transform="translate(4647.00,0)"><path d="M136 0H710C1062 0 1239 166 1239 419C1239 631 1103 748 930 772V774C1086 822 1180 927 1180 1098C1180 1337 1000 1490 693 1490H136ZM356 187V665H704C901 665 1013 571 1013 420C1013 268 898 187 696 187ZM356 848V1303H690C859 1303 960 1215 960 1075C960 935 859 848 690 848Z" transform="translate(0.00,0)" fill="#C3CCD7"/>
+<path d="M720 -24C1078 -24 1312 199 1312 510V1490H1091V528C1091 324 950 177 720 177C491 177 350 324 350 528V1490H129V510C129 199 362 -24 720 -24Z" transform="translate(1416.00,0)" fill="#C3CCD7"/>
+<path d="M358 1490H136V0H358Z" transform="translate(2962.00,0)" fill="#C3CCD7"/>
+<path d="M136 0H1063V195H358V1490H136Z" transform="translate(3561.00,0)" fill="#C3CCD7"/>
+<path d="M618 0C1073 0 1339 284 1339 747C1339 1208 1072 1490 633 1490H136V0ZM358 193V1297H619C951 1297 1116 1092 1116 747C1116 400 951 193 604 193Z" transform="translate(4777.00,0)" fill="#C3CCD7"/></g>
+  </g>
+  <path d="M420 856 L535 856 M665 856 L780 856" stroke="#526176" stroke-width="2" opacity=".7"/>
+</g>
+<!-- Precision markers on the outside ring -->
+<path d="M600 52 L600 78 M600 1122 L600 1148 M52 600 L78 600 M1122 600 L1148 600" stroke="#F1F2F0" stroke-width="3" opacity=".7"/>
+</svg>
