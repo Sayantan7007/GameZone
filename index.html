@@ -540,7 +540,6 @@ button,input,select,textarea{font-family:var(--body)}
 .builder-slot-media{height:128px;position:relative;overflow:hidden;background:#EAF1FA}
 .builder-slot-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .25s}
 .builder-slot:hover .builder-slot-media img{transform:scale(1.035)}
-.builder-slot-media::after{content:"REPRESENTATIVE COMPONENT IMAGE";position:absolute;left:10px;bottom:9px;padding:4px 7px;border-radius:4px;background:rgba(16,33,58,.76);color:#fff;font-size:7px;letter-spacing:.1em;font-weight:750}
 .builder-slot-body{padding:14px 15px 15px}
 .builder-slot .slot-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .builder-slot .slot-head>span:first-child{font-size:8px;letter-spacing:.12em;font-weight:800;color:#718098}
@@ -742,23 +741,23 @@ button,input,select,textarea{font-family:var(--body)}
 </div>
 <div class="department-grid">
 <button class="department-card department-parts" type="button" data-department="PC Components">
-<span class="department-index">01 / HARDWARE</span><span class="department-art department-photo"><img src="https://images.pexels.com/photos/28675583/pexels-photo-28675583.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Close-up of computer motherboard connections and components" loading="lazy" decoding="async" title="Close-up of computer motherboard connections and components"></span>
+<span class="department-index">01 / HARDWARE</span><span class="department-art department-photo"><img src="https://images.pexels.com/photos/28675583/pexels-photo-28675583.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Close-up of computer motherboard connections and components" loading="lazy" decoding="async"></span>
 <span class="department-name">PC components</span><span class="department-description">Processors, graphics, memory, storage, power and the parts that bring a system together.</span><span class="department-count">10 CATEGORIES</span><span class="department-arrow">↗</span>
 </button>
 <button class="department-card department-devices" type="button" data-department="Gaming Devices">
-<span class="department-index">02 / DEVICES</span><span class="department-art department-photo"><img src="https://images.pexels.com/photos/30459254/pexels-photo-30459254.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Blue-lit keyboard on a modern gaming laptop" loading="lazy" decoding="async" title="Blue-lit keyboard on a modern gaming laptop"></span>
+<span class="department-index">02 / DEVICES</span><span class="department-art department-photo"><img src="https://images.pexels.com/photos/30459254/pexels-photo-30459254.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Blue-lit keyboard on a modern gaming laptop" loading="lazy" decoding="async"></span>
 <span class="department-name">Gaming & devices</span><span class="department-description">Laptops, phones, tablets, consoles and complete desktop systems.</span><span class="department-count">6 CATEGORIES</span><span class="department-arrow">↗</span>
 </button>
 <button class="department-card department-peripherals" type="button" data-department="Displays & Peripherals">
-<span class="department-index">03 / PLAY</span><span class="department-art department-photo"><img src="https://images.pexels.com/photos/27559482/pexels-photo-27559482.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Photograph of a monitor, keyboard, mouse and controller on a clean desk" loading="lazy" decoding="async" title="Photograph of a monitor, keyboard, mouse and controller on a clean desk"></span>
+<span class="department-index">03 / PLAY</span><span class="department-art department-photo"><img src="https://images.pexels.com/photos/27559482/pexels-photo-27559482.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Monitor, keyboard, mouse and controller on a clean desk" loading="lazy" decoding="async"></span>
 <span class="department-name">Displays & peripherals</span><span class="department-description">Monitors, keyboards, mice, headsets, controllers and ergonomics.</span><span class="department-count">9 CATEGORIES</span><span class="department-arrow">↗</span>
 </button>
 <button class="department-card department-creator" type="button" data-department="Creator & Streaming">
-<span class="department-index">04 / CREATE</span><span class="department-art department-photo"><img src="https://images.pexels.com/photos/34518967/pexels-photo-34518967.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Professional studio and camera equipment" loading="lazy" decoding="async" title="Professional studio and camera equipment"></span>
+<span class="department-index">04 / CREATE</span><span class="department-art department-photo"><img src="https://images.pexels.com/photos/34518967/pexels-photo-34518967.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Professional studio and camera equipment" loading="lazy" decoding="async"></span>
 <span class="department-name">Creator & streaming</span><span class="department-description">Cameras, capture, microphones, control surfaces and studio accessories.</span><span class="department-count">11 CATEGORIES</span><span class="department-arrow">↗</span>
 </button>
 <button class="department-card department-infra" type="button" data-department="Workstations & Infrastructure">
-<span class="department-index">05 / INFRASTRUCTURE</span><span class="department-art department-photo"><img src="https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Photograph of a data-centre server aisle" loading="lazy" decoding="async" title="Photograph of a data-centre server aisle"></span>
+<span class="department-index">05 / INFRASTRUCTURE</span><span class="department-art department-photo"><img src="https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Data-centre server aisle" loading="lazy" decoding="async"></span>
 <span class="department-name">Workstations & infrastructure</span><span class="department-description">Servers, NAS, networking, backup and professional foundations.</span><span class="department-count">7 CATEGORIES</span><span class="department-arrow">↗</span>
 </button>
 </div>
@@ -812,12 +811,9 @@ button,input,select,textarea{font-family:var(--body)}
 <span class="catalogue-count" id="catalogue-count">48 categories</span>
 </div>
 <div class="department-filters" id="department-filters" role="group" aria-label="Filter by department"></div>
-<div class="catalogue-status"><span class="status-marker"></span><p><strong>Category directory is live.</strong> Product-specific listings, pricing and availability are held until model, India SKU, warranty, imagery, compatibility and commercial checks are approved.</p></div>
 <div class="catalogue-results-grid">
 <div class="category-results" id="category-results" aria-live="polite"></div>
-<aside class="category-detail" id="category-detail" aria-live="polite">
-<div class="detail-empty"><span class="detail-ornament">GZ / 01</span><p class="eyebrow">CATEGORY DETAIL</p><h2>Start with a <em>category.</em></h2><p>Select any category to see what it covers and which specifications matter when comparing options.</p></div>
-</aside>
+<aside class="category-detail" id="category-detail" aria-live="polite" hidden></aside>
 </div>
 </div>
 </section>
@@ -960,12 +956,9 @@ const BRAND_ICON_URLS = {
   gamezone:"assets/gamezone-approved-circular.svg"
 };
 function imageMarkup(media, className, loading="lazy") {
-  if (!media) return `<span class="${className} media-fallback" aria-label="Image unavailable"><span>IMAGE</span></span>`;
-  const src=escapeHTML(media.src); const alt=escapeHTML(media.alt || media.purpose || "Representative category photograph");
-  const credit = media.creditText && media.creditUrl
-    ? `<span class="media-credit"><a class="media-credit-source" href="${escapeHTML(media.creditUrl)}" target="_blank" rel="noopener noreferrer" title="Open the original image source">${escapeHTML(media.creditText)}</a>${media.licenseUrl ? `<span aria-hidden="true">·</span><a class="media-credit-license" href="${escapeHTML(media.licenseUrl)}" target="_blank" rel="noopener noreferrer" title="Open the Creative Commons licence">${escapeHTML(media.licenseText || 'Licence')}</a>` : ''}</span>`
-    : '';
-  return `<span class="${className}"><img src="${src}" alt="${alt}" loading="${loading}" decoding="async" referrerpolicy="no-referrer"><span class="media-caption">REPRESENTATIVE IMAGE</span>${credit}</span>`;
+  if (!media) return `<span class="${className} media-fallback" aria-label="Image unavailable"></span>`;
+  const src=escapeHTML(media.src); const alt=escapeHTML(media.alt || media.purpose || "Category image");
+  return `<span class="${className}"><img src="${src}" alt="${alt}" loading="${loading}" decoding="async" referrerpolicy="no-referrer"></span>`;
 }
 function applyDestinationImages() {
   document.querySelectorAll('[data-destination]').forEach(card => {
@@ -1181,7 +1174,7 @@ if (mobile) mobile.hidden = true;
 if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
 if (view === 'catalogue') renderCatalogue();
 if (view === 'digital') renderDigitalCategories();
-window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+window.scrollTo({ top: 0, behavior: 'auto' });
 }
 function setDepartment(department, searchTerm = '') {
 currentDepartment = department || 'All departments';
@@ -1208,25 +1201,44 @@ const searchText = [item.name, item.department, item.scope, item.brands, item.co
 return searchText.includes(q);
 });
 }
+function productProfilesFor(item) {
+  if (item.name === 'Motherboards') return [
+    { tier: 'Value tier', title: 'Compact mATX / DDR5', detail: 'Space-efficient platform with the essentials for a balanced build.', image: CATEGORY_MEDIA.Motherboards },
+    { tier: 'Balanced tier', title: 'ATX / DDR5 gaming board', detail: 'Upgrade-friendly layout with stronger expansion and storage planning.', image: CATEGORY_MEDIA.Processors },
+    { tier: 'Performance tier', title: 'High-I/O ATX platform', detail: 'More connectivity and expansion headroom for demanding builds.', image: CATEGORY_MEDIA['Graphics Cards'] },
+    { tier: 'Creator tier', title: 'Workstation-oriented board', detail: 'Prioritises memory capacity, storage lanes and reliable connectivity.', image: CATEGORY_MEDIA.Motherboards }
+  ];
+  return [
+    { tier: 'Value tier', title: `${item.name} / essential`, detail: item.detailFields || item.scope },
+    { tier: 'Balanced tier', title: `${item.name} / balanced`, detail: item.compareBy || item.scope },
+    { tier: 'Performance tier', title: `${item.name} / enthusiast`, detail: item.scope }
+  ];
+}
+function productDeckMarkup(item) {
+  const profiles = productProfilesFor(item);
+  return `<section class="product-deck" aria-label="${escapeHTML(item.name)} planning options"><div class="product-deck-head"><h3>Browse options</h3><p>Model and price to verify</p></div><div class="product-grid">${profiles.map(profile => `<article class="product-card"><div class="product-card-media">${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="product-card-glyph" aria-hidden="true">${iconFor(item.name)}</span>`}</div><div class="product-card-body"><span class="product-card-kicker">${escapeHTML(profile.tier)}</span><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(profile.detail)}</p><div class="product-card-foot"><span>Planning profile</span><span>Price pending</span></div></div></article>`).join('')}</div></section>`;
+}
 function renderEmptyCategoryDetail() {
 const host = document.getElementById('category-detail');
 if (!host) return;
-host.innerHTML = `<div class="detail-empty"><span class="detail-ornament">GZ / CATEGORY NOTE</span><p class="eyebrow">CATEGORY DETAIL</p><h2>Start with a <em>category.</em></h2><p>Select any category to see what it covers and which specifications matter when comparing options.</p></div>`;
+host.hidden = true;
+host.innerHTML = '';
 }
 function renderCategoryDetail(item) {
 const host = document.getElementById('category-detail');
 if (!host || !item) return;
+host.hidden = false;
 const detailPoints = String(item.compareBy || item.detailFields || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
 const compare = detailPoints.length ? detailPoints : ['Exact model identity', 'Supported configuration', 'Regional availability', 'Warranty and service'];
 const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
 host.innerHTML = `
 <div class="detail-content">
-${imageMarkup(CATEGORY_MEDIA[item.name], 'category-detail-media')}
 <span class="detail-ornament">GZ / CATEGORY NOTE</span>
 <p class="eyebrow">${escapeHTML(displayDepartment)} / ${item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL'}</p>
 <h2>${escapeHTML(item.name)}</h2>
 <p>${escapeHTML(item.scope)}</p>
 <ul class="detail-list">${compare.map(point => `<li>${escapeHTML(point.replace(/\.$/, ''))}</li>`).join('')}</ul>
+${productDeckMarkup(item)}
 <div class="detail-meta"><span>${item.type === 'digital' ? 'Offer validation pending' : 'Product validation pending'}</span><span>Not a live offer</span></div>
 <button class="detail-cta" type="button" data-copy-category="${escapeHTML(item.name)}"><span>＋</span> Copy category brief</button>
 </div>`;
@@ -1247,7 +1259,7 @@ const badge = item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL';
 const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
 return `<button type="button" class="category-card${isSelected ? ' is-selected' : ''}" data-category-name="${escapeHTML(item.name)}" aria-pressed="${isSelected}">
 <span class="category-badge">${badge}</span>
-${imageMarkup(CATEGORY_MEDIA[item.name], 'category-media')}
+<span class="category-card-symbol" aria-hidden="true">${iconFor(item.name)}</span>
 <h3>${escapeHTML(item.name)}</h3>
 <p>${escapeHTML(item.scope)}</p>
 <span class="category-card-foot"><span>${escapeHTML(item.department)}</span><b>↗</b></span>
@@ -1305,7 +1317,7 @@ function renderSlots(targetId, slots, prefix) {
   host.innerHTML = slots.map((slot, index) => {
     const media = CATEGORY_MEDIA[slot.mediaKey] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
     const src = escapeHTML(media?.src || '');
-    const alt = escapeHTML(media?.purpose || `${slot.title} representative image`);
+    const alt = escapeHTML(media?.purpose || `${slot.title} visual`);
     return `<article class="builder-slot" id="${prefix}-card-${index}">
       <div class="builder-slot-media"><img src="${src}" alt="${alt}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
       <div class="builder-slot-body">
@@ -1407,7 +1419,7 @@ function renderBuildPreview(type, values) {
   const hero = isPc
     ? 'https://images.pexels.com/photos/13260076/pexels-photo-13260076.jpeg?auto=compress&cs=tinysrgb&w=1500'
     : 'https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1500';
-  const heroAlt = isPc ? 'Representative assembled PC showing a chassis, graphics card and cooling' : 'Representative server rack and infrastructure installation';
+  const heroAlt = isPc ? 'Assembled desktop PC with chassis, graphics card and cooling' : 'Server rack and infrastructure installation';
   const cards = filled.map(item => {
     const media = CATEGORY_MEDIA[item.mediaKey] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
     return `<article class="builder-preview-part"><img src="${escapeHTML(media?.src || hero)}" alt="${escapeHTML(media?.purpose || item.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><small>${escapeHTML(item.title)}</small><strong>${escapeHTML(item.value)}</strong>${item.detail ? `<span>${escapeHTML(item.detail)}</span>` : ''}</div></article>`;
@@ -1416,9 +1428,9 @@ function renderBuildPreview(type, values) {
     ? 'Add a processor, graphics card, memory and other parts. Each selection will appear here with its own category visual.'
     : 'Add your compute node, NAS, network and backup choices. Each entry will appear here as part of the infrastructure plan.';
   host.innerHTML = `<div class="builder-visualizer-head"><div><p>${isPc ? 'PC CONFIGURATION BOARD' : 'INFRASTRUCTURE CONFIGURATION BOARD'}</p><h3>${isPc ? 'Your system concept' : 'Your infrastructure concept'}</h3></div><span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span></div>
-    <div class="builder-visualizer-main"><div class="builder-visualizer-hero"><img src="${hero}" alt="${heroAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="builder-visualizer-hero-label">${isPc ? 'CUSTOM PC / VISUAL REFERENCE' : 'SERVER & NAS / VISUAL REFERENCE'}</span></div>
+    <div class="builder-visualizer-main"><div class="builder-visualizer-hero"><img src="${hero}" alt="${heroAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
     <div class="builder-visualizer-list">${cards || `<div class="builder-visualizer-empty"><strong>Start with your first component.</strong>${escapeHTML(empty)}</div>`}</div></div>
-    <div class="builder-preview-foot"><span>Planning concept · representative category images, not exact product renders.</span><strong>${escapeHTML(purpose)}</strong></div>`;
+    <div class="builder-preview-foot"><span>Configuration direction</span><strong>${escapeHTML(purpose)}</strong></div>`;
   renderBuilderChecks(type, values);
 }
 function renderBuilderChecks(type, values) {
@@ -1741,7 +1753,7 @@ function renderPerformanceVisual(data) {
     const media = CATEGORY_MEDIA[item[3]] || CATEGORY_MEDIA['Graphics Cards'];
     return `<div class="performance-direction-row"><img src="${escapeHTML(media.src)}" alt="${escapeHTML(media.purpose || item[0])}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><strong>${escapeHTML(item[0])} · ${escapeHTML(item[1])}</strong><small>${escapeHTML(item[2])}</small></div></div>`;
   }).join('');
-  host.innerHTML = `<div class="performance-visual-grid"><div class="performance-visual-image"><img src="${escapeHTML(hero.src)}" alt="${escapeHTML(profile.imageAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="performance-visual-overlay"><span class="performance-visual-kicker">ILLUSTRATIVE BUILD DIRECTION</span><h3>${escapeHTML(profile.title)}</h3><p>${escapeHTML(profile.summary)}</p><div class="performance-visual-meta"><span>${escapeHTML(resolution)}</span><span>${escapeHTML(refresh)}Hz target</span><span>${escapeHTML(tier)}</span></div></div></div><div class="performance-visual-side"><span class="performance-visual-kicker">HARDWARE PRIORITY MAP</span><h4>${escapeHTML(workloadName)}</h4><p>${escapeHTML(app ? `Optimised planning prompts for ${app}.` : 'A workload-led direction, not a pre-selected parts list.')}</p><div class="performance-direction-list">${rows}</div></div></div><div class="performance-visual-foot">Representative photography only. This visual is not an exact rendered PC, selected inventory or tested parts combination. Confirm exact models and compatibility independently.</div>`;
+  host.innerHTML = `<div class="performance-visual-grid"><div class="performance-visual-image"><img src="${escapeHTML(hero.src)}" alt="${escapeHTML(profile.imageAlt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="performance-visual-overlay"><span class="performance-visual-kicker">ILLUSTRATIVE BUILD DIRECTION</span><h3>${escapeHTML(profile.title)}</h3><p>${escapeHTML(profile.summary)}</p><div class="performance-visual-meta"><span>${escapeHTML(resolution)}</span><span>${escapeHTML(refresh)}Hz target</span><span>${escapeHTML(tier)}</span></div></div></div><div class="performance-visual-side"><span class="performance-visual-kicker">HARDWARE PRIORITY MAP</span><h4>${escapeHTML(workloadName)}</h4><p>${escapeHTML(app ? `Optimised planning prompts for ${app}.` : 'A workload-led direction, not a pre-selected parts list.')}</p><div class="performance-direction-list">${rows}</div></div></div>`;
   host.hidden = false;
 }
 function generatePerformanceBrief() {
@@ -1932,19 +1944,7 @@ function markImageUnavailable(image) {
   if (!image || image.classList.contains('image-error')) return;
   image.classList.add('image-error');
   const photoHost = image.closest('.category-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.performance-visual-image');
-  if (photoHost) {
-    photoHost.classList.add('has-image-error');
-    if (!photoHost.querySelector('.media-error-note')) {
-      const note = document.createElement('span');
-      note.className = 'media-error-note';
-      const title = document.createElement('strong');
-      title.textContent = image.alt || 'Representative image';
-      const label = document.createElement('small');
-      label.textContent = 'PHOTO PREVIEW UNAVAILABLE';
-      note.append(label, title);
-      photoHost.append(note);
-    }
-  }
+  if (photoHost) photoHost.classList.add('has-image-error');
   const brandHost = image.closest('.teaser-brand,.brand-mark');
   if (brandHost && !brandHost.querySelector('.brand-error-note')) {
     const note = document.createElement('span');
@@ -2110,5 +2110,75 @@ img[src^="https://"]{background:transparent!important;}
 }
 </style>
 
+<style id="codex-ux-pass">
+/* Catalogue: stable detail panel, quieter cards, and a more product-like browsing surface. */
+.catalogue-results-grid{grid-template-columns:minmax(0,1.45fr) minmax(300px,.72fr);gap:30px;align-items:start}
+.category-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.category-card{min-height:230px;padding:22px 22px 18px;border-radius:12px;transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease}
+.category-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(40,31,25,.08)}
+.category-card-symbol{width:52px;height:52px;display:grid;place-items:center;border:1px solid #D8C9BA;border-radius:16px;background:#F4EDE2;color:var(--cherry);margin-bottom:26px}
+.category-card-symbol svg{width:26px;height:26px}
+.category-detail[hidden]{display:none}
+.category-detail{position:relative;top:auto;align-self:start;min-height:0;border-radius:20px;background:#1E2A3A;padding:30px 28px;box-shadow:0 20px 50px rgba(31,40,52,.16)}
+.category-detail::after{content:none}
+.category-detail .detail-ornament{margin-bottom:26px;color:#AFC4E4}
+.category-detail .eyebrow{color:#AFC4E4}
+.category-detail h2{font-size:clamp(32px,3.2vw,48px);letter-spacing:-.045em}
+.category-detail p{font-size:12px;line-height:1.75;color:#D4DEEA}
+.detail-list{gap:10px;margin-top:22px}
+.detail-list li{font-size:10px;color:#EFF5FC}
+.detail-meta{border-color:rgba(218,231,247,.2);font-size:8px;color:#B5C4D7}
+.detail-cta{color:#D6E6FF}
+.product-deck{margin-top:28px;padding-top:24px;border-top:1px solid rgba(218,231,247,.18)}
+.product-deck-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:15px}
+.product-deck-head h3{margin:0;font-family:var(--serif);font-size:25px;font-weight:400;color:#FFFFFF}
+.product-deck-head p{margin:0;color:#B5C4D7!important;font-size:9px!important;line-height:1.5!important;text-align:right}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-card{display:flex;flex-direction:column;min-width:0;border:1px solid rgba(218,231,247,.16);border-radius:13px;background:rgba(255,255,255,.07);overflow:hidden}
+.product-card-media{height:118px;background:#D8E0EA;overflow:hidden;position:relative}
+.product-card-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.02);}
+.product-card-glyph{display:grid;place-items:center;height:100%;color:#49627F;background:linear-gradient(145deg,#E9EFF6,#C8D4E2)}
+.product-card-glyph svg{width:52px;height:52px;stroke-width:1.35}
+.product-card-body{padding:13px 13px 14px}
+.product-card-kicker{display:block;margin-bottom:7px;color:#AFC4E4;font-size:7px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.product-card h4{margin:0 0 7px;color:#FFFFFF;font-size:14px;line-height:1.2;font-weight:700}
+.product-card p{margin:0!important;color:#C5D1E0!important;font-size:9px!important;line-height:1.55!important}
+.product-card-foot{display:flex;justify-content:space-between;gap:8px;margin-top:13px;padding-top:10px;border-top:1px solid rgba(218,231,247,.15);color:#DCE9FA;font-size:8px;font-weight:750}
+.product-card-foot span:last-child{color:#AFC4E4}
+
+/* Builder: make the two planning paths feel like deliberate entry points. */
+.builder-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:0;margin-bottom:24px}
+.builder-tab{justify-content:space-between;min-height:78px;padding:18px 22px;border:1px solid #CFC6B8;border-radius:14px;background:#F8F5ED;color:#5B534C;font-size:clamp(16px,1.8vw,23px);letter-spacing:-.025em;text-align:left;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.builder-tab:hover{transform:translateY(-2px);border-color:#A98A7B;box-shadow:0 12px 24px rgba(40,31,25,.08)}
+.builder-tab span{font-size:9px;letter-spacing:.1em;padding:6px 9px}
+.builder-tab.is-active{border-color:var(--cherry);background:#2B2322;color:#FFF8F0;box-shadow:0 14px 28px rgba(61,20,15,.16)}
+.builder-tab.is-active span{background:#B75B47;color:#FFF8F0}
+.builder-intro-row{margin-bottom:32px}
+.builder-intro-row h2{font-size:clamp(42px,4.7vw,64px)}
+.builder-form-grid{grid-template-columns:minmax(0,1fr) 360px;gap:30px}
+
+/* Image hygiene: no visible source labels, credits, or failure notes over artwork. */
+.media-caption,.media-credit,.media-error-note{display:none!important}
+.builder-slot-media::after{content:none!important}
+.builder-visualizer-hero-label{display:none!important}
+.builder-preview-foot span{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#A9998C}
+
+/* Motion is restrained so route changes and panels feel immediate. */
+.page-view.is-active,.builder-panel.is-active{animation:page-in .18s ease-out both}
+@media(prefers-reduced-motion:reduce){
+  .page-view.is-active,.builder-panel.is-active{animation:none!important}
+  .category-card,.category-card:hover,.builder-tab,.builder-tab:hover{transition:none!important;transform:none!important}
+}
+@media(max-width:900px){
+  .catalogue-results-grid{grid-template-columns:1fr}
+  .category-detail{order:-1}
+}
+@media(max-width:640px){
+  .category-results,.product-grid,.builder-tabs{grid-template-columns:1fr}
+  .builder-tab{min-height:66px}
+  .builder-form-grid{grid-template-columns:1fr}
+  .product-card-media{height:150px}
+}
+</style>
 </body>
 </html>
