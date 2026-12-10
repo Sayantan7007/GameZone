@@ -2180,5 +2180,28 @@ img[src^="https://"]{background:transparent!important;}
   .product-card-media{height:150px}
 }
 </style>
+
+<style id="codex-layout-qa">
+/* Layout QA: reserve space for the department artwork and keep section headings from colliding. */
+.section-heading.split-heading{flex-wrap:wrap;align-items:flex-end}
+.section-heading.split-heading>div{min-width:0;flex:1 1 520px}
+.section-heading.split-heading>.text-link,
+.section-heading.split-heading>.section-deck{flex:0 1 390px}
+.department-card{min-height:330px!important;padding:22px 24px 68px!important}
+.department-card .department-name{margin-top:112px!important;max-width:100%!important}
+.department-card .department-description{max-width:100%!important}
+.department-card .department-count{margin-top:17px!important}
+@media(max-width:900px){
+  .section-heading.split-heading{align-items:flex-start;flex-direction:column;gap:15px}
+  .section-heading.split-heading>div,
+  .section-heading.split-heading>.text-link,
+  .section-heading.split-heading>.section-deck{flex-basis:auto;width:100%;max-width:620px}
+}
+@media(max-width:560px){
+  .department-card{min-height:310px!important;padding:22px 21px 66px!important}
+  .department-card .department-name{margin-top:100px!important}
+  .department-card .department-photo{right:18px;top:30px;width:clamp(105px,34%,140px);height:104px}
+}
+</style>
 </body>
 </html>
