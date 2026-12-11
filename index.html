@@ -827,7 +827,6 @@ button,input,select,textarea{font-family:var(--body)}
 <button class="builder-tab is-active" id="tab-pc" role="tab" aria-selected="true" aria-controls="panel-pc" data-builder-tab="pc">Custom PC <span>8 slots</span></button>
 <button class="builder-tab" id="tab-server" role="tab" aria-selected="false" aria-controls="panel-server" data-builder-tab="server">Server & NAS <span>4 slots</span></button>
 </div>
-<div class="builder-notice"><span class="notice-icon">i</span><p><strong>Guided planning mode.</strong> Choose from the dropdown profiles below. These are configuration examples, not live stock or approved sellable SKUs. Exact Indian model codes, seller availability, warranty, pricing and component fit still require verification.</p></div>
 <section class="builder-panel is-active" id="panel-pc" role="tabpanel" aria-labelledby="tab-pc">
 <div class="builder-intro-row"><div><p class="eyebrow">01 / CUSTOM PC</p><h2>Build around your <em>purpose.</em></h2></div><div class="builder-progress"><span id="pc-progress-count">0 / 8 slots filled</span><div class="progress-track"><i id="pc-progress-bar"></i></div></div></div>
 <div class="builder-form-grid">
@@ -960,6 +959,9 @@ function imageMarkup(media, className, loading="lazy") {
   const src=escapeHTML(media.src); const alt=escapeHTML(media.alt || media.purpose || "Category image");
   return `<span class="${className}"><img src="${src}" alt="${alt}" loading="${loading}" decoding="async" referrerpolicy="no-referrer"></span>`;
 }
+/* Art direction overrides: keep the catalogue focused on the object, not a person or a stray prop. */
+CATEGORY_MEDIA['Consoles & Handhelds'] = { src: 'https://images.pexels.com/photos/7773382/pexels-photo-7773382.jpeg?auto=compress&cs=tinysrgb&w=1000', purpose: 'Close-up controller detail for console and handheld gaming', alt: 'Close-up of a wireless gaming controller' };
+CATEGORY_MEDIA['Tablets'] = { src: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=85', purpose: 'Tablet device on a clean neutral surface', alt: 'Tablet device on a clean neutral surface' };
 function applyDestinationImages() {
   document.querySelectorAll('[data-destination]').forEach(card => {
     if (card.querySelector('.destination-photo')) return;
@@ -1204,8 +1206,8 @@ return searchText.includes(q);
 function productProfilesFor(item) {
   if (item.name === 'Motherboards') return [
     { tier: 'Value tier', title: 'Compact mATX / DDR5', detail: 'Space-efficient platform with the essentials for a balanced build.', image: CATEGORY_MEDIA.Motherboards },
-    { tier: 'Balanced tier', title: 'ATX / DDR5 gaming board', detail: 'Upgrade-friendly layout with stronger expansion and storage planning.', image: CATEGORY_MEDIA.Processors },
-    { tier: 'Performance tier', title: 'High-I/O ATX platform', detail: 'More connectivity and expansion headroom for demanding builds.', image: CATEGORY_MEDIA['Graphics Cards'] },
+    { tier: 'Balanced tier', title: 'ATX / DDR5 gaming board', detail: 'Upgrade-friendly layout with stronger expansion and storage planning.', image: CATEGORY_MEDIA.Motherboards },
+    { tier: 'Performance tier', title: 'High-I/O ATX platform', detail: 'More connectivity and expansion headroom for demanding builds.', image: CATEGORY_MEDIA.Motherboards },
     { tier: 'Creator tier', title: 'Workstation-oriented board', detail: 'Prioritises memory capacity, storage lanes and reliable connectivity.', image: CATEGORY_MEDIA.Motherboards }
   ];
   return [
@@ -1223,16 +1225,19 @@ const host = document.getElementById('category-detail');
 if (!host) return;
 host.hidden = true;
 host.innerHTML = '';
+document.querySelector('.catalogue-results-grid')?.classList.remove('has-detail');
 }
 function renderCategoryDetail(item) {
 const host = document.getElementById('category-detail');
 if (!host || !item) return;
 host.hidden = false;
+document.querySelector('.catalogue-results-grid')?.classList.add('has-detail');
 const detailPoints = String(item.compareBy || item.detailFields || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
 const compare = detailPoints.length ? detailPoints : ['Exact model identity', 'Supported configuration', 'Regional availability', 'Warranty and service'];
 const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
 host.innerHTML = `
 <div class="detail-content">
+${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-detail-media')}
 <span class="detail-ornament">GZ / CATEGORY NOTE</span>
 <p class="eyebrow">${escapeHTML(displayDepartment)} / ${item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL'}</p>
 <h2>${escapeHTML(item.name)}</h2>
@@ -1252,6 +1257,7 @@ const query = document.getElementById('catalogue-search')?.value || '';
 const deptOrder = ['PC Components', 'Gaming Devices', 'Displays & Peripherals', 'Creator & Streaming', 'Workstations & Infrastructure', 'Digital Store'];
 const results = matchingCategories(query, currentDepartment).sort((a, b) => deptOrder.indexOf(a.department) - deptOrder.indexOf(b.department));
 if (selectedCategory && !results.some(item => item.name === selectedCategory.name)) selectedCategory = null;
+document.querySelector('.catalogue-results-grid')?.classList.toggle('has-detail', Boolean(selectedCategory));
 if (count) count.textContent = `${results.length} ${results.length === 1 ? 'category' : 'categories'}`;
 host.innerHTML = results.length ? results.map(item => {
 const isSelected = selectedCategory?.name === item.name;
@@ -1259,7 +1265,7 @@ const badge = item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL';
 const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
 return `<button type="button" class="category-card${isSelected ? ' is-selected' : ''}" data-category-name="${escapeHTML(item.name)}" aria-pressed="${isSelected}">
 <span class="category-badge">${badge}</span>
-<span class="category-card-symbol" aria-hidden="true">${iconFor(item.name)}</span>
+${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-card-media')}
 <h3>${escapeHTML(item.name)}</h3>
 <p>${escapeHTML(item.scope)}</p>
 <span class="category-card-foot"><span>${escapeHTML(item.department)}</span><b>↗</b></span>
@@ -1481,6 +1487,25 @@ function renderBuilderChecks(type, values) {
     if (!checks.length) checks.push('Choose infrastructure profiles to reveal relevant planning checks.');
   }
   host.innerHTML = `<h4>Connection and fit review</h4><ul>${checks.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul><p class="checks-note">These are guided selection rules and engineering prompts, not a certified compatibility engine. Exact model specifications, regional SKUs, BIOS support, clearances, power and thermal requirements must be independently verified.</p>`;
+}
+
+function setupBuilderContextRail() {
+  const update = () => {
+    document.querySelectorAll('.builder-form-grid').forEach(grid => {
+      const panel = grid.closest('.builder-panel');
+      if (!panel || panel.hidden || !panel.classList.contains('is-active')) {
+        grid.classList.remove('is-component-context');
+        return;
+      }
+      const slots = grid.querySelector('.builder-slots');
+      if (!slots) return;
+      const triggerY = slots.getBoundingClientRect().top + window.scrollY + 180;
+      grid.classList.toggle('is-component-context', window.scrollY + 150 >= triggerY);
+    });
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 }
 
 function createBuildBrief(type) {
@@ -1846,6 +1871,7 @@ document.getElementById('panel-pc').classList.toggle('is-active', pcActive);
 document.getElementById('panel-server').classList.toggle('is-active', !pcActive);
 document.getElementById('panel-pc').hidden = !pcActive;
 document.getElementById('panel-server').hidden = pcActive;
+window.dispatchEvent(new Event('scroll'));
 }
 function categoryBrief(name) {
 const item = categories.find(entry => entry.name === name);
@@ -2002,6 +2028,7 @@ applyDestinationImages();
 document.getElementById('footer-year').textContent = new Date().getFullYear();
 renderSlots('pc-slots', pcSlots, 'pc');
 renderSlots('server-slots', serverSlots, 'server');
+setupBuilderContextRail();
 renderHomePlatformBrands();
 loadBuilderState('pc');
 loadBuilderState('server');
@@ -2201,6 +2228,133 @@ img[src^="https://"]{background:transparent!important;}
   .department-card{min-height:310px!important;padding:22px 21px 66px!important}
   .department-card .department-name{margin-top:100px!important}
   .department-card .department-photo{right:18px;top:30px;width:clamp(105px,34%,140px);height:104px}
+}
+</style>
+<style id="codex-professional-rework">
+/* Professional rework: stronger media framing, tighter card rhythm, and a clearer builder sequence. */
+.destination-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;background:transparent;border:0}
+.destination-card,.destination-card:hover{min-height:382px;padding:0 0 22px!important;background:#fff!important;border:1px solid #DCE5F0!important;border-radius:18px;box-shadow:0 12px 28px rgba(20,32,51,.05);transform:none;}
+.destination-card:hover{border-color:#AFC8F5!important;box-shadow:0 18px 36px rgba(20,32,51,.10)}
+.destination-photo{position:relative!important;inset:auto!important;grid-row:1;width:100%;height:190px!important;border-radius:17px 17px 0 0;overflow:hidden;background:#DCE5F0}
+.destination-photo img{object-position:center 45%;transition:transform .35s ease}
+.destination-card:hover .destination-photo img{transform:scale(1.025)}
+.destination-card .destination-number{top:204px;right:18px;background:rgba(255,255,255,.94);color:#64748B;padding:5px 8px;border-radius:999px;font-size:8px;letter-spacing:.13em}
+.destination-card .destination-icon{display:none}
+.destination-card .destination-title{margin:29px 26px 8px;line-height:1.08;font-size:27px}
+.destination-card .destination-copy{margin:0 26px;max-width:none;font-size:11px;line-height:1.7;color:#627188}
+.destination-card .destination-link{margin:20px 26px 0;padding-top:14px;border-top:1px solid #E6EBF2;align-self:stretch;justify-content:space-between;font-size:9px;color:#246BFD}
+
+.department-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.department-card,.department-card:nth-child(4),.department-card:nth-child(5){grid-column:auto!important;min-height:408px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 166px auto auto 1fr;gap:0;padding:18px!important;border:1px solid #DCE5F0;background:#fff!important;border-radius:18px;box-shadow:0 10px 25px rgba(20,32,51,.045);transform:none}
+.department-card:hover{border-color:#AFC8F5;box-shadow:0 18px 35px rgba(20,32,51,.09);transform:translateY(-3px)}
+.department-card .department-index{grid-column:1/-1;grid-row:1;color:#60738D;font-size:8px}
+.department-card .department-photo{position:relative!important;inset:auto!important;grid-column:1/-1;grid-row:2;width:100%!important;height:100%!important;margin:14px 0 17px;border-radius:12px;opacity:1;overflow:hidden;background:#E7EDF5}
+.department-card .department-photo::before{background:linear-gradient(135deg,rgba(16,33,58,.02),rgba(16,33,58,.22))}
+.department-card .department-photo img{object-position:center 46%;filter:saturate(.92) contrast(1.03)}
+.department-parts .department-photo img{object-position:center 48%}
+.department-devices .department-photo img{object-position:center 42%}
+.department-peripherals .department-photo img{object-position:center 48%}
+.department-creator .department-photo img{object-position:center 46%}
+.department-infra .department-photo img{object-position:center 50%}
+.department-card .department-name{grid-column:1/-1;grid-row:3;margin:0!important;max-width:none!important;color:#142033;font-family:var(--display,var(--sans));font-size:clamp(23px,2.25vw,31px);line-height:1.03;font-weight:500;letter-spacing:-.045em}
+.department-card .department-description{grid-column:1/-1;grid-row:4;margin:9px 0 0;max-width:none;color:#627188;font-size:10px;line-height:1.7}
+.department-card .department-count{grid-column:1;grid-row:5;align-self:end;margin:17px 0 0;color:#246BFD;font-size:8px}
+.department-card .department-arrow{right:17px;bottom:17px;width:37px;height:37px;background:#EAF1FF;border-color:#C6D8F7;color:#246BFD}
+
+.catalogue-results-grid{grid-template-columns:1fr!important;gap:24px}
+.catalogue-results-grid.has-detail{grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr)!important;align-items:start}
+.category-results{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.category-card{min-height:348px;padding:0 0 18px!important;border:1px solid #DCE5F0;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(20,32,51,.045);overflow:hidden}
+.category-card:hover{border-color:#AFC8F5;box-shadow:0 16px 30px rgba(20,32,51,.09);transform:translateY(-3px)}
+.category-card.is-selected{border-color:#246BFD;box-shadow:0 0 0 3px rgba(36,107,253,.10),0 16px 30px rgba(20,32,51,.09)}
+.category-card-media{display:block;width:100%;height:158px;margin:0;overflow:hidden;background:#E6EDF6}
+.category-card-media img{width:100%;height:100%;object-fit:cover;object-position:center 46%;transition:transform .35s ease}
+.category-card:hover .category-card-media img{transform:scale(1.025)}
+.category-card .category-badge{top:14px;right:14px;z-index:2;padding:5px 7px;border-radius:999px;background:rgba(255,255,255,.92);color:#246BFD}
+.category-card h3{margin:19px 20px 8px;padding:0;font-family:var(--display,var(--sans));font-size:20px;line-height:1.12;color:#142033}
+.category-card p{min-height:64px;margin:0 20px;padding:0;font-size:10px;line-height:1.65;color:#64748B}
+.category-card-foot{margin:18px 20px 0;padding-top:13px;border-top:1px solid #E5EAF1;color:#71819A;font-size:8px;letter-spacing:.08em}
+.category-card-foot b{color:#246BFD;font-size:16px}
+.category-detail{overflow:hidden;padding:0!important;border-radius:18px!important}
+.category-detail-media{width:100%;height:208px;margin:0 0 25px;border-radius:18px 18px 0 0;background:#DDE7F3}
+.category-detail-media img{width:100%;height:100%;object-fit:cover;object-position:center 46%}
+.category-detail .detail-content{padding:0 28px 28px}
+.category-detail .product-deck{margin-inline:0}
+.product-card-media img{object-position:center 46%}
+.product-card:nth-child(2) .product-card-media img{object-position:58% 45%}
+.product-card:nth-child(3) .product-card-media img{object-position:42% 54%}
+.product-card:nth-child(4) .product-card-media img{object-position:64% 50%}
+
+.builder-notice{display:none!important}
+.builder-form-grid{grid-template-columns:minmax(0,1fr)!important;gap:26px!important;align-items:start}
+.builder-main-column{display:grid;gap:24px;min-width:0}
+.builder-slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.builder-slot-media{height:156px}
+.builder-slot-media img{object-position:center 46%}
+.builder-visualizer{border-radius:22px;box-shadow:0 20px 46px rgba(16,33,58,.14)}
+.builder-visualizer-head{padding:25px 29px 20px}
+.builder-visualizer-head h3{font-size:clamp(27px,3vw,38px);letter-spacing:-.055em}
+.builder-visualizer-count{padding:9px 12px;border-radius:999px}
+.builder-visualizer-main{grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);min-height:500px}
+.builder-visualizer-hero{min-height:500px;background:#0A1525}
+.builder-visualizer-hero img{min-height:500px;object-position:center 53%;opacity:.98}
+.builder-visualizer-hero::after{background:linear-gradient(90deg,rgba(6,13,24,.03),rgba(6,13,24,.34)),linear-gradient(0deg,rgba(6,13,24,.30),transparent 48%)}
+.builder-visualizer-list{padding:24px;gap:12px;max-height:none;overflow:visible;align-content:start;background:rgba(255,255,255,.02)}
+.builder-preview-part{grid-template-columns:66px minmax(0,1fr);min-height:72px;padding:9px;border-radius:11px}
+.builder-preview-part img{width:66px;height:54px;border-radius:7px}
+.builder-preview-part small{font-size:8px}
+.builder-preview-part strong{font-size:10px}
+.builder-preview-part span{font-size:8px}
+.builder-preview-foot{padding:13px 20px}
+.builder-review-checks{margin:0;border:0;border-top:1px solid #DDE6F1;border-radius:0 0 20px 20px;padding:20px 24px;background:#F4F7FC}
+.builder-review-checks ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:8px}
+.builder-summary{grid-column:1;grid-row:auto;position:relative;top:auto;width:100%;border-radius:18px;padding:28px!important;box-shadow:0 14px 32px rgba(16,33,58,.08)}
+.builder-summary h3{font-size:32px;margin-top:4px}
+.builder-form-grid.is-component-context{grid-template-columns:minmax(0,1fr) minmax(300px,360px)!important;gap:24px!important}
+.builder-form-grid.is-component-context .builder-main-column{grid-column:1;grid-row:1}
+.builder-form-grid.is-component-context .builder-summary{grid-column:2;grid-row:1;position:sticky;top:108px;align-self:start}
+
+@media(max-width:1050px){
+  .department-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .category-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalogue-results-grid.has-detail{grid-template-columns:minmax(0,1fr) 310px!important}
+  .builder-visualizer-main{grid-template-columns:minmax(0,1fr) minmax(270px,.88fr)}
+}
+@media(max-width:900px){
+  .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalogue-results-grid.has-detail{grid-template-columns:1fr!important}
+  .category-detail{order:-1}
+  .builder-form-grid.is-component-context{grid-template-columns:1fr!important}
+  .builder-form-grid.is-component-context .builder-summary{grid-column:1;grid-row:2;position:relative;top:auto}
+  .builder-visualizer-main{grid-template-columns:1fr}
+  .builder-visualizer-hero{min-height:330px}
+  .builder-visualizer-hero img{min-height:330px}
+  .builder-visualizer-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .destination-grid,.department-grid,.category-results{grid-template-columns:1fr}
+  .destination-card{min-height:350px}
+  .department-card,.department-card:nth-child(4),.department-card:nth-child(5){min-height:392px!important}
+  .department-card .department-photo{height:150px!important}
+  .category-card{min-height:320px}
+  .category-card-media{height:150px}
+  .category-detail-media{height:170px}
+  .category-detail .detail-content{padding:0 20px 22px}
+  .builder-slots{grid-template-columns:1fr}
+  .builder-visualizer-head{padding:20px 19px 17px;flex-direction:column}
+  .builder-visualizer-main{grid-template-columns:1fr}
+  .builder-visualizer-hero{min-height:240px}
+  .builder-visualizer-hero img{min-height:240px}
+  .builder-visualizer-list{grid-template-columns:1fr 1fr;padding:14px}
+  .builder-review-checks ul{grid-template-columns:1fr}
+  .builder-summary{padding:22px!important}
+}
+@media(max-width:430px){
+  .builder-visualizer-list{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .destination-photo img,.category-card-media img{transition:none!important}
+  .department-card:hover,.category-card:hover{transform:none!important}
 }
 </style>
 </body>
