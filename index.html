@@ -757,7 +757,7 @@ button,input,select,textarea{font-family:var(--body)}
 <span class="department-name">Creator & streaming</span><span class="department-description">Cameras, capture, microphones, control surfaces and studio accessories.</span><span class="department-count">11 CATEGORIES</span><span class="department-arrow">↗</span>
 </button>
 <button class="department-card department-infra" type="button" data-department="Workstations & Infrastructure">
-<span class="department-index">05 / INFRASTRUCTURE</span><span class="department-art department-photo"><img src="https://at.adobe.com/q7fXXpN3So94v9W7" alt="Workstation and infrastructure scene with server rack and storage" loading="lazy" decoding="async"></span>
+<span class="department-index">05 / INFRASTRUCTURE</span><span class="department-art department-photo"><img src="https://at.adobe.com/gDgYMsfuF68VKjL0" alt="Rows of enclosed professional server rack cabinets" loading="lazy" decoding="async"></span>
 <span class="department-name">Workstations & infrastructure</span><span class="department-description">Servers, NAS, networking, backup and professional foundations.</span><span class="department-count">7 CATEGORIES</span><span class="department-arrow">↗</span>
 </button>
 </div>
@@ -926,7 +926,7 @@ button,input,select,textarea{font-family:var(--body)}
 (() => {
 'use strict';
 const categories = Array.isArray(window.GZ_CATEGORIES) ? window.GZ_CATEGORIES : [];
-const CATEGORY_MEDIA = {"Processors":{"src":"https://images.pexels.com/photos/28675583/pexels-photo-28675583.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Generic motherboard circuitry, connectors and processor-connection detail","credit":"Djenz Van Eysendeyk","alt":"Close-up of computer motherboard connections and components"},"Graphics Cards":{"src":"https://at.adobe.com/VZ3EoNxekkV8I52n","purpose":"Unbranded triple-fan graphics card product photograph","credit":"Nikhil Pawar","alt":"Unbranded triple-fan graphics card product photograph"},"Motherboards":{"src":"https://images.pexels.com/photos/37368175/pexels-photo-37368175.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Close-up motherboard circuitry and component layout","credit":"Jonathan Borba","alt":"Close-up photograph of motherboard circuitry and components"},"Memory (RAM)":{"src":"https://images.pexels.com/photos/34552799/pexels-photo-34552799.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"PC build with visible RAM and cooling system","credit":"Matheus Bertelli"},"Storage":{"src":"https://images.pexels.com/photos/17924342/pexels-photo-17924342.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"External hard disk product photograph","credit":"Uwukuri Emery","alt":"External hard disk on a dark background"},"Power Supplies":{"src":"https://images.pexels.com/photos/35147159/pexels-photo-35147159.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"High-efficiency 750W PC power supply unit","credit":"Andrey Matveev"},"CPU Cooling":{"src":"https://images.pexels.com/photos/28657039/pexels-photo-28657039.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Computer cooling fan detail","credit":"Andrey Matveev"},"PC Cases":{"src":"https://at.adobe.com/12O4pMQn9DXXJDau","purpose":"Tempered-glass black PC tower case","credit":"Nikhil Pawar","alt":"Tempered-glass black PC tower case"},"Case Fans & Cooling Accessories":{"src":"https://at.adobe.com/UtFlTsebUAGSI50G","purpose":"Pair of black 120mm computer case fans","credit":"Andrey Matveev","alt":"Pair of black 120mm computer case fans"},"Gaming / Creator Laptops":{"src":"https://images.pexels.com/photos/30459254/pexels-photo-30459254.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Close-up of a gaming laptop keyboard with blue backlit keys","credit":"Abdulvahap Demir","alt":"Blue-lit keyboard on a modern gaming laptop"},"Smartphones":{"src":"https://at.adobe.com/tSuOSVA98FImMDZG","purpose":"Smartphone with blank screen on a wooden stand beside notebooks","credit":"Katrin Bolovtsova","alt":"Smartphone with a blank screen on a wooden stand beside notebooks"},"Tablets":{"src":"https://images.pexels.com/photos/25809254/pexels-photo-25809254.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Tablet and stylus on a desk; portable touchscreen context","credit":"Matheus Bertelli","alt":"Tablet and stylus on a desk"},"Consoles & Handhelds":{"src":"https://at.adobe.com/9mrOKqpKlGcBc4wK","purpose":"Modern unbranded gaming console and wireless controller","credit":"Wasin Pirom","alt":"Modern unbranded gaming console and wireless controller"},"Monitors & Displays":{"src":"https://images.pexels.com/photos/27559482/pexels-photo-27559482.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Widescreen monitor and gaming peripherals on a clean desk","credit":"Minh Phuc","alt":"Widescreen monitor, keyboard, mouse and controller on a clean desk"},"Keyboards":{"src":"https://images.pexels.com/photos/15372897/pexels-photo-15372897.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Mechanical keyboard detail","credit":"Pew Nguyen"},"Mice":{"src":"https://images.pexels.com/photos/16311111/pexels-photo-16311111.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"White honeycomb gaming mouse on a dark surface","credit":"Sogi .","alt":"White honeycomb gaming mouse on a dark surface"},"Mousepads":{"src":"https://images.pexels.com/photos/7430757/pexels-photo-7430757.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Computer mouse resting on a mouse pad","credit":"Matthias Haltenhof","alt":"Black computer mouse on a mouse pad"},"Controllers":{"src":"https://images.pexels.com/photos/7773382/pexels-photo-7773382.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Close-up of hands using a wireless game controller; no face is visible in the source preview.","credit":"Artem Podrez","alt":"Close-up of hands holding a wireless gaming controller"},"Racing & Flight Controls":{"src":"https://images.pexels.com/photos/6498955/pexels-photo-6498955.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Hands holding a racing wheel in a virtual-reality gaming setup","credit":"Tima Miroshnichenko","alt":"Hands holding a racing wheel in a virtual-reality gaming setup"},"Gaming Chairs":{"src":"https://images.pexels.com/photos/19859074/pexels-photo-19859074.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Gaming chair and desktop gaming setup","credit":"Lucas Andrade"},"Gaming Headsets":{"src":"https://images.pexels.com/photos/10670819/pexels-photo-10670819.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Gaming headset placed beside laptop","credit":"Petar Starčević"},"Speakers & Soundbars":{"src":"https://images.pexels.com/photos/6892719/pexels-photo-6892719.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Home audio workstation with desktop speakers, monitor and microphone","credit":"cottonbro studio","alt":"Home audio workstation with desktop speakers and a microphone"},"Webcams":{"src":"https://images.pexels.com/photos/27904906/pexels-photo-27904906.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Three standalone webcams arranged on a desk beside a computer mouse","credit":"Jakub Zerdzicki","alt":"Three white webcams arranged on a desk with a computer mouse"},"Mirrorless Cameras":{"src":"https://at.adobe.com/4AuGvlpXKMT4Ld9y","purpose":"Unbranded mirrorless camera body","credit":"Richard L.","alt":"Unbranded mirrorless camera body"},"Action & Pocket Cameras":{"src":"https://at.adobe.com/bqLnIr7p36OmhbXp","purpose":"Compact rugged action camera","credit":"Sergey Meshkov","alt":"Compact rugged action camera"},"Camera & Studio Accessories":{"src":"https://at.adobe.com/DV3m9s5HOY9Imicc","purpose":"Professional camera zoom lens","credit":"Nguyen Huy","alt":"Professional camera zoom lens"},"Stream Deck & Control Surfaces":{"src":"https://at.adobe.com/Rkw6C0CXCHzWZYZs","purpose":"Desktop streaming control deck","credit":"Søubhik Bera","alt":"Desktop streaming control deck"},"Capture Cards":{"src":"https://at.adobe.com/RiAnXoy3Lb6bGl91","purpose":"Compact external HDMI capture card","credit":"Jakub Zerdzicki","alt":"Compact external HDMI capture card"},"Microphones":{"src":"https://at.adobe.com/h7ZaEijyPI7kdzqR","purpose":"Professional broadcast dynamic microphone","credit":"Jakub Zerdzicki","alt":"Professional broadcast dynamic microphone"},"Audio Interfaces":{"src":"https://at.adobe.com/YnPWwmkat6hTSYnW","purpose":"Compact two-channel USB audio interface","credit":"Søubhik Bera","alt":"Compact two-channel USB audio interface"},"Servers":{"src":"https://at.adobe.com/sP8xwiSUqd6lBeE1","purpose":"2U rackmount compute server with drive bays","credit":"Brett Sayles","alt":"2U rackmount compute server with drive bays"},"NAS":{"src":"https://at.adobe.com/C9H7E3sWEwClEv3W","purpose":"Four-bay NAS storage enclosure","credit":"Marta Branco","alt":"Four-bay NAS storage enclosure"},"Networking":{"src":"https://at.adobe.com/rQeVYaAzMPEXV1uY","purpose":"24-port managed ethernet network switch","credit":"Jakub Zerdzicki","alt":"24-port managed ethernet network switch"},"UPS & Power Backup":{"src":"https://at.adobe.com/9fMP9zXYSBnyfJHb","purpose":"Tower uninterruptible power supply with status display","credit":"Work With Sounds","alt":"Tower uninterruptible power supply with status display","creditText":"UPS photo: Work With Sounds (unmodified)","creditUrl":"https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG","licenseText":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},"Docking Stations":{"src":"https://at.adobe.com/dsxLfF554kbDnkrs","purpose":"Multiport USB-C docking station","credit":"Rann Vijay","alt":"Multiport USB-C docking station"},"Drawing Tablets":{"src":"https://at.adobe.com/2rZJNVdqYmLpsUUQ","purpose":"Pen display drawing tablet and stylus","credit":"Mike Murray","alt":"Pen display drawing tablet and stylus"},"Memory Cards & Flash":{"src":"https://at.adobe.com/EPaiK7iC9UYGACLb","purpose":"SD and microSD memory cards with reader","credit":"Alexey Demidov","alt":"SD and microSD memory cards with reader"},"Studio Accessories":{"src":"https://at.adobe.com/DyesOjTatW8ARQIn","purpose":"Professional studio and camera equipment","credit":"Jakub Zerdzicki"},"External & DAS Storage":{"src":"https://at.adobe.com/v3SsALAjLaY5SXZi","purpose":"Portable external SSD storage drive","credit":"Arina Krasnikova","alt":"Portable external SSD storage drive"},"Cables & Adapters":{"src":"https://images.pexels.com/photos/7742586/pexels-photo-7742586.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Laptop hub and connected ports","credit":"Rann Vijay"},"Rack & KVM Accessories":{"src":"https://at.adobe.com/aKOuHHZCQgjujkrs","purpose":"Rackmount KVM console drawer with integrated display and keyboard","credit":"Brett Sayles","alt":"Rackmount KVM console drawer with integrated display and keyboard"},"Creator Desktops":{"src":"https://at.adobe.com/YlPGbNmB2FdvnkO3","purpose":"Professional workstation desktop tower","credit":"Josh Sorenson","alt":"Professional workstation desktop tower"},"Custom & Prebuilt PCs":{"src":"https://at.adobe.com/QspOt3a8YN29YcU2","purpose":"Fully assembled custom desktop PC with tempered-glass side panel","credit":"Nikhil Pawar","alt":"Fully assembled custom desktop PC with tempered-glass side panel"}};
+const CATEGORY_MEDIA = {"Processors":{"src":"https://images.pexels.com/photos/28675583/pexels-photo-28675583.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Generic motherboard circuitry, connectors and processor-connection detail","credit":"Djenz Van Eysendeyk","alt":"Close-up of computer motherboard connections and components"},"Graphics Cards":{"src":"https://at.adobe.com/VZ3EoNxekkV8I52n","purpose":"Unbranded triple-fan graphics card product photograph","credit":"Nikhil Pawar","alt":"Unbranded triple-fan graphics card product photograph"},"Motherboards":{"src":"https://images.pexels.com/photos/37368175/pexels-photo-37368175.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Close-up motherboard circuitry and component layout","credit":"Jonathan Borba","alt":"Close-up photograph of motherboard circuitry and components"},"Memory (RAM)":{"src":"https://images.pexels.com/photos/34552799/pexels-photo-34552799.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"PC build with visible RAM and cooling system","credit":"Matheus Bertelli"},"Storage":{"src":"https://images.pexels.com/photos/17924342/pexels-photo-17924342.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"External hard disk product photograph","credit":"Uwukuri Emery","alt":"External hard disk on a dark background"},"Power Supplies":{"src":"https://images.pexels.com/photos/35147159/pexels-photo-35147159.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"High-efficiency 750W PC power supply unit","credit":"Andrey Matveev"},"CPU Cooling":{"src":"https://images.pexels.com/photos/28657039/pexels-photo-28657039.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Computer cooling fan detail","credit":"Andrey Matveev"},"PC Cases":{"src":"https://at.adobe.com/12O4pMQn9DXXJDau","purpose":"Tempered-glass black PC tower case","credit":"Nikhil Pawar","alt":"Tempered-glass black PC tower case"},"Case Fans & Cooling Accessories":{"src":"https://at.adobe.com/UtFlTsebUAGSI50G","purpose":"Pair of black 120mm computer case fans","credit":"Andrey Matveev","alt":"Pair of black 120mm computer case fans"},"Gaming / Creator Laptops":{"src":"https://images.pexels.com/photos/30459254/pexels-photo-30459254.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Close-up of a gaming laptop keyboard with blue backlit keys","credit":"Abdulvahap Demir","alt":"Blue-lit keyboard on a modern gaming laptop"},"Smartphones":{"src":"https://at.adobe.com/tSuOSVA98FImMDZG","purpose":"Smartphone with blank screen on a wooden stand beside notebooks","credit":"Katrin Bolovtsova","alt":"Smartphone with a blank screen on a wooden stand beside notebooks"},"Tablets":{"src":"https://images.pexels.com/photos/25809254/pexels-photo-25809254.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Tablet and stylus on a desk; portable touchscreen context","credit":"Matheus Bertelli","alt":"Tablet and stylus on a desk"},"Consoles & Handhelds":{"src":"https://at.adobe.com/9mrOKqpKlGcBc4wK","purpose":"Modern unbranded gaming console and wireless controller","credit":"Wasin Pirom","alt":"Modern unbranded gaming console and wireless controller"},"Monitors & Displays":{"src":"https://images.pexels.com/photos/27559482/pexels-photo-27559482.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Widescreen monitor and gaming peripherals on a clean desk","credit":"Minh Phuc","alt":"Widescreen monitor, keyboard, mouse and controller on a clean desk"},"Keyboards":{"src":"https://images.pexels.com/photos/15372897/pexels-photo-15372897.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Mechanical keyboard detail","credit":"Pew Nguyen"},"Mice":{"src":"https://images.pexels.com/photos/16311111/pexels-photo-16311111.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"White honeycomb gaming mouse on a dark surface","credit":"Sogi .","alt":"White honeycomb gaming mouse on a dark surface"},"Mousepads":{"src":"https://images.pexels.com/photos/7430757/pexels-photo-7430757.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Computer mouse resting on a mouse pad","credit":"Matthias Haltenhof","alt":"Black computer mouse on a mouse pad"},"Controllers":{"src":"https://images.pexels.com/photos/7773382/pexels-photo-7773382.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Close-up of hands using a wireless game controller; no face is visible in the source preview.","credit":"Artem Podrez","alt":"Close-up of hands holding a wireless gaming controller"},"Racing & Flight Controls":{"src":"https://images.pexels.com/photos/6498955/pexels-photo-6498955.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Hands holding a racing wheel in a virtual-reality gaming setup","credit":"Tima Miroshnichenko","alt":"Hands holding a racing wheel in a virtual-reality gaming setup"},"Gaming Chairs":{"src":"https://images.pexels.com/photos/19859074/pexels-photo-19859074.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Gaming chair and desktop gaming setup","credit":"Lucas Andrade"},"Gaming Headsets":{"src":"https://images.pexels.com/photos/10670819/pexels-photo-10670819.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Gaming headset placed beside laptop","credit":"Petar Starčević"},"Speakers & Soundbars":{"src":"https://images.pexels.com/photos/6892719/pexels-photo-6892719.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Home audio workstation with desktop speakers, monitor and microphone","credit":"cottonbro studio","alt":"Home audio workstation with desktop speakers and a microphone"},"Webcams":{"src":"https://images.pexels.com/photos/27904906/pexels-photo-27904906.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Three standalone webcams arranged on a desk beside a computer mouse","credit":"Jakub Zerdzicki","alt":"Three white webcams arranged on a desk with a computer mouse"},"Mirrorless Cameras":{"src":"https://at.adobe.com/4AuGvlpXKMT4Ld9y","purpose":"Unbranded mirrorless camera body","credit":"Richard L.","alt":"Unbranded mirrorless camera body"},"Action & Pocket Cameras":{"src":"https://at.adobe.com/bqLnIr7p36OmhbXp","purpose":"Compact rugged action camera","credit":"Sergey Meshkov","alt":"Compact rugged action camera"},"Camera & Studio Accessories":{"src":"https://at.adobe.com/DV3m9s5HOY9Imicc","purpose":"Professional camera zoom lens","credit":"Nguyen Huy","alt":"Professional camera zoom lens"},"Stream Deck & Control Surfaces":{"src":"https://at.adobe.com/Rkw6C0CXCHzWZYZs","purpose":"Desktop streaming control deck","credit":"Søubhik Bera","alt":"Desktop streaming control deck"},"Capture Cards":{"src":"https://at.adobe.com/RiAnXoy3Lb6bGl91","purpose":"Compact external HDMI capture card","credit":"Jakub Zerdzicki","alt":"Compact external HDMI capture card"},"Microphones":{"src":"https://at.adobe.com/h7ZaEijyPI7kdzqR","purpose":"Professional broadcast dynamic microphone","credit":"Jakub Zerdzicki","alt":"Professional broadcast dynamic microphone"},"Audio Interfaces":{"src":"https://at.adobe.com/YnPWwmkat6hTSYnW","purpose":"Compact two-channel USB audio interface","credit":"Søubhik Bera","alt":"Compact two-channel USB audio interface"},"Servers":{"src":"https://at.adobe.com/sP8xwiSUqd6lBeE1","purpose":"2U rackmount compute server with drive bays","credit":"Brett Sayles","alt":"2U rackmount compute server with drive bays"},"NAS":{"src":"https://at.adobe.com/C9H7E3sWEwClEv3W","purpose":"Four-bay NAS storage enclosure","credit":"Marta Branco","alt":"Four-bay NAS storage enclosure"},"Networking":{"src":"https://at.adobe.com/rQeVYaAzMPEXV1uY","purpose":"24-port managed ethernet network switch","credit":"Jakub Zerdzicki","alt":"24-port managed ethernet network switch"},"UPS & Power Backup":{"src":"https://at.adobe.com/9fMP9zXYSBnyfJHb","purpose":"Tower uninterruptible power supply with status display","credit":"Work With Sounds","alt":"Tower uninterruptible power supply with status display","creditText":"UPS photo: Work With Sounds (unmodified)","creditUrl":"https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG","licenseText":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},"Docking Stations":{"src":"https://at.adobe.com/dsxLfF554kbDnkrs","purpose":"Multiport USB-C docking station","credit":"Rann Vijay","alt":"Multiport USB-C docking station"},"Drawing Tablets":{"src":"https://at.adobe.com/2rZJNVdqYmLpsUUQ","purpose":"Pen display drawing tablet and stylus","credit":"Mike Murray","alt":"Pen display drawing tablet and stylus"},"Memory Cards & Flash":{"src":"https://at.adobe.com/EPaiK7iC9UYGACLb","purpose":"SD and microSD memory cards with reader","credit":"Alexey Demidov","alt":"SD and microSD memory cards with reader"},"Studio Accessories":{"src":"https://at.adobe.com/DyesOjTatW8ARQIn","purpose":"Professional studio and camera equipment","credit":"Jakub Zerdzicki"},"External & DAS Storage":{"src":"https://at.adobe.com/v3SsALAjLaY5SXZi","purpose":"Portable external SSD storage drive","credit":"Arina Krasnikova","alt":"Portable external SSD storage drive"},"Cables & Adapters":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:3c3e48e3-ba29-4118-bc13-01e3c303c79d","purpose":"Compact USB-C multiport hub","credit":"Rann Vijay","alt":"Compact USB-C multiport hub with HDMI, USB-A and card-reader ports"},"Rack & KVM Accessories":{"src":"https://at.adobe.com/aKOuHHZCQgjujkrs","purpose":"Rackmount KVM console drawer with integrated display and keyboard","credit":"Brett Sayles","alt":"Rackmount KVM console drawer with integrated display and keyboard"},"Creator Desktops":{"src":"https://at.adobe.com/YlPGbNmB2FdvnkO3","purpose":"Professional workstation desktop tower","credit":"Josh Sorenson","alt":"Professional workstation desktop tower"},"Custom & Prebuilt PCs":{"src":"https://at.adobe.com/QspOt3a8YN29YcU2","purpose":"Fully assembled custom desktop PC with tempered-glass side panel","credit":"Nikhil Pawar","alt":"Fully assembled custom desktop PC with tempered-glass side panel"}};
 const DESTINATION_MEDIA = {
   "Gamer": {src:"https://at.adobe.com/le5xBYF1LhzFcvfl",alt:"Gaming workstation with a desktop PC tower, dual monitors, keyboard and ambient lighting"},
   "Streamer": {src:"https://at.adobe.com/1lTewUC9TIkoglLP",alt:"Podcast microphone and recording setup"},
@@ -943,6 +943,7 @@ const DIGITAL_BRANDS = {
   "GameZone Bundles": ["gamezone"]
 };
 // Third-party platform names are rendered as text references only. Platform logos/wordmark artwork are archived outside the deploy payload pending individual written permissions and asset-specific licence review.
+const DIGITAL_CATEGORY_MEDIA = {"Digital Games & Editions":{"src":"https://at.adobe.com/a4y0LA5kVwrjZrzC","alt":"Generic game edition case and disc"},"Game Currency & Top-Ups":{"src":"https://at.adobe.com/kdfO2CEyZF8lVPLZ","alt":"Abstract digital top-up token with lightning symbol"},"Passes & Subscriptions":{"src":"https://at.adobe.com/aUVNrWlKGM1oSAlu","alt":"Generic digital membership card"},"Gift Cards & Wallets":{"src":"https://at.adobe.com/CyTwrr5MXMrALZ7O","alt":"Generic digital wallet illustration"},"GameZone Bundles":{"src":"https://at.adobe.com/3OgcxchcD4tt3vHy","alt":"Generic digital game bundle boxes"}};
 const BRAND_LABELS = {steam:"Steam",epicgames:"Epic Games",playstation:"PlayStation",xbox:"Xbox",nintendo:"Nintendo",ubisoft:"Ubisoft","publisher-issued":"Publisher / game issuer",gamezone:"GameZone"};
 const BRAND_ICON_URLS = {
   gamezone:"assets/gamezone-approved-circular.svg"
@@ -1197,6 +1198,50 @@ return searchText.includes(q);
 });
 }
 function productProfilesFor(item) {
+  if (item.name === 'Cables & Adapters') return [
+    {
+      tier:'USB-C CABLE',
+      title:'USB-C to USB-C cable',
+      detail:'For charging and data connections. Confirm supported power delivery, data rate and cable length for the host device.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:25b57215-11dd-402d-9718-2b8d5700c537',alt:'Braided USB-C to USB-C cable with two USB-C connectors'},
+      footLeft:'Cable type',footRight:'Power / data to verify'
+    },
+    {
+      tier:'DISPLAY CABLE',
+      title:'HDMI cable',
+      detail:'For displays, televisions and capture equipment. Match the HDMI version, bandwidth, refresh rate and cable length to the connected devices.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:7a7e33ac-c15b-4097-8292-b37c315ef79d',alt:'Braided HDMI cable with HDMI connectors'},
+      footLeft:'Video connection',footRight:'Version to verify'
+    },
+    {
+      tier:'DISPLAY CABLE',
+      title:'DisplayPort cable',
+      detail:'For compatible desktop displays. Check the required DisplayPort version, resolution, refresh rate and connector fit.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:28a19299-ce38-4497-8ec5-11eb8a9c0f7b',alt:'Braided DisplayPort cable'},
+      footLeft:'Video connection',footRight:'Version to verify'
+    },
+    {
+      tier:'NETWORK CABLE',
+      title:'Ethernet patch cable',
+      detail:'For wired network connections. Select the cable category and length to suit the network speed and installation environment.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:b88cecc3-84e7-4698-a219-3efce206801c',alt:'Blue braided Ethernet patch cable with RJ45 connectors'},
+      footLeft:'Network connection',footRight:'Category to verify'
+    },
+    {
+      tier:'MULTIPORT HUB',
+      title:'USB-C multiport hub',
+      detail:'Adds ports to a compatible USB-C host. Confirm video output, power passthrough, data speed and card-reader support.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:3c3e48e3-ba29-4118-bc13-01e3c303c79d',alt:'Compact USB-C multiport hub with several ports'},
+      footLeft:'Connectivity',footRight:'Host support to verify'
+    },
+    {
+      tier:'USB ADAPTER',
+      title:'USB-C to USB-A adapter',
+      detail:'Connects a USB-A accessory to a USB-C port. Check data rate, power requirements and whether the adapter direction matches the device.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:872ffd04-28df-4c0b-98c8-3d873f24a95d',alt:'Compact USB-C to USB-A adapter'},
+      footLeft:'Port adapter',footRight:'Direction to verify'
+    }
+  ];
   if (item.name === 'Motherboards') return [
     { tier: 'Value tier', title: 'Compact mATX / DDR5', detail: 'Space-efficient platform with the essentials for a balanced build.', image: CATEGORY_MEDIA.Motherboards },
     { tier: 'Balanced tier', title: 'ATX / DDR5 gaming board', detail: 'Upgrade-friendly layout with stronger expansion and storage planning.', image: CATEGORY_MEDIA.Motherboards },
@@ -1211,7 +1256,7 @@ function productProfilesFor(item) {
 }
 function productDeckMarkup(item) {
   const profiles = productProfilesFor(item);
-  return `<section class="product-deck" aria-label="${escapeHTML(item.name)} planning options"><div class="product-deck-head"><h3>Browse options</h3><p>Model and price to verify</p></div><div class="product-grid">${profiles.map(profile => `<article class="product-card"><div class="product-card-media">${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="product-card-glyph" aria-hidden="true">${iconFor(item.name)}</span>`}</div><div class="product-card-body"><span class="product-card-kicker">${escapeHTML(profile.tier)}</span><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(profile.detail)}</p><div class="product-card-foot"><span>Planning profile</span><span>Price pending</span></div></div></article>`).join('')}</div></section>`;
+  return `<section class="product-deck" aria-label="${escapeHTML(item.name)} planning options"><div class="product-deck-head"><h3>Browse options</h3><p>Models and prices are not verified listings</p></div><div class="product-grid">${profiles.map(profile => `<article class="product-card"><div class="product-card-media">${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="product-card-glyph" aria-hidden="true">${iconFor(item.name)}</span>`}</div><div class="product-card-body"><span class="product-card-kicker">${escapeHTML(profile.tier)}</span><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(profile.detail)}</p><div class="product-card-foot"><span>${escapeHTML(profile.footLeft || 'Planning profile')}</span><span>${escapeHTML(profile.footRight || 'Price pending')}</span></div></div></article>`).join('')}</div></section>`;
 }
 function renderEmptyCategoryDetail() {
 const host = document.getElementById('category-detail');
@@ -1271,13 +1316,23 @@ function renderDigitalCategories() {
 const host = document.getElementById('digital-category-grid');
 if (!host) return;
 const digitalItems = categories.filter(item => item.type === 'digital');
-host.innerHTML = digitalItems.map((item, index) => `
+host.innerHTML = digitalItems.map((item, index) => {
+  const media = DIGITAL_CATEGORY_MEDIA[item.name];
+  const visual = media
+    ? `<img class="digital-category-image" src="${escapeHTML(media.src)}" alt="${escapeHTML(media.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
+    : digitalCategoryGlyphMarkup(item.name);
+  return `
 <article class="digital-category-card">
-<div class="digital-cat-visual">${digitalCategoryGlyphMarkup(item.name)}<div class="digital-reference-block"><small class="digital-reference-title">PLATFORM / PUBLISHER REFERENCES</small><div class="digital-brand-grid">${digitalBrandMarkup(item.name)}</div><small class="digital-reference-note">TEXT ONLY · REGION AND ELIGIBILITY VARY</small></div></div>
-<span>0${index + 1} / DIGITAL CATEGORY</span>
-<h3>${escapeHTML(item.name)}</h3>
-<p>${escapeHTML(item.scope)}</p>
-</article>`).join('');
+  <div class="digital-cat-visual">${visual}</div>
+  <div class="digital-reference-block">
+    <small class="digital-reference-title">PLATFORM OPTIONS</small>
+    <div class="digital-brand-grid">${digitalBrandMarkup(item.name)}</div>
+  </div>
+  <span>0${index + 1} / DIGITAL CATEGORY</span>
+  <h3>${escapeHTML(item.name)}</h3>
+  <p>${escapeHTML(item.scope)}</p>
+</article>`;
+}).join('');
 }
 function openCategory(name) {
 const item = categories.find(entry => entry.name === name);
@@ -2499,5 +2554,53 @@ body{color:#142033!important;}
 }
 </style>
 
+
+<style id="stage2-catalogue-image-refinement">
+/* Five digital categories now use their own category artwork. */
+.digital-category-card{background:#FFFFFF!important;border:1px solid #E1E8F1!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(20,32,51,.035)!important;}
+.digital-cat-visual{
+  display:block!important;width:100%!important;height:124px!important;min-height:124px!important;
+  padding:0!important;margin:0 0 14px!important;overflow:hidden!important;
+  border:1px solid #E5EBF3!important;border-radius:10px!important;background:#F5F8FC!important;
+}
+.digital-category-image{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important;}
+.digital-reference-block{gap:5px!important;margin-bottom:11px!important;}
+.digital-reference-title{font-size:7px!important;letter-spacing:.11em!important;color:#71819A!important;}
+.digital-reference-note{display:none!important;}
+.digital-category-card>span{margin-top:auto!important;color:#246BFD!important;}
+.digital-category-card h3{color:#142033!important;}
+.digital-category-card p{color:#64748B!important;}
+/* Category details: white product surfaces, clear image frames and readable text. */
+.category-detail{
+  background:#FFFFFF!important;color:#142033!important;border:1px solid #DCE5F0!important;
+  box-shadow:0 12px 28px rgba(20,32,51,.06)!important;
+}
+.category-detail .eyebrow{color:#246BFD!important;}
+.category-detail h2{color:#142033!important;}
+.category-detail p,.category-detail .detail-meta{color:#617188!important;}
+.category-detail .detail-list li{color:#34445B!important;}
+.category-detail .detail-cta{color:#1E5FD1!important;}
+.category-detail .product-deck{border-top:1px solid #E5EBF2!important;}
+.category-detail .product-deck-head h3{color:#142033!important;}
+.category-detail .product-deck-head p{color:#74839A!important;}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;}
+.product-card{
+  background:#FFFFFF!important;border:1px solid #E0E8F1!important;border-radius:13px!important;
+  box-shadow:0 5px 14px rgba(20,32,51,.035)!important;
+}
+.product-card-media{height:142px!important;background:#F4F7FB!important;}
+.product-card-media img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important;}
+.product-card-body{padding:14px!important;}
+.product-card-kicker{color:#246BFD!important;}
+.product-card h4{color:#142033!important;}
+.product-card p{color:#64748B!important;}
+.product-card-foot{border-top:1px solid #E7EDF4!important;color:#64748B!important;}
+.product-card-foot span:last-child{color:#246BFD!important;}
+@media(max-width:640px){
+ .digital-cat-visual{height:112px!important;min-height:112px!important;}
+ .product-grid{grid-template-columns:1fr!important;}
+ .product-card-media{height:160px!important;}
+}
+</style>
 </body>
 </html>
