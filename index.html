@@ -1336,93 +1336,132 @@ function productProfilesFor(item) {
   ];
   if (item.name === 'Monitors & Displays') return [
     {
-      tier:'COMPACT DISPLAY',title:'24-inch Full HD monitor',
-      detail:'A compact desktop display for everyday work, study and casual gaming.',
-      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:710a89d4-6091-46f5-a325-5ff394f2cf69',alt:'24-inch flat desktop monitor with slim bezels'},
-      footLeft:'Display size',footRight:'Full HD / everyday use',
+      tier:'EVERYDAY / HOME OFFICE',
+      title:'ASUS VA24EHF',
+      detail:'A 23.8-inch Full HD IPS monitor for everyday work, study and casual gaming, with a 100Hz refresh rate and Adaptive-Sync.',
+      image:{src:'https://computerlounge.co.nz/cdn/shop/files/d5f5ab4e786073d5cbb855f0808001f83e16ed4a_60504_1.jpg?v=1720758594&width=1200',alt:'ASUS VA24EHF 23.8-inch Full HD monitor front view'},
+      footLeft:'ASUS · 23.8-inch',footRight:'Full HD · 100Hz',
       specs:[
-        {label:'Screen size',value:'24 inches'},
+        {label:'Brand',value:'ASUS'},
+        {label:'Model',value:'VA24EHF'},
+        {label:'Screen size',value:'23.8 inches'},
         {label:'Resolution',value:'Full HD · 1920 × 1080'},
+        {label:'Panel type',value:'IPS'},
+        {label:'Refresh rate',value:'100Hz'},
         {label:'Aspect ratio',value:'16:9'},
-        {label:'Panel options',value:'IPS or VA'},
-        {label:'Refresh rate',value:'75–100 Hz common range'},
-        {label:'HDR',value:'Basic or no HDR on many models'},
-        {label:'Connections',value:'HDMI and DisplayPort vary by model'}
+        {label:'Response time',value:'1ms MPRT'},
+        {label:'Brightness',value:'250 cd/m²'},
+        {label:'HDR',value:'Not specified'},
+        {label:'Connections',value:'1 × HDMI 1.4'},
+        {label:'Audio',value:'No built-in speakers'}
       ]
     },
     {
-      tier:'MAINSTREAM DISPLAY',title:'27-inch QHD monitor',
-      detail:'A sharp 27-inch display for gaming, multitasking and everyday creative work.',
-      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:a3cf96f7-904b-41fe-a62d-1eb8c019a7a6',alt:'27-inch thin-bezel desktop monitor'},
-      footLeft:'Display size',footRight:'QHD / high refresh',
+      tier:'HIGH-REFRESH GAMING',
+      title:'ASUS TUF Gaming VG27AQ3A',
+      detail:'A 27-inch QHD Fast IPS gaming monitor designed for sharp detail and smooth motion, with a maximum 180Hz refresh rate.',
+      image:{src:'https://www.overclockers.ua/peripheral/asus-tuf-gaming-vg27aq3a/06-big-asus-tuf-gaming-vg27aq3a.jpg',alt:'ASUS TUF Gaming VG27AQ3A 27-inch gaming monitor'},
+      footLeft:'ASUS TUF · 27-inch',footRight:'QHD · 180Hz',
       specs:[
+        {label:'Brand',value:'ASUS'},
+        {label:'Model',value:'TUF Gaming VG27AQ3A'},
         {label:'Screen size',value:'27 inches'},
         {label:'Resolution',value:'QHD · 2560 × 1440'},
+        {label:'Panel type',value:'Fast IPS'},
+        {label:'Refresh rate',value:'Up to 180Hz via DisplayPort'},
         {label:'Aspect ratio',value:'16:9'},
-        {label:'Panel options',value:'IPS or VA'},
-        {label:'Refresh rate',value:'144–180 Hz common range'},
-        {label:'HDR',value:'HDR10 support on selected models'},
-        {label:'Connections',value:'HDMI and DisplayPort; USB-C on selected models'}
+        {label:'Response time',value:'1ms GTG'},
+        {label:'Brightness',value:'250 cd/m²'},
+        {label:'HDR',value:'HDR10'},
+        {label:'Connections',value:'1 × DisplayPort 1.4 · 2 × HDMI 2.0'},
+        {label:'Audio',value:'2 × 2W built-in speakers'}
       ]
     },
     {
-      tier:'ULTRAWIDE DISPLAY',title:'34-inch curved ultrawide',
-      detail:'A wide curved screen for immersive gaming and a larger desktop workspace.',
-      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:36668eea-e3f9-4528-80f7-b58c4592385e',alt:'34-inch curved ultrawide monitor'},
-      footLeft:'Display format',footRight:'21:9 / curved screen',
+      tier:'ULTRAWIDE GAMING',
+      title:'LG UltraGear 34GP63A-B',
+      detail:'A 34-inch curved ultrawide monitor that gives games and workspaces more horizontal room, with a 160Hz refresh rate.',
+      image:{src:'https://www.lg.com/content/dam/channel/wcms/in/images/monitors/34gp63a-b_atr_eail_in_c/gallery/34GP63A-B-DZ-02.jpg?w=800',alt:'LG UltraGear 34GP63A-B 34-inch curved ultrawide monitor'},
+      footLeft:'LG UltraGear · 34-inch',footRight:'UWQHD · 160Hz',
       specs:[
+        {label:'Brand',value:'LG'},
+        {label:'Model',value:'UltraGear 34GP63A-B'},
         {label:'Screen size',value:'34 inches'},
         {label:'Resolution',value:'UWQHD · 3440 × 1440'},
+        {label:'Panel type',value:'VA'},
+        {label:'Refresh rate',value:'160Hz'},
         {label:'Aspect ratio',value:'21:9 ultrawide'},
-        {label:'Panel options',value:'VA or IPS'},
-        {label:'Refresh rate',value:'100–165 Hz common range'},
-        {label:'HDR',value:'HDR support depends on the model'},
-        {label:'Connections',value:'DisplayPort and HDMI; USB-C on selected models'}
+        {label:'Curvature',value:'1800R'},
+        {label:'Response time',value:'5ms GTG · 1ms MBR mode'},
+        {label:'Brightness',value:'300 cd/m² typical'},
+        {label:'HDR',value:'HDR10'},
+        {label:'Connections',value:'2 × HDMI · 1 × DisplayPort 1.4'},
+        {label:'Audio',value:'2 × 7W speakers with MaxxAudio'}
       ]
     },
     {
-      tier:'CREATOR DISPLAY',title:'27-inch 4K creator monitor',
-      detail:'A detailed 4K screen for photo editing, design and high-resolution everyday work.',
-      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:c373bf05-507e-4773-bf5b-37b6fa741f91',alt:'27-inch 4K creator monitor with an aluminium stand'},
-      footLeft:'4K detail',footRight:'Colour / USB-C features',
+      tier:'PROFESSIONAL / CREATOR',
+      title:'ASUS ProArt Display PA279CRV',
+      detail:'A 27-inch 4K IPS monitor for colour-sensitive creative work, with wide colour coverage and USB-C power delivery.',
+      image:{src:'https://dlcdnwebimgs.asus.com/gain/28581920-41a9-4ea9-a94f-fd6a83eb57fd/w692',alt:'ASUS ProArt Display PA279CRV 27-inch 4K monitor'},
+      footLeft:'ASUS ProArt · 27-inch',footRight:'4K · USB-C 96W',
       specs:[
+        {label:'Brand',value:'ASUS'},
+        {label:'Model',value:'ProArt Display PA279CRV'},
         {label:'Screen size',value:'27 inches'},
         {label:'Resolution',value:'4K UHD · 3840 × 2160'},
+        {label:'Panel type',value:'IPS'},
+        {label:'Refresh rate',value:'60Hz'},
         {label:'Aspect ratio',value:'16:9'},
-        {label:'Panel options',value:'IPS / wide-gamut options'},
-        {label:'Refresh rate',value:'60–144 Hz, depending on model'},
-        {label:'HDR',value:'HDR support varies by brightness class'},
-        {label:'Connections',value:'HDMI, DisplayPort and USB-C on selected models'}
+        {label:'Colour coverage',value:'99% DCI-P3 · 99% Adobe RGB'},
+        {label:'Colour accuracy',value:'Factory pre-calibrated · Delta E < 2'},
+        {label:'Brightness',value:'350 cd/m² typical · 400 cd/m² HDR peak'},
+        {label:'HDR',value:'HDR10 · VESA DisplayHDR 400'},
+        {label:'Connections',value:'2 × DisplayPort 1.4 · 2 × HDMI 2.0 · USB-C'},
+        {label:'USB-C power',value:'96W Power Delivery'}
       ]
     },
     {
-      tier:'LARGE 4K DISPLAY',title:'32-inch 4K HDR monitor',
-      detail:'A larger 4K screen for cinematic content, console gaming and detailed creative work.',
-      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:acbda39a-33fe-44ba-ad5a-df753ebd3b00',alt:'32-inch 4K HDR monitor with a slim stand'},
-      footLeft:'Large 4K screen',footRight:'HDR / brightness class',
+      tier:'LARGE 4K WORKSPACE',
+      title:'Samsung ViewFinity S7 S70H',
+      detail:'A 32-inch 4K monitor for detailed work and large-screen viewing, with a VA panel, HDR10 and a 60Hz refresh rate.',
+      image:{src:'https://images.samsung.com/is/image/samsung/p6pim/in/ls32h700eawxxl/gallery/in-viewfinity-s7-s70h-ls32h700eawxxl-553192767?$1164_776_PNG$=',alt:'Samsung ViewFinity S7 S70H 32-inch 4K monitor front view'},
+      footLeft:'Samsung ViewFinity · 32-inch',footRight:'4K · HDR10',
       specs:[
+        {label:'Brand',value:'Samsung'},
+        {label:'Model',value:'ViewFinity S7 S70H · LS32H700EAWXXL'},
         {label:'Screen size',value:'32 inches'},
         {label:'Resolution',value:'4K UHD · 3840 × 2160'},
+        {label:'Panel type',value:'VA'},
+        {label:'Refresh rate',value:'60Hz'},
         {label:'Aspect ratio',value:'16:9'},
-        {label:'Panel options',value:'IPS or VA'},
-        {label:'Refresh rate',value:'60–144 Hz common range'},
-        {label:'HDR',value:'HDR10; brightness and local dimming vary'},
-        {label:'Connections',value:'HDMI and DisplayPort; USB-C on selected models'}
+        {label:'Response time',value:'5ms GTG'},
+        {label:'Brightness',value:'300 cd/m² typical'},
+        {label:'Contrast ratio',value:'3000:1 typical'},
+        {label:'HDR',value:'HDR10'},
+        {label:'Connections',value:'1 × DisplayPort 1.2 · 1 × HDMI 2.0'}
       ]
     },
     {
-      tier:'SUPER ULTRAWIDE',title:'49-inch curved super ultrawide',
-      detail:'A very wide curved screen that combines the workspace of two side-by-side displays.',
-      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:b2fb9fa9-a975-4239-bb3e-eab9a0aa542c',alt:'49-inch super ultrawide curved desktop monitor'},
-      footLeft:'32:9 screen',footRight:'High refresh / wide workspace',
+      tier:'ULTRA-WIDE OLED GAMING',
+      title:'Samsung Odyssey OLED G9 G95SC',
+      detail:'A 49-inch curved OLED display with a super-ultrawide 32:9 canvas and 240Hz refresh rate for immersive gaming.',
+      image:{src:'https://thumb.pccomponentes.com/w-530-530/articles/1074/10740996/10164-samsung-g95sc-odyssey-oled-g9-49-oled-dqhd-240hz-freesync-premium-pro-curva-dae22ae4-f12d-4c3b-99e0-d66c425a9a81.jpg',alt:'Samsung Odyssey OLED G9 G95SC 49-inch curved OLED monitor'},
+      footLeft:'Samsung Odyssey OLED G9 · 49-inch',footRight:'Dual QHD · 240Hz',
       specs:[
+        {label:'Brand',value:'Samsung'},
+        {label:'Model',value:'Odyssey OLED G9 · G95SC'},
         {label:'Screen size',value:'49 inches'},
-        {label:'Resolution',value:'DQHD · 5120 × 1440'},
+        {label:'Resolution',value:'Dual QHD · 5120 × 1440'},
+        {label:'Panel type',value:'OLED'},
+        {label:'Refresh rate',value:'240Hz'},
         {label:'Aspect ratio',value:'32:9 super ultrawide'},
-        {label:'Panel options',value:'VA or QD-OLED, depending on model'},
-        {label:'Refresh rate',value:'120–240 Hz common range'},
-        {label:'HDR',value:'HDR support varies by panel and brightness'},
-        {label:'Connections',value:'DisplayPort, HDMI and USB-C on selected models'}
+        {label:'Curvature',value:'1800R'},
+        {label:'Response time',value:'0.03ms GTG'},
+        {label:'Brightness',value:'250 nits typical'},
+        {label:'HDR',value:'VESA DisplayHDR True Black 400'},
+        {label:'Connections',value:'DisplayPort 1.4 · HDMI 2.1 · Micro HDMI 2.1 · USB hub'},
+        {label:'Audio',value:'2 × 5W built-in speakers'}
       ]
     }
   ];
@@ -1751,6 +1790,17 @@ function productAttributeMeaning(label) {
     [/drive.bay|raid|backup/, 'Describes storage expansion and how data is organised or protected.'],
     [/network|ethernet|throughput|bandwidth|wifi/, 'Affects connection speed, capacity and how many devices can communicate.'],
     [/battery|runtime/, 'Describes how long a portable device can operate before it needs charging.'],
+    [/brand|manufacturer|company/, 'The company that designs or makes this product.'],
+    [/model/, 'The manufacturer’s model name or code. It identifies this exact product version.'],
+    [/brightness/, 'Measured in nits or cd/m². Higher brightness helps the screen remain clear in brighter rooms.'],
+    [/contrast ratio/, 'The difference between the brightest white and darkest black the display can show.'],
+    [/response time/, 'How quickly pixels change from one shade to another. It can affect motion blur in fast scenes.'],
+    [/colour coverage|color coverage|colour gamut/, 'How much of a colour standard the screen can reproduce. Higher coverage supports more accurate colour work.'],
+    [/colour accuracy|color accuracy/, 'How closely displayed colours match their intended values. Lower Delta E means a smaller visible colour difference.'],
+    [/curvature/, 'The curve radius describes how strongly the screen bends toward the viewer.'],
+    [/usb.c power|power delivery/, 'How much power the monitor can send to a connected laptop through USB-C.'],
+    [/speaker|audio/, 'Built-in speakers can play sound without a separate speaker system.'],
+
     [/camera|lens|sensor/, 'Affects image capture, detail, low-light performance and creative control.']
   ];
   const match = rules.find(([pattern]) => pattern.test(key));
