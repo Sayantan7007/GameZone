@@ -1786,9 +1786,9 @@ function productDetailMarkup(item, profile) {
         <p class="product-detail-kicker">${escapeHTML(profile.tier || item.name)}</p>
         <h3>${escapeHTML(profile.title)}</h3>
         <p class="product-detail-summary">${escapeHTML(summary)}</p>
-        <h4>${isTechnicalProduct ? 'Key specifications' : 'What to look for'}</h4>
+        <h4>${isTechnicalProduct ? 'Typical specifications' : 'Key features'}</h4>
         <div class="product-detail-facts">${facts.map(fact => `<div class="product-detail-fact"><span>${escapeHTML(fact.label)}</span><strong>${escapeHTML(fact.value)}</strong>${fact.meaning ? `<p>${escapeHTML(fact.meaning)}</p>` : ''}</div>`).join('')}</div>
-        ${brandNames.length ? `<div class="product-detail-brands"><h4>Brands in this category</h4><div>${brandNames.map(name => `<span>${escapeHTML(name)}</span>`).join('')}</div></div>` : ''}
+        ${brandNames.length ? `<div class="product-detail-brands"><h4>Popular brands</h4><div>${brandNames.map(name => `<span>${escapeHTML(name)}</span>`).join('')}</div></div>` : ''}
       </div>
     </div>
   </section>`;
