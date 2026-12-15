@@ -954,7 +954,7 @@ function imageMarkup(media, className, loading="lazy") {
   return `<span class="${className}"><img src="${src}" alt="${alt}" loading="${loading}" decoding="async" referrerpolicy="no-referrer"></span>`;
 }
 /* Art direction overrides: keep the catalogue focused on the object, not a person or a stray prop. */
-CATEGORY_MEDIA['Consoles & Handhelds'] = { src: 'https://images.pexels.com/photos/7773382/pexels-photo-7773382.jpeg?auto=compress&cs=tinysrgb&w=1000', purpose: 'Close-up controller detail for console and handheld gaming', alt: 'Close-up of a wireless gaming controller' };
+CATEGORY_MEDIA['Consoles & Handhelds'] = { src: 'https://at.adobe.com/9mrOKqpKlGcBc4wK', purpose: 'Unbranded modern home gaming console and wireless controller', alt: 'Modern gaming console with wireless controller' };
 CATEGORY_MEDIA['Tablets'] = { src: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=1200&q=85', purpose: 'Tablet device on a clean neutral surface', alt: 'Tablet device on a clean neutral surface' };
 function applyDestinationImages() {
   document.querySelectorAll('[data-destination]').forEach(card => {
@@ -1200,46 +1200,120 @@ return searchText.includes(q);
 function productProfilesFor(item) {
   if (item.name === 'Cables & Adapters') return [
     {
-      tier:'USB-C CABLE',
-      title:'USB-C to USB-C cable',
+      tier:'USB-C CABLE',title:'USB-C to USB-C cable',
       detail:'For charging and data connections. Confirm supported power delivery, data rate and cable length for the host device.',
       image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:25b57215-11dd-402d-9718-2b8d5700c537',alt:'Braided USB-C to USB-C cable with two USB-C connectors'},
       footLeft:'Cable type',footRight:'Power / data to verify'
     },
     {
-      tier:'DISPLAY CABLE',
-      title:'HDMI cable',
+      tier:'DISPLAY CABLE',title:'HDMI cable',
       detail:'For displays, televisions and capture equipment. Match the HDMI version, bandwidth, refresh rate and cable length to the connected devices.',
       image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:7a7e33ac-c15b-4097-8292-b37c315ef79d',alt:'Braided HDMI cable with HDMI connectors'},
       footLeft:'Video connection',footRight:'Version to verify'
     },
     {
-      tier:'DISPLAY CABLE',
-      title:'DisplayPort cable',
+      tier:'DISPLAY CABLE',title:'DisplayPort cable',
       detail:'For compatible desktop displays. Check the required DisplayPort version, resolution, refresh rate and connector fit.',
       image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:28a19299-ce38-4497-8ec5-11eb8a9c0f7b',alt:'Braided DisplayPort cable'},
       footLeft:'Video connection',footRight:'Version to verify'
     },
     {
-      tier:'NETWORK CABLE',
-      title:'Ethernet patch cable',
+      tier:'NETWORK CABLE',title:'Ethernet patch cable',
       detail:'For wired network connections. Select the cable category and length to suit the network speed and installation environment.',
       image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:b88cecc3-84e7-4698-a219-3efce206801c',alt:'Blue braided Ethernet patch cable with RJ45 connectors'},
       footLeft:'Network connection',footRight:'Category to verify'
     },
     {
-      tier:'MULTIPORT HUB',
-      title:'USB-C multiport hub',
+      tier:'MULTIPORT HUB',title:'USB-C multiport hub',
       detail:'Adds ports to a compatible USB-C host. Confirm video output, power passthrough, data speed and card-reader support.',
       image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:3c3e48e3-ba29-4118-bc13-01e3c303c79d',alt:'Compact USB-C multiport hub with several ports'},
       footLeft:'Connectivity',footRight:'Host support to verify'
     },
     {
-      tier:'USB ADAPTER',
-      title:'USB-C to USB-A adapter',
-      detail:'Connects a USB-A accessory to a USB-C port. Check data rate, power requirements and whether the adapter direction matches the device.',
+      tier:'USB ADAPTER',title:'USB-C to USB-A adapter',
+      detail:'Connects a USB-A accessory to a USB-C port. Check data rate, power requirements and adapter direction.',
       image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:872ffd04-28df-4c0b-98c8-3d873f24a95d',alt:'Compact USB-C to USB-A adapter'},
       footLeft:'Port adapter',footRight:'Direction to verify'
+    }
+  ];
+  if (item.name === 'Graphics Cards') return [
+    {
+      tier:'COMPACT GPU',title:'Dual-fan graphics card',
+      detail:'A shorter dual-fan card class for compact and mainstream builds. Verify card length, thickness, slot count and power connectors.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:552e3f5c-c01c-4c5c-b5e1-80fbb73cbaec',alt:'Compact dual-fan graphics card'},
+      footLeft:'Form factor',footRight:'Clearance to verify'
+    },
+    {
+      tier:'PERFORMANCE GPU',title:'Triple-fan graphics card',
+      detail:'A larger cooling design for higher-performance builds. Verify case clearance, board power and the required connector profile.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:d11f0f04-b696-4f27-a465-b4a5900f0aa4',alt:'High-performance triple-fan graphics card'},
+      footLeft:'Cooling layout',footRight:'Power to verify'
+    },
+    {
+      tier:'WORKSTATION GPU',title:'Dual-slot workstation accelerator',
+      detail:'A restrained dual-slot accelerator class for professional workloads. Confirm software, memory and display-output requirements.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:f97aa80c-1f01-4704-b38e-c8b194f0f386',alt:'Dual-slot workstation graphics accelerator'},
+      footLeft:'Workload fit',footRight:'Software to verify'
+    }
+  ];
+  if (item.name === 'PC Cases') return [
+    {
+      tier:'SMALL FORM FACTOR',title:'Compact Mini-ITX case',
+      detail:'A compact enclosure for a Mini-ITX build. Check GPU length, CPU cooler height, PSU format and airflow.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:4737b197-9b56-4f0a-8b31-7e76ca4c62de',alt:'Compact Mini-ITX PC case'},
+      footLeft:'Form factor',footRight:'Part clearance to verify'
+    },
+    {
+      tier:'AIRFLOW MID-TOWER',title:'Mesh mid-tower case',
+      detail:'A mainstream chassis layout with front mesh ventilation. Check motherboard support, GPU length and radiator mounting.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:a81083bf-7fd1-4e97-ad8c-6d7f28329e7b',alt:'Mesh-front mid-tower PC case'},
+      footLeft:'Airflow layout',footRight:'Radiator fit to verify'
+    },
+    {
+      tier:'FULL TOWER',title:'Dual-chamber full-tower case',
+      detail:'A larger chassis for complex layouts and generous component space. Check dimensions, radiator positions and desk footprint.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:fcdeeca5-e318-452d-9d30-72d181c16242',alt:'Dual-chamber full-tower PC case'},
+      footLeft:'Chassis size',footRight:'Dimensions to verify'
+    }
+  ];
+  if (item.name === 'CPU Cooling') return [
+    {
+      tier:'AIR COOLING',title:'Dual-tower air cooler',
+      detail:'A tower heatsink with two fans. Confirm socket mounting, cooler height, memory clearance and case support.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:d65022a5-f7f6-44d7-a1e1-cd4438cf8c43',alt:'Dual-tower CPU air cooler with two fans'},
+      footLeft:'Cooling type',footRight:'Socket / height to verify'
+    },
+    {
+      tier:'LIQUID COOLING',title:'240mm liquid AIO',
+      detail:'A closed-loop cooler with a 240mm radiator. Check radiator thickness, fan clearance and mounting support.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:38974c6d-edae-4964-9205-da1c4cd8b18f',alt:'240mm all-in-one liquid CPU cooler'},
+      footLeft:'Radiator class',footRight:'Case fit to verify'
+    },
+    {
+      tier:'LIQUID COOLING',title:'360mm liquid AIO',
+      detail:'A larger radiator class for builds with suitable mounting space. Confirm top or front support and clearance.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:db625a97-3a49-46d4-8710-992e0d1f1b23',alt:'360mm all-in-one liquid CPU cooler'},
+      footLeft:'Radiator class',footRight:'Case fit to verify'
+    }
+  ];
+  if (item.name === 'Storage') return [
+    {
+      tier:'M.2 NVMe',title:'M.2 NVMe solid-state drive',
+      detail:'A compact PCIe storage device. Verify supported M.2 size, PCIe generation, lane support and motherboard heatsink clearance.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:a05e7da4-b786-4320-9275-ec9b313479f6',alt:'M.2 NVMe solid-state drive'},
+      footLeft:'Storage interface',footRight:'Slot support to verify'
+    },
+    {
+      tier:'2.5-INCH SSD',title:'2.5-inch SATA SSD',
+      detail:'A solid-state drive for compatible SATA bays. Check SATA data and power connections, drive thickness and mounting space.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:bd393e1e-2370-4bae-acba-67953b18c080',alt:'2.5-inch SATA solid-state drive'},
+      footLeft:'Storage interface',footRight:'Bay / cable to verify'
+    },
+    {
+      tier:'3.5-INCH HDD',title:'3.5-inch hard disk drive',
+      detail:'A mechanical storage drive for bulk capacity. Check bay availability, SATA support, vibration and backup requirements.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:e488dfcc-d024-46d9-af97-b37c2d5ec0a8',alt:'3.5-inch desktop hard disk drive'},
+      footLeft:'Storage format',footRight:'Bay / backup to verify'
     }
   ];
   if (item.name === 'Motherboards') return [
