@@ -853,7 +853,7 @@ button,input,select,textarea{font-family:var(--body)}
 <div><label class="form-label" for="pc-preference">Space and acoustic preference</label><select id="pc-preference"><option value="balanced">Balanced desktop setup</option><option value="airflow">Airflow-first tower</option><option value="quiet">Quiet / low-noise priority</option><option value="compact-matx">Compact micro-ATX</option><option value="compact-itx">Small-form-factor / Mini-ITX</option><option value="upgrade">Upgrade-friendly layout</option><option value="custom">Custom build preference</option></select></div>
 </div></section>
 <div class="builder-form-grid"><div class="builder-main-column"><section class="builder-visualizer" id="pc-build-visual" aria-live="polite" aria-label="Custom PC concept preview"></section><div class="builder-slots" id="pc-slots"></div></div></div>
-<section class="builder-export-panel" aria-labelledby="pc-export-title"><div class="builder-export-heading"><p class="eyebrow">KEEP A COPY</p><h3 id="pc-export-title">Save or export your build</h3><p>Copy the brief, download a text file, or save your selections in this browser for your next visit.</p><p class="builder-export-note">Local saves stay on this browser and are not uploaded to GameZone.</p></div><div class="builder-export-actions"><button class="button button-outline-dark" type="button" data-action="copy-pc">Copy brief</button><button class="button button-red" type="button" data-action="download-pc">Download brief (.txt)</button><button class="button button-soft" type="button" data-action="save-pc">Save locally</button><button class="text-button" type="button" data-action="reset-pc">Reset PC planner</button></div></section>
+<section class="builder-export-panel" aria-labelledby="pc-export-title"><div class="builder-export-heading"><p class="eyebrow">YOUR BUILD SUMMARY</p><h3 id="pc-export-title">Take your build with you.</h3><p>A clean visual PDF with your preferences and selected components.</p></div><div class="builder-export-actions"><button class="button button-red" type="button" data-action="download-pc">Download Brief</button><button class="text-button" type="button" data-action="reset-pc">Reset PC Planner</button></div></section>
 </section>
 <section class="builder-panel" id="panel-server" role="tabpanel" aria-labelledby="tab-server" hidden>
 <div class="builder-intro-row"><div><p class="eyebrow">02 / SERVER & NAS</p><h2>Plan for the <em>workload.</em></h2></div><div class="builder-progress"><span id="server-progress-count">0 / 4 slots selected</span><div class="progress-track"><i id="server-progress-bar"></i></div></div></div>
@@ -866,7 +866,7 @@ button,input,select,textarea{font-family:var(--body)}
 <div><label class="form-label" for="server-preference">Deployment preference</label><select id="server-preference"><option value="tower">Tower / shelf deployment</option><option value="rack">Rack-mounted deployment</option><option value="quiet">Quiet home / office environment</option><option value="redundancy">Redundancy-first environment</option><option value="expandable">Expandable storage and networking</option><option value="custom">Custom deployment profile</option></select></div>
 </div></section>
 <div class="builder-form-grid"><div class="builder-main-column"><section class="builder-visualizer server-visualizer" id="server-build-visual" aria-live="polite" aria-label="Server and NAS concept preview"></section><div class="builder-slots" id="server-slots"></div></div></div>
-<section class="builder-export-panel" aria-labelledby="server-export-title"><div class="builder-export-heading"><p class="eyebrow">KEEP A COPY</p><h3 id="server-export-title">Save or export your plan</h3><p>Copy the brief, download a text file, or save your selections in this browser for your next visit.</p><p class="builder-export-note">Local saves stay on this browser and are not uploaded to GameZone.</p></div><div class="builder-export-actions"><button class="button button-outline-dark" type="button" data-action="copy-server">Copy brief</button><button class="button button-red" type="button" data-action="download-server">Download brief (.txt)</button><button class="button button-soft" type="button" data-action="save-server">Save locally</button><button class="text-button" type="button" data-action="reset-server">Reset server planner</button></div></section>
+<section class="builder-export-panel" aria-labelledby="server-export-title"><div class="builder-export-heading"><p class="eyebrow">YOUR PLAN SUMMARY</p><h3 id="server-export-title">Take your plan with you.</h3><p>A clean visual PDF with your environment and selected infrastructure.</p></div><div class="builder-export-actions"><button class="button button-red" type="button" data-action="download-server">Download Brief</button><button class="text-button" type="button" data-action="reset-server">Reset Server Planner</button></div></section>
 </section>
 </div>
 </section>
@@ -2116,38 +2116,223 @@ function renderBuildPreview(type, values) {
     <div class="builder-preview-foot"><span>Configuration direction</span><strong>${escapeHTML(purpose)}</strong></div>`;
 }
 
-function createBuildBrief(type) {
+function collectBuildBriefData(type) {
   const isPc = type === 'pc';
-  const slots = isPc ? pcSlots : serverSlots;
   const prefix = isPc ? 'pc' : 'server';
-  const values = slotValues(slots, prefix);
-  const title = isPc ? 'GAMEZONE — CUSTOM PC BUILD BRIEF' : 'GAMEZONE — SERVER & NAS BRIEF';
-  const budget = document.getElementById(`${prefix}-budget`);
-  const mode = document.getElementById(`${prefix}-mode`);
-  const preference = document.getElementById(`${prefix}-preference`);
-  const lines = [title, '='.repeat(title.length), '', `Created: ${new Date().toLocaleString()}`, ''];
-  if (isPc) {
-    lines.push(`Primary purpose: ${document.getElementById('pc-purpose')?.value || ''}`);
-    lines.push(`Display target: ${document.getElementById('pc-resolution')?.value || ''}`);
-    lines.push(`Target budget range: ${budget?.selectedOptions?.[0]?.textContent.trim() || 'Not decided'}`);
-    lines.push(`Build path: ${mode?.selectedOptions?.[0]?.textContent.trim() || 'Guided parts selection'}`);
-    lines.push(`Space / acoustic preference: ${preference?.selectedOptions?.[0]?.textContent.trim() || 'Not specified'}`);
-    lines.push('', 'COMPONENT PROFILES');
-  } else {
-    lines.push(`Primary environment: ${document.getElementById('server-purpose')?.value || ''}`);
-    lines.push(`Target budget range: ${budget?.selectedOptions?.[0]?.textContent.trim() || 'Not decided'}`);
-    lines.push(`Planning path: ${mode?.selectedOptions?.[0]?.textContent.trim() || 'Guided infrastructure selection'}`);
-    lines.push(`Deployment preference: ${preference?.selectedOptions?.[0]?.textContent.trim() || 'Not specified'}`);
-    lines.push('', 'INFRASTRUCTURE PROFILES');
-  }
-  values.forEach((item, index) => {
-    lines.push(`${index + 1}. ${item.title}: ${item.value || 'Not selected'}`);
-    if (item.detail) lines.push(`   ${item.detailLabel || 'Planning detail'}: ${item.detail}`);
-  });
-
-  return lines.join('\n');
+  const slots = isPc ? pcSlots : serverSlots;
+  const values = slotValues(slots, prefix).filter(item => item.value);
+  const selectedText = function(id) {
+    const el = document.getElementById(id);
+    return el && el.selectedOptions && el.selectedOptions[0]
+      ? el.selectedOptions[0].textContent.trim()
+      : 'Not selected';
+  };
+  const preferences = isPc ? [
+    {label:'Purpose',value:selectedText('pc-purpose')},
+    {label:'Display target',value:selectedText('pc-resolution')},
+    {label:'Budget range',value:selectedText('pc-budget')},
+    {label:'Build path',value:selectedText('pc-mode')},
+    {label:'Space and acoustics',value:selectedText('pc-preference')}
+  ] : [
+    {label:'Environment',value:selectedText('server-purpose')},
+    {label:'Budget range',value:selectedText('server-budget')},
+    {label:'Build path',value:selectedText('server-mode')},
+    {label:'Deployment',value:selectedText('server-preference')}
+  ];
+  return {
+    type:type,
+    title:isPc ? 'Custom PC Build Brief' : 'Server and NAS Build Brief',
+    subtitle:isPc ? 'A visual summary of your selected PC setup.' : 'A visual summary of your selected infrastructure setup.',
+    createdAt:new Date().toLocaleDateString(),
+    preferences:preferences,
+    components:values.map(function(item){
+      return {
+        title:item.title,
+        value:item.value,
+        detail:item.detail || '',
+        detailLabel:item.detailLabel || 'Selected configuration'
+      };
+    }),
+    total:slots.length
+  };
 }
-
+function pdfSafeText(value) {
+  return String(value == null ? '' : value)
+    .normalize('NFKD')
+    .replace(/₹/g,'INR ')
+    .replace(/[×✕]/g,'x')
+    .replace(/[–—−]/g,'-')
+    .replace(/[•·]/g,'-')
+    .replace(/[“”]/g,'"')
+    .replace(/[‘’]/g,"'")
+    .replace(/[™®]/g,'')
+    .replace(/°/g,' deg')
+    .replace(/[^\x20-\x7E]/g,'')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function pdfEscape(value) {
+  return pdfSafeText(value).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+}
+function pdfWrap(value,maxChars) {
+  const words=pdfSafeText(value).split(/\s+/).filter(Boolean);
+  const lines=[];
+  let line='';
+  words.forEach(function(word){
+    const next=line ? line+' '+word : word;
+    if(next.length>maxChars && line){lines.push(line);line=word;}
+    else line=next;
+  });
+  if(line)lines.push(line);
+  return lines.length ? lines : [''];
+}
+function buildBuildBriefPdf(data) {
+  const pageW=595;
+  const pageH=842;
+  const margin=46;
+  const contentW=pageW-margin*2;
+  const pages=[];
+  let commands=[];
+  let y=0;
+  let pageNo=0;
+  const ink=[0.11,0.16,0.23];
+  const muted=[0.39,0.45,0.54];
+  const blue=[0.18,0.36,0.68];
+  const red=[0.79,0.23,0.28];
+  const pale=[0.95,0.97,0.99];
+  const line=[0.86,0.89,0.93];
+  const rgb=function(c){return c.map(function(v){return Number(v).toFixed(3);}).join(' ');};
+  const rect=function(x,yy,w,h,fill,stroke){
+    if(fill)commands.push(rgb(fill)+' rg '+x+' '+yy+' '+w+' '+h+' re f');
+    if(stroke)commands.push(rgb(stroke)+' RG 0.8 w '+x+' '+yy+' '+w+' '+h+' re S');
+  };
+  const write=function(value,x,yy,size,bold,color){
+    commands.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+rgb(color||ink)+' rg 1 0 0 1 '+x+' '+yy+' Tm ('+pdfEscape(value)+') Tj ET');
+  };
+  function startPage(){
+    pageNo++;
+    commands=[];
+    rect(0,0,pageW,pageH,[1,1,1]);
+    rect(0,pageH-112,pageW,112,[0.055,0.09,0.15]);
+    rect(0,pageH-112,7,112,red);
+    write('GAMEZONE  /  BUILD LAB',margin,pageH-34,9,true,[0.79,0.86,0.95]);
+    write(data.title.toUpperCase(),margin,pageH-64,21,true,[1,1,1]);
+    write(data.subtitle,margin,pageH-86,9,false,[0.82,0.87,0.93]);
+    write(data.createdAt,pageW-margin-90,pageH-34,8,false,[0.82,0.87,0.93]);
+    y=pageH-142;
+  }
+  function finishPage(){
+    rect(margin,38,contentW,0.8,line);
+    write('GAMEZONE  /  YOUR SETUP, YOUR WAY',margin,23,7,true,muted);
+    write('PAGE '+pageNo,pageW-margin-36,23,7,true,muted);
+    pages.push(commands.join('\n'));
+  }
+  function newPage(sectionTitle){
+    finishPage();
+    startPage();
+    y-=4;
+    write(sectionTitle.toUpperCase(),margin,y,9,true,blue);
+    y-=17;
+  }
+  startPage();
+  y-=4;
+  write('BUILD PREFERENCES',margin,y,9,true,blue);
+  y-=17;
+  const prefs=data.preferences||[];
+  const columns=2;
+  const gap=10;
+  const tileW=(contentW-gap)/columns;
+  const tileH=52;
+  for(let index=0;index<prefs.length;index++){
+    const row=Math.floor(index/columns);
+    const col=index%columns;
+    const x=margin+col*(tileW+gap);
+    const tileY=y-row*(tileH+9)-tileH;
+    rect(x,tileY,tileW,tileH,pale,line);
+    write(prefs[index].label.toUpperCase(),x+12,tileY+34,7,true,muted);
+    const valLines=pdfWrap(prefs[index].value,40);
+    write(valLines[0]||'Not selected',x+12,tileY+15,9,true,ink);
+  }
+  y-=Math.ceil(prefs.length/columns)*(tileH+9)+8;
+  if(y<150)newPage('Selected components');
+  else {
+    y-=4;
+    write(data.type==='pc'?'SELECTED COMPONENTS':'SELECTED INFRASTRUCTURE',margin,y,9,true,blue);
+    y-=17;
+  }
+  const comps=data.components||[];
+  if(!comps.length){
+    rect(margin,y-58,contentW,52,pale,line);
+    write('No components selected yet.',margin+14,y-27,11,true,ink);
+    write('Your brief will update as you choose components in the planner.',margin+14,y-43,8,false,muted);
+    y-=70;
+  } else {
+    comps.forEach(function(item,index){
+      const valueLines=pdfWrap(item.value,66);
+      const detailLines=item.detail?pdfWrap(item.detailLabel+': '+item.detail,86):[];
+      const cardH=56+Math.max(0,valueLines.length-1)*12+detailLines.length*11;
+      if(y-cardH<62)newPage('Selected components - continued');
+      const cardY=y-cardH;
+      rect(margin,cardY,contentW,cardH,pale,line);
+      rect(margin,cardY,4,cardH,blue);
+      write(String(index+1).padStart(2,'0'),margin+15,cardY+cardH-23,9,true,blue);
+      write(item.title,margin+48,cardY+cardH-23,9,true,ink);
+      valueLines.forEach(function(lineText,i){
+        write(lineText,margin+48,cardY+cardH-39-i*12,9,true,ink);
+      });
+      const detailStart=cardY+cardH-39-valueLines.length*12;
+      detailLines.forEach(function(lineText,i){
+        write(lineText,margin+48,detailStart-i*11,7.5,false,muted);
+      });
+      y=cardY-9;
+    });
+  }
+  finishPage();
+  const objects=[];
+  objects[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  objects[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+  objects[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>';
+  const kids=[];
+  let nextId=5;
+  pages.forEach(function(stream){
+    const pageId=nextId++;
+    const contentId=nextId++;
+    kids.push(pageId+' 0 R');
+    objects[pageId]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pageW+' '+pageH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+contentId+' 0 R >>';
+    objects[contentId]='<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream';
+  });
+  objects[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';
+  let pdf='%PDF-1.4\n';
+  const offsets=[0];
+  for(let id=1;id<objects.length;id++){
+    offsets[id]=pdf.length;
+    pdf+=id+' 0 obj\n'+objects[id]+'\nendobj\n';
+  }
+  const xrefOffset=pdf.length;
+  pdf+='xref\n0 '+objects.length+'\n0000000000 65535 f \n';
+  for(let id=1;id<objects.length;id++)pdf+=String(offsets[id]).padStart(10,'0')+' 00000 n \n';
+  pdf+='trailer\n<< /Size '+objects.length+' /Root 1 0 R >>\nstartxref\n'+xrefOffset+'\n%%EOF';
+  return new TextEncoder().encode(pdf);
+}
+function downloadBuildBriefPdf(type) {
+  try {
+    const data=collectBuildBriefData(type);
+    const bytes=buildBuildBriefPdf(data);
+    const blob=new Blob([bytes],{type:'application/pdf'});
+    const url=URL.createObjectURL(blob);
+    const anchor=document.createElement('a');
+    anchor.href=url;
+    anchor.download=type==='pc'?'gamezone-pc-build-brief.pdf':'gamezone-server-nas-brief.pdf';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(function(){URL.revokeObjectURL(url);},1500);
+    showToast('Your visual PDF brief has been downloaded.');
+  } catch(error) {
+    console.error('GameZone PDF export failed:',error);
+    showToast('The PDF could not be created. Please try again.');
+  }
+}
 async function copyText(text) {
 try {
 if (navigator.clipboard && window.isSecureContext) {
@@ -2180,47 +2365,6 @@ anchor.remove();
 window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 showToast('Your planning brief has been downloaded.');
 }
-function getBuilderState(type) {
-  const slots = type === 'pc' ? pcSlots : serverSlots;
-  const data = {
-    slots: slotValues(slots, type),
-    purpose: document.getElementById(type === 'pc' ? 'pc-purpose' : 'server-purpose')?.value || '',
-    budget: document.getElementById(`${type}-budget`)?.value || '',
-    mode: document.getElementById(`${type}-mode`)?.value || '',
-    preference: document.getElementById(`${type}-preference`)?.value || ''
-  };
-  if (type === 'pc') data.resolution = document.getElementById('pc-resolution')?.value || '';
-  return data;
-}
-function loadBuilderState(type) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(`gz-${type}-brief`) || 'null');
-    if (!saved) return;
-    const slots = type === 'pc' ? pcSlots : serverSlots;
-    slots.forEach((slot, index) => {
-      const select = document.getElementById(`${type}-slot-${index}`);
-      const detail = document.getElementById(`${type}-detail-${index}`);
-      const oldSlot = saved.slots?.[index] || {};
-      const desiredChoice = oldSlot.choice || '';
-      const validChoice = desiredChoice && Array.from(select?.options || []).some(option => option.value === desiredChoice);
-      if (select) select.value = validChoice ? desiredChoice : (oldSlot.value ? 'custom' : '');
-      const desiredDetail = oldSlot.detailChoice || '';
-      const validDetail = desiredDetail && Array.from(detail?.options || []).some(option => option.value === desiredDetail);
-      if (detail) detail.value = validDetail ? desiredDetail : '';
-    });
-    const purpose = document.getElementById(type === 'pc' ? 'pc-purpose' : 'server-purpose');
-    const budget = document.getElementById(`${type}-budget`);
-    const mode = document.getElementById(`${type}-mode`);
-    const preference = document.getElementById(`${type}-preference`);
-    if (purpose && saved.purpose && Array.from(purpose.options).some(option => option.value === saved.purpose)) purpose.value = saved.purpose;
-    if (budget && saved.budget && Array.from(budget.options).some(option => option.value === saved.budget)) budget.value = saved.budget;
-    if (mode && saved.mode && Array.from(mode.options).some(option => option.value === saved.mode)) mode.value = saved.mode;
-    if (preference && saved.preference && Array.from(preference.options).some(option => option.value === saved.preference)) preference.value = saved.preference;
-    if (type === 'pc' && saved.resolution) document.getElementById('pc-resolution').value = saved.resolution;
-  } catch (error) {
-    // Local storage may be disabled; the planner remains usable in memory.
-  }
-}
 function resetBuilder(type) {
   const slots = type === 'pc' ? pcSlots : serverSlots;
   slots.forEach((slot, index) => {
@@ -2240,7 +2384,6 @@ function resetBuilder(type) {
   } else {
     document.getElementById('server-purpose').selectedIndex = 0;
   }
-  try { localStorage.removeItem(`gz-${type}-brief`); } catch (error) {}
   updateSlotState(type, slots);
   showToast('Planner reset.');
 }
@@ -2586,12 +2729,7 @@ const action = event.target.closest('[data-action]');
 if (action) {
 const name = action.dataset.action;
 const type = name.endsWith('-server') ? 'server' : 'pc';
-if (name === 'download-pc' || name === 'download-server') downloadText(`gamezone-${type}-brief.txt`, createBuildBrief(type));
-if (name === 'copy-pc' || name === 'copy-server') copyText(createBuildBrief(type));
-if (name === 'save-pc' || name === 'save-server') {
-try { localStorage.setItem(`gz-${type}-brief`, JSON.stringify(getBuilderState(type))); showToast('Planning brief saved in this browser.'); }
-catch (error) { showToast('Local storage is unavailable. Download the brief instead.'); }
-}
+if (name === 'download-pc' || name === 'download-server') downloadBuildBriefPdf(type);
 if (name === 'reset-pc' || name === 'reset-server') resetBuilder(type);
 }
 });
@@ -2731,8 +2869,6 @@ renderSlots('pc-slots', pcSlots, 'pc');
 renderSlots('server-slots', serverSlots, 'server');
 
 renderHomePlatformBrands();
-loadBuilderState('pc');
-loadBuilderState('server');
 refreshPCBuilderDependencies();
 updateSlotState('pc', pcSlots);
 updateSlotState('server', serverSlots);
@@ -3837,6 +3973,26 @@ html[data-theme="dark"] .performance-direction-row img{
 html[data-theme="dark"] .performance-visual-image,
 html[data-theme="dark"] .performance-visual-image>img{
   background:#0B1627!important;
+}
+</style>
+
+<style id="level3-visual-pdf-export">
+.builder-export-panel{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;padding:25px 28px!important;border:1px solid #DDE5EF!important;border-radius:18px!important;background:#F7F9FC!important;}
+.builder-export-heading{min-width:0!important;}
+.builder-export-heading .eyebrow{margin:0 0 7px!important;color:#246BFD!important;}
+.builder-export-heading h3{margin:0 0 7px!important;font-size:22px!important;line-height:1.15!important;color:#142033!important;}
+.builder-export-heading p{margin:0!important;color:#66768C!important;font-size:12px!important;line-height:1.5!important;}
+.builder-export-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:none!important;gap:10px!important;flex-wrap:wrap!important;}
+.builder-export-actions .button{min-height:44px!important;padding:0 18px!important;font-size:11px!important;}
+.builder-export-actions .text-button{min-height:42px!important;padding:0 14px!important;color:#3E5169!important;font-size:11px!important;font-weight:750!important;}
+html[data-theme="dark"] .builder-export-panel{background:#121F32!important;border-color:#30435B!important;}
+html[data-theme="dark"] .builder-export-heading h3{color:#F1F6FC!important;}
+html[data-theme="dark"] .builder-export-heading p{color:#B5C4D7!important;}
+html[data-theme="dark"] .builder-export-actions .text-button{color:#DDE8F5!important;}
+@media(max-width:720px){
+ .builder-export-panel{align-items:stretch!important;flex-direction:column!important;padding:21px!important;}
+ .builder-export-actions{justify-content:flex-start!important;}
+ .builder-export-actions .button{flex:1 1 180px!important;}
 }
 </style>
 </body>
