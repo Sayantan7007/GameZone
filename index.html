@@ -2164,11 +2164,12 @@ const item = categories.find(entry => entry.name === category.dataset.categoryNa
 if (!item) return;
 categoryModalTrigger = category;
 selectedCategory = item;
-currentDepartment = item.department;
-renderCatalogue();
-if (!document.getElementById('category-modal')?.classList.contains('is-open')) {
-  renderCategoryDetail(item);
-}
+document.querySelectorAll('[data-category-name]').forEach(button => {
+  const active = button === category;
+  button.classList.toggle('is-selected', active);
+  button.setAttribute('aria-pressed', String(active));
+});
+renderCategoryDetail(item);
 return;
 }
 const destination = event.target.closest('[data-destination]');
