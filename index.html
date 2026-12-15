@@ -1028,13 +1028,13 @@ let selectedCategory = null;
 let categoryModalTrigger = null;
 let toastTimer = null;
 const pcSlots = [
-{ key:'CPU', title:'Processor (CPU)', purpose:'Choose a processor platform before narrowing the motherboard selection.', mediaKey:'Processors', detailLabel:'CPU planning details', detailHint:'Retail / OEM and cooler support', options:[
+{ key:'CPU', title:'Processor (CPU)', purpose:'Choose the processor platform for your build.', mediaKey:'Processors', detailLabel:'CPU details', options:[
   {value:'amd-am5',label:'AMD AM5 platform · Ryzen 7000 / 8000G / 9000 families',platform:'amd-am5'},
   {value:'intel-lga1851',label:'Intel LGA1851 platform · Core Ultra 200S family',platform:'intel-lga1851'},
   {value:'intel-lga1700',label:'Intel LGA1700 platform · 12th–14th Gen Core families',platform:'intel-lga1700'},
   {value:'custom',label:'Other processor'}
 ], details:[{value:'boxed',label:'Retail boxed processor'},{value:'tray',label:'Tray / OEM processor'},{value:'cooler-included',label:'Bundled cooler included'},{value:'not-decided',label:'Not decided'}] },
-{ key:'Motherboard', title:'Motherboard', purpose:'Select a board family that matches the chosen CPU platform and memory generation.', mediaKey:'Motherboards', detailLabel:'Board planning details', detailHint:'Connectivity and expansion profile', options:[
+{ key:'Motherboard', title:'Motherboard', purpose:'Choose a motherboard that supports your processor and memory.', mediaKey:'Motherboards', detailLabel:'Motherboard details', options:[
   {value:'am5-atx',label:'AMD AM5 · ATX · DDR5',platform:'amd-am5',memory:'DDR5',formFactor:'ATX'},
   {value:'am5-matx',label:'AMD AM5 · micro-ATX · DDR5',platform:'amd-am5',memory:'DDR5',formFactor:'mATX'},
   {value:'am5-itx',label:'AMD AM5 · Mini-ITX · DDR5',platform:'amd-am5',memory:'DDR5',formFactor:'Mini-ITX'},
@@ -1046,7 +1046,7 @@ const pcSlots = [
   {value:'lga1700-ddr4-matx',label:'Intel LGA1700 · micro-ATX · DDR4',platform:'intel-lga1700',memory:'DDR4',formFactor:'mATX'},
   {value:'custom',label:'Other motherboard'}
 ], details:[{value:'wifi',label:'Wi-Fi and Bluetooth onboard'},{value:'wired',label:'Wired networking priority'},{value:'expansion',label:'Extra M.2 / PCIe expansion priority'},{value:'white-build',label:'White / themed board preference'},{value:'not-decided',label:'Not decided'}] },
-{ key:'GPU', title:'Graphics card (GPU)', purpose:'Choose a graphics performance class for the selected workload and display target.', mediaKey:'Graphics Cards', detailLabel:'Graphics planning details', detailHint:'Memory and connector profile', options:[
+{ key:'GPU', title:'Graphics card (GPU)', purpose:'Choose graphics power for your games or creative work.', mediaKey:'Graphics Cards', detailLabel:'Graphics details', options:[
   {value:'gpu-1080p',label:'Entry / 1080p gaming class'},
   {value:'gpu-1440p',label:'Performance / 1440p gaming class'},
   {value:'gpu-4k',label:'High-end / 4K gaming class'},
@@ -1054,17 +1054,17 @@ const pcSlots = [
   {value:'gpu-integrated',label:'Integrated graphics only'},
   {value:'custom',label:'Other graphics card'}
 ], details:[{value:'vram-8',label:'8GB VRAM class'},{value:'vram-12-16',label:'12–16GB VRAM class'},{value:'vram-20plus',label:'20GB+ VRAM class'},{value:'raytracing',label:'Ray tracing / AI acceleration priority'},{value:'not-decided',label:'Not decided'}] },
-{ key:'RAM', title:'Memory (RAM)', purpose:'Select a memory generation and capacity profile supported by the chosen motherboard.', mediaKey:'Memory (RAM)', detailLabel:'Memory planning details', detailHint:'Kit layout and memory profile', options:[
+{ key:'RAM', title:'Memory (RAM)', purpose:'Choose memory type and capacity for your motherboard.', mediaKey:'Memory (RAM)', detailLabel:'Memory details', options:[
   {value:'ddr5-16',label:'DDR5 · 16GB kit',memory:'DDR5'},
   {value:'ddr5-32',label:'DDR5 · 32GB kit',memory:'DDR5'},
   {value:'ddr5-64',label:'DDR5 · 64GB kit',memory:'DDR5'},
-  {value:'ddr5-96plus',label:'DDR5 · 96GB+ capacity profile',memory:'DDR5'},
+  {value:'ddr5-96plus',label:'DDR5 · 96GB+ kit',memory:'DDR5'},
   {value:'ddr4-16',label:'DDR4 · 16GB kit',memory:'DDR4'},
   {value:'ddr4-32',label:'DDR4 · 32GB kit',memory:'DDR4'},
-  {value:'ddr4-64',label:'DDR4 · 64GB capacity profile',memory:'DDR4'},
+  {value:'ddr4-64',label:'DDR4 · 64GB kit',memory:'DDR4'},
   {value:'custom',label:'Other memory kit'}
 ], details:[{value:'2x8',label:'2 × 8GB kit layout'},{value:'2x16',label:'2 × 16GB kit layout'},{value:'2x32',label:'2 × 32GB kit layout'},{value:'4-dimm',label:'Four-DIMM configuration'},{value:'not-decided',label:'Not decided'}] },
-{ key:'Storage', title:'Storage', purpose:'Choose system and project storage by interface and capacity profile.', mediaKey:'Storage', detailLabel:'Storage planning details', detailHint:'Drive count and workload', options:[
+{ key:'Storage', title:'Storage', purpose:'Choose fast storage for your system and files.', mediaKey:'Storage', detailLabel:'Storage details', options:[
   {value:'nvme-gen4-1tb',label:'PCIe Gen4 NVMe · 1TB'},
   {value:'nvme-gen4-2tb',label:'PCIe Gen4 NVMe · 2TB'},
   {value:'nvme-gen5-1tb',label:'PCIe Gen5 NVMe · 1TB'},
@@ -1073,7 +1073,7 @@ const pcSlots = [
   {value:'hdd-storage',label:'Hard disk storage'},
   {value:'custom',label:'Other storage setup'}
 ], details:[{value:'single-drive',label:'Single-drive setup'},{value:'system-project',label:'Separate system and project drives'},{value:'scratch',label:'Dedicated scratch / cache drive'},{value:'raid',label:'Multi-drive / RAID setup'},{value:'not-decided',label:'Not decided'}] },
-{ key:'PSU', title:'Power supply (PSU)', purpose:'Choose a power-supply planning tier; final wattage and connectors require an exact parts check.', mediaKey:'Power Supplies', detailLabel:'Power planning details', detailHint:'ATX and GPU connector profile', options:[
+{ key:'PSU', title:'Power supply (PSU)', purpose:'Choose a power supply suited to your processor and graphics card.', mediaKey:'Power Supplies', detailLabel:'Power details', options:[
   {value:'psu-650',label:'650W mainstream PSU'},
   {value:'psu-750',label:'750W performance PSU'},
   {value:'psu-850',label:'850W high-performance PSU'},
@@ -1081,7 +1081,7 @@ const pcSlots = [
   {value:'psu-sfx',label:'SFX / SFX-L compact PSU'},
   {value:'custom',label:'Other power supply'}
 ], details:[{value:'atx31',label:'ATX 3.1 / 12V-2x6 connector'},{value:'atx30',label:'ATX 3.0 / 12VHPWR connector'},{value:'pcie8',label:'PCIe 8-pin connectors'},{value:'sfx',label:'SFX / SFX-L form factor'},{value:'not-decided',label:'Not decided'}] },
-{ key:'Cooling', title:'CPU cooler', purpose:'Choose a cooling approach and verify the mounting kit, radiator and case clearances.', mediaKey:'CPU Cooling', detailLabel:'Cooling planning details', detailHint:'Socket mount and radiator dimensions', options:[
+{ key:'Cooling', title:'CPU cooler', purpose:'Choose air or liquid cooling for your build.', mediaKey:'CPU Cooling', detailLabel:'Cooling details', options:[
   {value:'air-single',label:'Single-tower air cooler'},
   {value:'air-dual',label:'Dual-tower air cooler'},
   {value:'aio-240',label:'240mm liquid AIO'},
@@ -1089,46 +1089,46 @@ const pcSlots = [
   {value:'low-profile',label:'Low-profile / compact cooler'},
   {value:'custom',label:'Other CPU cooler'}
 ], details:[{value:'am5-mount',label:'AMD AM5 mounting support required'},{value:'lga1851-mount',label:'Intel LGA1851 mounting support required'},{value:'lga1700-mount',label:'Intel LGA1700 mounting support required'},{value:'radiator-top',label:'Top radiator installation preference'},{value:'not-decided',label:'Not decided'}] },
-{ key:'Case', title:'Cabinet / case', purpose:'Choose a chassis format that supports the board size, GPU length, cooling and airflow plan.', mediaKey:'PC Cases', detailLabel:'Chassis planning details', detailHint:'GPU and radiator clearance profile', options:[
+{ key:'Case', title:'Cabinet / case', purpose:'Choose a case that fits your motherboard and components.', mediaKey:'PC Cases', detailLabel:'Case details', options:[
   {value:'case-atx',label:'ATX mid-tower · ATX / mATX / Mini-ITX',supports:'ATX,mATX,Mini-ITX'},
   {value:'case-airflow',label:'Airflow-first ATX tower · ATX / mATX / Mini-ITX',supports:'ATX,mATX,Mini-ITX'},
   {value:'case-matx',label:'Compact micro-ATX case · mATX / Mini-ITX',supports:'mATX,Mini-ITX'},
   {value:'case-itx',label:'Mini-ITX case · Mini-ITX only',supports:'Mini-ITX'},
   {value:'case-full',label:'Full tower · ATX / mATX / Mini-ITX',supports:'ATX,mATX,Mini-ITX'},
   {value:'custom',label:'Other PC case'}
-], details:[{value:'gpu-standard',label:'Standard GPU clearance profile'},{value:'gpu-extended',label:'Extended GPU clearance profile'},{value:'radiator-240',label:'240mm radiator support required'},{value:'radiator-360',label:'360mm radiator support required'},{value:'mesh-front',label:'Mesh-front airflow preference'},{value:'not-decided',label:'Not decided'}] }
+], details:[{value:'gpu-standard',label:'Standard GPU clearance'},{value:'gpu-extended',label:'Extended GPU clearance'},{value:'radiator-240',label:'240mm radiator support'},{value:'radiator-360',label:'360mm radiator support'},{value:'mesh-front',label:'Mesh-front airflow preference'},{value:'not-decided',label:'Not decided'}] }
 ];
 const serverSlots = [
-{ key:'Server', title:'Server compute node', purpose:'Choose a compute form factor and service profile.', mediaKey:'Servers', detailLabel:'Compute planning details', options:[
+{ key:'Server', title:'Server compute node', purpose:'Choose a server format for your workload.', mediaKey:'Servers', detailLabel:'Server details', options:[
   {value:'tower-server',label:'Tower server platform'},
   {value:'rack-1u',label:'1U rack server platform'},
   {value:'rack-2u',label:'2U rack server platform'},
   {value:'workstation-node',label:'Workstation-class compute node'},
   {value:'custom',label:'Custom server setup'}
-], details:[{value:'single-socket',label:'Single-socket compute'},{value:'dual-socket',label:'Dual-socket compute'},{value:'ecc-udimm',label:'ECC UDIMM memory profile'},{value:'ecc-rdimm',label:'ECC RDIMM memory profile'},{value:'redundant-psu',label:'Redundant PSU preference'},{value:'not-decided',label:'Not decided'}] },
-{ key:'NAS', title:'NAS storage array', purpose:'Choose an enclosure size and storage-growth profile.', mediaKey:'NAS', detailLabel:'NAS planning details', options:[
+], details:[{value:'single-socket',label:'Single-socket compute'},{value:'dual-socket',label:'Dual-socket compute'},{value:'ecc-udimm',label:'ECC UDIMM memory'},{value:'ecc-rdimm',label:'ECC RDIMM memory'},{value:'redundant-psu',label:'Redundant PSU preference'},{value:'not-decided',label:'Not decided'}] },
+{ key:'NAS', title:'NAS storage array', purpose:'Choose a NAS size for your storage needs.', mediaKey:'NAS', detailLabel:'Storage details', options:[
   {value:'nas-2bay',label:'2-bay desktop NAS'},
   {value:'nas-4bay',label:'4-bay desktop NAS'},
   {value:'nas-6-8bay',label:'6–8 bay NAS'},
   {value:'nas-12bay',label:'12-bay+ rack NAS'},
   {value:'custom',label:'Custom NAS setup'}
-], details:[{value:'capacity-8',label:'Up to 8TB raw capacity target'},{value:'capacity-16',label:'8–16TB raw capacity target'},{value:'capacity-32',label:'16–32TB raw capacity target'},{value:'capacity-64',label:'32–64TB+ raw capacity target'},{value:'redundancy',label:'RAID / redundancy planning required'},{value:'not-decided',label:'Not decided'}] },
-{ key:'Network equipment', title:'Network & gateway', purpose:'Choose a network speed tier and device role.', mediaKey:'Networking', detailLabel:'Network planning details', options:[
-  {value:'network-1g',label:'1GbE router / switch profile'},
-  {value:'network-2.5g',label:'2.5GbE network profile'},
-  {value:'network-10g',label:'10GbE network profile'},
-  {value:'network-poe',label:'Managed PoE switch profile'},
-  {value:'network-firewall',label:'Router / firewall appliance profile'},
+], details:[{value:'capacity-8',label:'Up to 8TB raw capacity target'},{value:'capacity-16',label:'8–16TB raw capacity target'},{value:'capacity-32',label:'16–32TB raw capacity target'},{value:'capacity-64',label:'32–64TB+ raw capacity target'},{value:'redundancy',label:'RAID / redundancy'},{value:'not-decided',label:'Not decided'}] },
+{ key:'Network equipment', title:'Network & gateway', purpose:'Choose network equipment and connection speed.', mediaKey:'Networking', detailLabel:'Network details', options:[
+  {value:'network-1g',label:'1GbE router / switch'},
+  {value:'network-2.5g',label:'2.5GbE network'},
+  {value:'network-10g',label:'10GbE network'},
+  {value:'network-poe',label:'Managed PoE switch'},
+  {value:'network-firewall',label:'Router / firewall appliance'},
   {value:'custom',label:'Custom network setup'}
-], details:[{value:'copper',label:'Copper Ethernet cabling'},{value:'fiber',label:'Fibre uplink / SFP profile'},{value:'poe',label:'PoE / PoE+ endpoints required'},{value:'vlan',label:'VLAN / managed network preference'},{value:'not-decided',label:'Not decided'}] },
-{ key:'UPS', title:'UPS power backup', purpose:'Choose a UPS class, then size it against measured load and runtime.', mediaKey:'UPS & Power Backup', detailLabel:'UPS planning details', options:[
+], details:[{value:'copper',label:'Copper Ethernet cabling'},{value:'fiber',label:'Fibre uplink / SFP'},{value:'poe',label:'PoE / PoE+ devices'},{value:'vlan',label:'VLAN / managed network'},{value:'not-decided',label:'Not decided'}] },
+{ key:'UPS', title:'UPS power backup', purpose:'Choose backup power for your equipment.', mediaKey:'UPS & Power Backup', detailLabel:'Backup power details', options:[
   {value:'ups-1kva',label:'Around 1kVA UPS'},
   {value:'ups-1.5kva',label:'Around 1.5kVA UPS'},
   {value:'ups-2-3kva',label:'2–3kVA UPS'},
   {value:'ups-online',label:'Online double-conversion UPS'},
   {value:'ups-rack',label:'Rack-mount UPS'},
   {value:'custom',label:'Custom UPS / backup setup'}
-], details:[{value:'runtime-10',label:'Around 10-minute runtime target'},{value:'runtime-20',label:'Around 20-minute runtime target'},{value:'runtime-30',label:'Around 30-minute runtime target'},{value:'shutdown',label:'Graceful shutdown / monitoring required'},{value:'not-decided',label:'Not decided'}] }
+], details:[{value:'runtime-10',label:'Around 10-minute runtime target'},{value:'runtime-20',label:'Around 20-minute runtime target'},{value:'runtime-30',label:'Around 30-minute runtime target'},{value:'shutdown',label:'Graceful shutdown / monitoring'},{value:'not-decided',label:'Not decided'}] }
 ];
 const iconPaths = {
 'Processors': '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/>',
@@ -2025,7 +2025,7 @@ function renderSlots(targetId, slots, prefix) {
         <select id="${prefix}-detail-${index}" data-build-detail="${escapeHTML(slot.key)}">
           <option value="">Not specified</option>${renderSelectOptions(slot.details, false)}
         </select>
-        <small class="slot-helper"></small>
+        
       </div>
     </article>`;
   }).join('');
