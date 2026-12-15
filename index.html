@@ -1337,21 +1337,93 @@ function productProfilesFor(item) {
   if (item.name === 'Monitors & Displays') return [
     {
       tier:'COMPACT DISPLAY',title:'24-inch Full HD monitor',
-      detail:'A compact desktop display class for everyday and space-conscious setups. Confirm panel type, refresh rate, stand adjustment and input ports.',
+      detail:'A compact desktop display for everyday work, study and casual gaming.',
       image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:710a89d4-6091-46f5-a325-5ff394f2cf69',alt:'24-inch flat desktop monitor with slim bezels'},
-      footLeft:'Display size',footRight:'Resolution / refresh to verify'
+      footLeft:'Display size',footRight:'Full HD / everyday use',
+      specs:[
+        {label:'Screen size',value:'24 inches'},
+        {label:'Resolution',value:'Full HD · 1920 × 1080'},
+        {label:'Aspect ratio',value:'16:9'},
+        {label:'Panel options',value:'IPS or VA'},
+        {label:'Refresh rate',value:'75–100 Hz common range'},
+        {label:'HDR',value:'Basic or no HDR on many models'},
+        {label:'Connections',value:'HDMI and DisplayPort vary by model'}
+      ]
     },
     {
       tier:'MAINSTREAM DISPLAY',title:'27-inch QHD monitor',
-      detail:'A larger desktop display class for gaming and work. Check native resolution, refresh rate, response behaviour, panel type and connectivity.',
+      detail:'A sharp 27-inch display for gaming, multitasking and everyday creative work.',
       image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:a3cf96f7-904b-41fe-a62d-1eb8c019a7a6',alt:'27-inch thin-bezel desktop monitor'},
-      footLeft:'Display size',footRight:'Panel / refresh to verify'
+      footLeft:'Display size',footRight:'QHD / high refresh',
+      specs:[
+        {label:'Screen size',value:'27 inches'},
+        {label:'Resolution',value:'QHD · 2560 × 1440'},
+        {label:'Aspect ratio',value:'16:9'},
+        {label:'Panel options',value:'IPS or VA'},
+        {label:'Refresh rate',value:'144–180 Hz common range'},
+        {label:'HDR',value:'HDR10 support on selected models'},
+        {label:'Connections',value:'HDMI and DisplayPort; USB-C on selected models'}
+      ]
     },
     {
       tier:'ULTRAWIDE DISPLAY',title:'34-inch curved ultrawide',
-      detail:'An expanded desktop workspace for multitasking and immersive use. Confirm aspect ratio, resolution, GPU output and desk space.',
+      detail:'A wide curved screen for immersive gaming and a larger desktop workspace.',
       image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:36668eea-e3f9-4528-80f7-b58c4592385e',alt:'34-inch curved ultrawide monitor'},
-      footLeft:'Display format',footRight:'GPU / desk fit to verify'
+      footLeft:'Display format',footRight:'21:9 / curved screen',
+      specs:[
+        {label:'Screen size',value:'34 inches'},
+        {label:'Resolution',value:'UWQHD · 3440 × 1440'},
+        {label:'Aspect ratio',value:'21:9 ultrawide'},
+        {label:'Panel options',value:'VA or IPS'},
+        {label:'Refresh rate',value:'100–165 Hz common range'},
+        {label:'HDR',value:'HDR support depends on the model'},
+        {label:'Connections',value:'DisplayPort and HDMI; USB-C on selected models'}
+      ]
+    },
+    {
+      tier:'CREATOR DISPLAY',title:'27-inch 4K creator monitor',
+      detail:'A detailed 4K screen for photo editing, design and high-resolution everyday work.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:c373bf05-507e-4773-bf5b-37b6fa741f91',alt:'27-inch 4K creator monitor with an aluminium stand'},
+      footLeft:'4K detail',footRight:'Colour / USB-C features',
+      specs:[
+        {label:'Screen size',value:'27 inches'},
+        {label:'Resolution',value:'4K UHD · 3840 × 2160'},
+        {label:'Aspect ratio',value:'16:9'},
+        {label:'Panel options',value:'IPS / wide-gamut options'},
+        {label:'Refresh rate',value:'60–144 Hz, depending on model'},
+        {label:'HDR',value:'HDR support varies by brightness class'},
+        {label:'Connections',value:'HDMI, DisplayPort and USB-C on selected models'}
+      ]
+    },
+    {
+      tier:'LARGE 4K DISPLAY',title:'32-inch 4K HDR monitor',
+      detail:'A larger 4K screen for cinematic content, console gaming and detailed creative work.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:acbda39a-33fe-44ba-ad5a-df753ebd3b00',alt:'32-inch 4K HDR monitor with a slim stand'},
+      footLeft:'Large 4K screen',footRight:'HDR / brightness class',
+      specs:[
+        {label:'Screen size',value:'32 inches'},
+        {label:'Resolution',value:'4K UHD · 3840 × 2160'},
+        {label:'Aspect ratio',value:'16:9'},
+        {label:'Panel options',value:'IPS or VA'},
+        {label:'Refresh rate',value:'60–144 Hz common range'},
+        {label:'HDR',value:'HDR10; brightness and local dimming vary'},
+        {label:'Connections',value:'HDMI and DisplayPort; USB-C on selected models'}
+      ]
+    },
+    {
+      tier:'SUPER ULTRAWIDE',title:'49-inch curved super ultrawide',
+      detail:'A very wide curved screen that combines the workspace of two side-by-side displays.',
+      image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:b2fb9fa9-a975-4239-bb3e-eab9a0aa542c',alt:'49-inch super ultrawide curved desktop monitor'},
+      footLeft:'32:9 screen',footRight:'High refresh / wide workspace',
+      specs:[
+        {label:'Screen size',value:'49 inches'},
+        {label:'Resolution',value:'DQHD · 5120 × 1440'},
+        {label:'Aspect ratio',value:'32:9 super ultrawide'},
+        {label:'Panel options',value:'VA or QD-OLED, depending on model'},
+        {label:'Refresh rate',value:'120–240 Hz common range'},
+        {label:'HDR',value:'HDR support varies by panel and brightness'},
+        {label:'Connections',value:'DisplayPort, HDMI and USB-C on selected models'}
+      ]
     }
   ];
   if (item.name === 'Keyboards') return [
@@ -1638,8 +1710,51 @@ function productProfilesFor(item) {
 }
 function productDeckMarkup(item) {
   const profiles = productProfilesFor(item);
-  return `<section class="product-deck" aria-label="${escapeHTML(item.name)} options"><div class="product-deck-head"><h3>Browse options</h3></div><div class="product-grid">${profiles.map(profile => `<article class="product-card"><div class="product-card-media"><div class="product-media-fallback" aria-hidden="true">${iconFor(item.name)}<span>${escapeHTML(profile.title)}</span></div>${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</div><div class="product-card-body"><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(profile.detail)}</p></div></article>`).join('')}</div></section>`;
+  return `<section class="product-deck" aria-label="${escapeHTML(item.name)} options">
+    <div class="product-deck-head"><h3>Browse options</h3><p>Choose an option to see its details.</p></div>
+    <div class="product-grid">${profiles.map((profile,index) => `<button type="button" class="product-card product-card-select" data-product-open data-product-index="${index}" aria-label="View details for ${escapeHTML(profile.title)}">
+      <div class="product-card-media"><div class="product-media-fallback" aria-hidden="true">${iconFor(item.name)}<span>${escapeHTML(profile.title)}</span></div>${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</div>
+      <div class="product-card-body"><small class="product-card-kicker">${escapeHTML(profile.tier || item.name)}</small><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(productCardSummary(profile))}</p><span class="product-card-open">View details <b aria-hidden="true">↗</b></span></div>
+    </button>`).join('')}</div>
+    <div class="product-detail-view" data-product-detail-view hidden></div>
+  </section>`;
 }
+function productCardSummary(profile) {
+  const source = String(profile.detail || '');
+  const parts = source.split(/(?<=[.!?])\\s+/).filter(Boolean);
+  const customerPart = parts.find(part => !/^(confirm|check|verify|ensure|validate|review|compare the exact)/i.test(part.trim()));
+  return (customerPart || parts[0] || profile.title).trim();
+}
+function productDetailMarkup(item, profile) {
+  const brands = Array.isArray(item.brands)
+    ? item.brands
+    : String(item.brands || '').split(/[,;|]/);
+  const brandNames = brands.map(x => String(x).trim()).filter(Boolean).slice(0,8);
+  const genericFacts = [
+    {label:'Product type',value:profile.tier || item.name},
+    {label:profile.footLeft || 'Main feature',value:profile.title},
+    {label:'Category',value:item.name}
+  ];
+  const facts = Array.isArray(profile.specs) && profile.specs.length ? profile.specs : genericFacts;
+  const summary = productCardSummary(profile);
+  const media = profile.image || CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
+  const image = media?.src ? `<img src="${escapeHTML(media.src)}" alt="${escapeHTML(media.alt || profile.title)}" loading="eager" decoding="async" referrerpolicy="no-referrer">` : '';
+  return `<section class="product-detail-page" aria-label="${escapeHTML(profile.title)} details">
+    <button type="button" class="product-detail-back" data-product-back><span aria-hidden="true">←</span> Back to ${escapeHTML(item.name)}</button>
+    <div class="product-detail-layout">
+      <div class="product-detail-image">${image}</div>
+      <div class="product-detail-copy">
+        <p class="product-detail-kicker">${escapeHTML(profile.tier || item.name)}</p>
+        <h3>${escapeHTML(profile.title)}</h3>
+        <p class="product-detail-summary">${escapeHTML(summary)}</p>
+        <h4>Key specifications</h4>
+        <div class="product-detail-facts">${facts.map(fact => `<div class="product-detail-fact"><span>${escapeHTML(fact.label)}</span><strong>${escapeHTML(fact.value)}</strong></div>`).join('')}</div>
+        ${brandNames.length ? `<div class="product-detail-brands"><h4>Brands in this category</h4><div>${brandNames.map(name => `<span>${escapeHTML(name)}</span>`).join('')}</div></div>` : ''}
+      </div>
+    </div>
+  </section>`;
+}
+
 function closeCategoryModal(restoreFocus = true) {
   const modal = document.getElementById('category-modal');
   const host = document.getElementById('category-detail');
@@ -2347,6 +2462,31 @@ document.querySelectorAll('[data-category-name]').forEach(button => {
 });
 renderCategoryDetail(item);
 return;
+}
+const productOpen = event.target.closest('[data-product-open]');
+if (productOpen) {
+  const item = selectedCategory || categories.find(entry => entry.name === document.getElementById('category-modal')?.dataset.categoryName);
+  const profiles = item ? productProfilesFor(item) : [];
+  const index = Number(productOpen.dataset.productIndex);
+  const profile = Number.isInteger(index) ? profiles[index] : null;
+  const deck = productOpen.closest('.product-deck');
+  const grid = deck?.querySelector('.product-grid');
+  const detail = deck?.querySelector('[data-product-detail-view]');
+  if (!item || !profile || !detail || !grid) return;
+  grid.hidden = true;
+  detail.hidden = false;
+  detail.innerHTML = productDetailMarkup(item, profile);
+  detail.scrollIntoView({behavior:'smooth',block:'start'});
+  return;
+}
+const productBack = event.target.closest('[data-product-back]');
+if (productBack) {
+  const deck = productBack.closest('.product-deck');
+  const grid = deck?.querySelector('.product-grid');
+  const detail = deck?.querySelector('[data-product-detail-view]');
+  if (detail) { detail.hidden = true; detail.replaceChildren(); }
+  if (grid) { grid.hidden = false; grid.querySelector('[data-product-open]')?.focus({preventScroll:true}); }
+  return;
 }
 const destination = event.target.closest('[data-destination]');
 if (destination) { routeForDestination(destination.dataset.destination); return; }
@@ -3508,6 +3648,63 @@ html[data-theme="dark"] .department-card .department-photo{
 html[data-theme="dark"] .builder-preview-part img{background:#1A2A40!important;}
 html[data-theme="dark"] .builder-visualizer-hero img{background:#0B1627!important;}
 html[data-theme="dark"] img{filter:none!important;}
+</style>
+
+<style id="level2-product-details">
+.product-card-select{
+  appearance:none!important;
+  width:100%!important;
+  padding:0!important;
+  color:inherit!important;
+  font:inherit!important;
+  text-align:left!important;
+  cursor:pointer!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+.product-card-select:hover{transform:translateY(-3px)!important;border-color:#9CB8E0!important;box-shadow:0 14px 28px rgba(20,32,51,.09)!important;}
+.product-card-select:focus-visible,.product-detail-back:focus-visible{outline:3px solid #6A9DF4!important;outline-offset:3px!important;}
+.product-card-open{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:11px;border-top:1px solid #E7EDF4;color:#245FC8;font-size:10px;font-weight:750;}
+.product-card-open b{font-size:15px;font-weight:500;}
+.product-detail-view[hidden]{display:none!important;}
+.product-detail-page{padding:10px 0 18px;}
+.product-detail-back{display:inline-flex;align-items:center;gap:9px;min-height:40px;margin:0 0 20px;padding:0 15px;border:1px solid #DCE5F0;border-radius:999px;background:#F7F9FC;color:#273A53;font-size:11px;font-weight:750;cursor:pointer;}
+.product-detail-back span{font-size:17px;}
+.product-detail-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,48px);align-items:start;}
+.product-detail-image{position:relative;display:flex;align-items:center;justify-content:center;min-height:360px;aspect-ratio:4/3;overflow:hidden;border:1px solid #E0E8F1;border-radius:18px;background:#F1F5F9;}
+.product-detail-image img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:15px;}
+.product-detail-copy{min-width:0;padding:4px 0;}
+.product-detail-kicker{margin:0 0 10px;color:#246BFD!important;font-size:9px!important;letter-spacing:.13em!important;font-weight:800!important;text-transform:uppercase;}
+.product-detail-copy h3{margin:0 0 12px;color:#142033!important;font-size:clamp(24px,3vw,36px)!important;line-height:1.08!important;letter-spacing:-.04em!important;}
+.product-detail-summary{margin:0 0 23px;color:#586A81!important;font-size:13px!important;line-height:1.7!important;}
+.product-detail-copy h4{margin:0 0 12px;color:#1E2A3A!important;font-size:14px!important;font-weight:800!important;}
+.product-detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.product-detail-fact{display:flex;flex-direction:column;gap:6px;min-width:0;padding:13px;border:1px solid #E2E9F1;border-radius:11px;background:#F7F9FC;}
+.product-detail-fact span{color:#697B91;font-size:9px;font-weight:700;letter-spacing:.04em;}
+.product-detail-fact strong{color:#1B2B42;font-size:12px;line-height:1.4;overflow-wrap:anywhere;}
+.product-detail-brands{margin-top:22px;}
+.product-detail-brands h4{margin-bottom:11px!important;}
+.product-detail-brands>div{display:flex;flex-wrap:wrap;gap:8px;}
+.product-detail-brands span{padding:7px 10px;border:1px solid #DDE6F1;border-radius:999px;background:#FFFFFF;color:#364C67;font-size:10px;font-weight:700;}
+html[data-theme="dark"] .product-card-open{border-color:#30435B;color:#9DBDFF!important;}
+html[data-theme="dark"] .product-detail-back{background:#1A2B42!important;border-color:#455D7A!important;color:#F1F6FC!important;}
+html[data-theme="dark"] .product-detail-image{background:#1A2A40!important;border-color:#30435B!important;}
+html[data-theme="dark"] .product-detail-copy h3,html[data-theme="dark"] .product-detail-copy h4{color:#F0F5FC!important;}
+html[data-theme="dark"] .product-detail-summary{color:#B6C5D8!important;}
+html[data-theme="dark"] .product-detail-fact{background:#16263B!important;border-color:#344B67!important;}
+html[data-theme="dark"] .product-detail-fact span{color:#AFC0D5!important;}
+html[data-theme="dark"] .product-detail-fact strong{color:#F0F5FC!important;}
+html[data-theme="dark"] .product-detail-brands span{background:#1A2B42!important;border-color:#455D7A!important;color:#DFE9F5!important;}
+@media(max-width:800px){
+ .product-detail-layout{grid-template-columns:1fr;gap:22px;}
+ .product-detail-image{min-height:0;max-height:400px;}
+}
+@media(max-width:520px){
+ .product-detail-page{padding:6px 0 12px;}
+ .product-detail-facts{grid-template-columns:1fr 1fr;gap:7px;}
+ .product-detail-fact{padding:10px;}
+ .product-detail-fact strong{font-size:11px;}
+ .product-detail-summary{font-size:12px!important;}
+}
 </style>
 </body>
 </html>
