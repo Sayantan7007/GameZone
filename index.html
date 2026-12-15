@@ -1263,13 +1263,13 @@ function renderCategoryDetail(item) {
     '</div><div class="category-detail-hero-media">' + media + '<span class="category-image-caption">GZ / CATEGORY REFERENCE</span></div></section>' +
     '<section class="category-criteria-section"><div class="category-section-heading"><div><span>02 / SELECTION FRAMEWORK</span><h2>What to compare</h2></div>' +
     '<p>Use these checks to compare candidate models consistently before considering a purchase.</p></div>' +
-    '<div class="category-criteria-grid">' + compare.map((point, index) => '<div class="category-criteria-item"><span>' + String(index + 1).padStart(2, '0') + '</span><p>' + escapeHTML(point.replace(/\\.$/, '')) + '</p></div>').join('') + '</div></section>' +
+    '<div class="category-criteria-grid">' + compare.map((point, index) => '<div class="category-criteria-item"><span>' + String(index + 1).padStart(2, '0') + '</span><p>' + escapeHTML(point.replace(/\.$/, '')) + '</p></div>').join('') + '</div></section>' +
     productDeckMarkup(item) +
     '<div class="category-detail-notice"><div><span>RELEASE STATUS</span><strong>' + (item.type === 'digital' ? 'Offer validation pending' : 'Product validation pending') + '</strong>' +
     '<p>No exact SKU, India stock status, warranty approval or GameZone selling price is represented as confirmed here.</p></div>' +
     '<button class="category-copy-button" type="button" data-copy-category="' + escapeHTML(item.name) + '">＋ Copy category brief</button></div>' +
   '</div>' ;
-  document.title = escapeHTML(item.name) + ' — GameZone';
+  document.title = item.name + ' — GameZone';
 }
 function renderCatalogue() {
   const host = document.getElementById('category-results');
