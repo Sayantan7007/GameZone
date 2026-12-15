@@ -571,10 +571,10 @@ button,input,select,textarea{font-family:var(--body)}
 .builder-preview-part span{display:block;color:#BAC7D9;font-size:8px;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
 .builder-preview-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 17px;border-top:1px solid rgba(226,237,255,.13);font-size:8px;color:#AFC0D5}
 .builder-preview-foot strong{color:#FF8A7A;font-weight:750}
-.builder-review-checks{padding:13px 16px;background:#F4F7FC;border:1px solid #DDE6F1;border-radius:12px;margin-top:13px}
-.builder-review-checks h4{margin:0 0 8px;color:#142033;font-size:10px;letter-spacing:.04em}
-.builder-review-checks ul{margin:0;padding-left:17px;display:grid;gap:5px;color:#627188;font-size:9px;line-height:1.55}
-.builder-review-checks .checks-note{margin:8px 0 0;color:#7A879A;font-size:8px}
+
+ h4{margin:0 0 8px;color:#142033;font-size:10px;letter-spacing:.04em}
+
+ .checks-note{margin:8px 0 0;color:#7A879A;font-size:8px}
 .builder-summary{border:1px solid #D9E2EF;border-radius:14px;background:#fff;color:#142033;box-shadow:0 12px 30px rgba(16,33,58,.07)}
 .builder-summary>.eyebrow{color:#246BFD}
 .builder-summary h3{font-family:var(--display);font-size:24px;font-weight:600;color:#142033}
@@ -1910,56 +1910,6 @@ function renderBuildPreview(type, values) {
     <div class="builder-visualizer-main"><div class="builder-visualizer-hero"><img src="${hero}" alt="${heroAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
     <div class="builder-visualizer-list">${cards || `<div class="builder-visualizer-empty"><strong>Start with your first component.</strong>${escapeHTML(empty)}</div>`}</div></div>
     <div class="builder-preview-foot"><span>Configuration direction</span><strong>${escapeHTML(purpose)}</strong></div>`;
-  renderBuilderChecks(type, values);
-}
-function renderBuilderChecks(type, values) {
-  const hostId = `${type}-review-checks`;
-  let host = document.getElementById(hostId);
-  const parent = document.getElementById(type === 'pc' ? 'pc-build-visual' : 'server-build-visual');
-  if (!host && parent) {
-    host = document.createElement('section');
-    host.id = hostId;
-    host.className = 'builder-review-checks';
-    host.setAttribute('aria-live', 'polite');
-    parent.appendChild(host);
-  }
-  if (!host) return;
-  const present = key => values.find(item => item.key === key && item.choice);
-  const checks = [];
-  if (type === 'pc') {
-    const cpu = present('CPU');
-    const board = present('Motherboard');
-    const gpu = present('GPU');
-    const ram = present('RAM');
-    const psu = present('PSU');
-    const cooler = present('Cooling');
-    const pcCase = present('Case');
-    if (cpu && board) {
-      if (cpu.platform && board.platform && cpu.platform !== board.platform) checks.push('Platform mismatch: the selected CPU family and motherboard socket profile do not match. Choose a board from the same platform family.');
-      else checks.push('CPU and motherboard: the selected platform family is aligned. Verify the exact CPU support list, BIOS version, board revision and India model code.');
-    } else checks.push('CPU and motherboard: choose a platform first; then select a board for that same socket family.');
-    if (board && ram) {
-      if (board.memory && ram.memory && board.memory !== ram.memory) checks.push(`Memory mismatch: this motherboard profile is ${board.memory}, while the selected memory profile is ${ram.memory}.`);
-      else checks.push('Memory: the selected DDR generation matches the board profile. Confirm the exact QVL, DIMM count, capacity ceiling and supported speed.');
-    } else checks.push('Memory: choose a motherboard profile before selecting DDR4 or DDR5 memory.');
-    if (board && pcCase && board.formFactor && pcCase.supports) {
-      const supported = pcCase.supports.split(',').map(x => x.trim());
-      if (!supported.includes(board.formFactor)) checks.push(`Case fit warning: the selected ${pcCase.value} chassis profile does not list ${board.formFactor} motherboard support.`);
-      else checks.push(`Case and board format: ${board.formFactor} is included in the selected chassis profile. Exact dimensions and clearance still need checking.`);
-    } else checks.push('Case fit: verify motherboard form factor, graphics-card length, cooler height and radiator support against the exact chassis.');
-    if (gpu && psu) checks.push('GPU and PSU: compare the exact graphics-card board power, transient demand, PSU wattage and 12V-2x6 / PCIe connector requirements. No wattage calculation is performed here.');
-    else checks.push('Power delivery: size the PSU only after the exact CPU and GPU models are selected; verify connectors and headroom from manufacturer specifications.');
-    if (cooler && cpu) checks.push('Cooling: verify the cooler mounting kit for the chosen socket, sustained thermal capacity, RAM clearance, case height and radiator position.');
-    if (present('Storage') && board) checks.push('Storage: confirm M.2 size, PCIe generation, board lane sharing, heatsink clearance and SATA support for the exact motherboard.');
-    if (!checks.length) checks.push('Select components to reveal relevant planning checks.');
-  } else {
-    if (present('Server') || present('NAS')) checks.push('Compute and storage: confirm CPU platform, ECC memory support, drive compatibility, RAID strategy and a separate backup copy.');
-    if (present('NAS')) checks.push('NAS: match drive count and drive type to the enclosure support list, usable capacity, RAID level and backup target.');
-    if (present('Network equipment') || present('NAS') || present('Server')) checks.push('Network: confirm client devices, switch fabric, port count, cabling, SFP modules, PoE budget and end-to-end throughput.');
-    if (present('UPS') || present('Server') || present('NAS')) checks.push('Power backup: calculate the real connected load, power factor and required runtime; compare UPS output watts, topology and battery replacement plan.');
-    if (!checks.length) checks.push('Choose infrastructure profiles to reveal relevant planning checks.');
-  }
-  host.innerHTML = `<h4>Component overview</h4><ul>${checks.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul><p class="checks-note">Review the selected components and key connection details.</p>`;
 }
 
 function createBuildBrief(type) {
@@ -2828,8 +2778,8 @@ img[src^="https://"]{background:transparent!important;}
 .builder-preview-part strong{font-size:10px}
 .builder-preview-part span{font-size:8px}
 .builder-preview-foot{padding:13px 20px}
-.builder-review-checks{margin:0;border:0;border-top:1px solid #DDE6F1;border-radius:0 0 20px 20px;padding:20px 24px;background:#F4F7FC}
-.builder-review-checks ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:8px}
+
+
 .builder-summary{grid-column:1;grid-row:auto;position:relative;top:auto;width:100%;border-radius:18px;padding:28px!important;box-shadow:0 14px 32px rgba(16,33,58,.08)}
 .builder-summary h3{font-size:32px;margin-top:4px}
 
@@ -2868,7 +2818,7 @@ img[src^="https://"]{background:transparent!important;}
   .builder-visualizer-hero{min-height:240px}
   .builder-visualizer-hero img{min-height:240px}
   .builder-visualizer-list{grid-template-columns:1fr 1fr;padding:14px}
-  .builder-review-checks ul{grid-template-columns:1fr}
+  
   .builder-summary{padding:22px!important}
 }
 @media(max-width:430px){
@@ -3306,7 +3256,7 @@ html[data-theme="dark"] .intro-rail{border-bottom-color:#30435B!important;}
 html[data-theme="dark"] .destination-card,html[data-theme="dark"] .destination-feature,
 html[data-theme="dark"] .department-card,html[data-theme="dark"] .category-card,
 html[data-theme="dark"] .builder-settings,html[data-theme="dark"] .builder-slot,
-html[data-theme="dark"] .builder-summary,html[data-theme="dark"] .builder-review-checks,
+html[data-theme="dark"] .builder-summary,html[data-theme="dark"] ,
 html[data-theme="dark"] .builder-visualizer,html[data-theme="dark"] .builder-export-panel,
 html[data-theme="dark"] .performance-controls,html[data-theme="dark"] .performance-result,
 html[data-theme="dark"] .digital-intro-band,html[data-theme="dark"] .digital-category-card,
@@ -3398,6 +3348,16 @@ html[data-theme="dark"] #view-about .about-boundary{background:#142238!important
 html[data-theme="dark"] #view-about .about-boundary h2 em{color:#9DBDFF!important;}
 html[data-theme="dark"] #view-about .boundary-visual{background:#1B2B42!important;}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none!important;}}
+</style>
+
+<style id="level2-builder-preview-readability">
+/* Build preview: keep the image board, selected parts and target; remove the unrelated checklist. */
+.builder-preview-part small{font-size:9px!important;letter-spacing:.09em!important;line-height:1.3!important}
+.builder-preview-part strong{font-size:12px!important;line-height:1.4!important}
+.builder-preview-part span{font-size:10px!important;line-height:1.45!important}
+.builder-preview-foot{font-size:10px!important;line-height:1.4!important;padding:14px 20px!important}
+.builder-preview-foot strong{font-size:13px!important;font-weight:750!important}
+.builder-visualizer-count{font-size:11px!important}
 </style>
 </body>
 </html>
