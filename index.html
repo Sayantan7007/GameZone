@@ -1831,10 +1831,6 @@ function renderCategoryDetail(item) {
   const modal = document.getElementById('category-modal');
   if (!host || !modal || !item) return;
 
-  const detailPoints = String(item.compareBy || item.detailFields || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
-  const customerPoints = detailPoints.filter(point => !/(price|stock|availability|seller|warranty|validation)/i.test(point));
-  const compare = customerPoints.length ? customerPoints : ['Key features', 'Supported formats', 'Typical use'];
-  const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
   let detailMarkup = '';
 
   try {
@@ -1843,7 +1839,6 @@ function renderCategoryDetail(item) {
 ${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-detail-media')}
 <h2 id="category-modal-title">${escapeHTML(item.name)}</h2>
 <p>${escapeHTML(item.scope)}</p>
-<ul class="detail-list">${compare.map(point => `<li>${escapeHTML(point.replace(/\\.$/, ''))}</li>`).join('')}</ul>
 ${productDeckMarkup(item)}
 
 </div>`;
