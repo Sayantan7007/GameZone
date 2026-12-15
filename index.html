@@ -1450,20 +1450,30 @@ function productDeckMarkup(item) {
 function closeCategoryModal(restoreFocus = true) {
   const modal = document.getElementById('category-modal');
   const host = document.getElementById('category-detail');
-  if (modal) modal.hidden = true;
+  const categoryName = modal?.dataset.categoryName || '';
+  if (modal) {
+    modal.classList.remove('is-open');
+    modal.setAttribute('hidden', '');
+    modal.setAttribute('aria-hidden', 'true');
+    delete modal.dataset.categoryName;
+  }
   if (host) {
     host.hidden = true;
-    host.innerHTML = '';
+    host.replaceChildren();
   }
   document.body.classList.remove('category-modal-open');
-  document.querySelector('.catalogue-results-grid')?.classList.remove('has-detail');
+  document.body.removeAttribute('data-active-category');
   selectedCategory = null;
   document.querySelectorAll('[data-category-name]').forEach(button => {
     button.classList.remove('is-selected');
     button.setAttribute('aria-pressed', 'false');
   });
-  if (restoreFocus && categoryModalTrigger && document.contains(categoryModalTrigger)) {
-    categoryModalTrigger.focus({ preventScroll: true });
+  const focusTarget = categoryName
+    ? [...document.querySelectorAll('[data-category-name]')].find(button => button.dataset.categoryName === categoryName)
+    : null;
+  const target = focusTarget || categoryModalTrigger;
+  if (restoreFocus && target && document.contains(target)) {
+    target.focus({ preventScroll: true });
   }
   categoryModalTrigger = null;
 }
@@ -1474,8 +1484,13 @@ function renderCategoryDetail(item) {
   const host = document.getElementById('category-detail');
   const modal = document.getElementById('category-modal');
   if (!host || !modal || !item) return;
+  if (modal.parentElement !== document.body) document.body.appendChild(modal);
   host.hidden = false;
-  modal.hidden = false;
+  modal.removeAttribute('hidden');
+  modal.setAttribute('aria-hidden', 'false');
+  modal.classList.add('is-open');
+  modal.dataset.categoryName = item.name;
+  document.body.dataset.activeCategory = item.name;
   document.body.classList.add('category-modal-open');
   document.querySelector('.catalogue-results-grid')?.classList.remove('has-detail');
   const detailPoints = String(item.compareBy || item.detailFields || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
@@ -1493,7 +1508,11 @@ ${productDeckMarkup(item)}
 <div class="detail-meta"><span>${item.type === 'digital' ? 'Offer validation pending' : 'Product validation pending'}</span><span>Not a live offer</span></div>
 <button class="detail-cta" type="button" data-copy-category="${escapeHTML(item.name)}"><span>＋</span> Copy category brief</button>
 </div>`;
-  document.getElementById('category-modal-close')?.focus({ preventScroll: true });
+  if (!host.innerHTML.trim()) {
+    host.innerHTML = `<div class="category-modal-error"><h2>${escapeHTML(item.name)}</h2><p>Product details could not be loaded. Close this window and reopen the category.</p></div>`;
+  }
+  const closeButton = document.getElementById('category-modal-close');
+  if (closeButton) closeButton.focus({ preventScroll: true });
 }
 function renderCatalogue() {
 const host = document.getElementById('category-results');
@@ -2141,9 +2160,15 @@ const filter = event.target.closest('[data-filter-department]');
 if (filter) { currentDepartment = filter.dataset.filterDepartment; selectedCategory = null; renderCatalogue(); return; }
 const category = event.target.closest('[data-category-name]');
 if (category) {
+const item = categories.find(entry => entry.name === category.dataset.categoryName) || null;
+if (!item) return;
 categoryModalTrigger = category;
-selectedCategory = categories.find(item => item.name === category.dataset.categoryName) || null;
+selectedCategory = item;
+currentDepartment = item.department;
 renderCatalogue();
+if (!document.getElementById('category-modal')?.classList.contains('is-open')) {
+  renderCategoryDetail(item);
+}
 return;
 }
 const destination = event.target.closest('[data-destination]');
@@ -2290,7 +2315,12 @@ window.addEventListener('error', event => {
 }, true);
 monitorRemoteImages();
 }
+function mountCategoryModal() {
+  const modal = document.getElementById('category-modal');
+  if (modal && modal.parentElement !== document.body) document.body.appendChild(modal);
+}
 function init() {
+mountCategoryModal();
 applyDestinationImages();
 document.getElementById('footer-year').textContent = new Date().getFullYear();
 renderSlots('pc-slots', pcSlots, 'pc');
@@ -2844,7 +2874,8 @@ body{color:#142033!important;}
 <style id="catalogue-category-modal">
 /* Catalogue category details now open as a wide, independent modal. */
 body.category-modal-open{overflow:hidden!important;}
-.category-modal[hidden]{display:none!important;}
+.category-modal[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+.category-modal.is-open:not([hidden]){display:grid!important;visibility:visible!important;pointer-events:auto!important;}
 .category-modal{
   position:fixed!important;inset:0!important;z-index:10050!important;
   display:grid!important;place-items:center!important;
