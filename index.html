@@ -796,7 +796,7 @@ button,input,select,textarea{font-family:var(--body)}
 <section class="section-block digital-teaser" aria-labelledby="digital-teaser-title">
 <div class="wrap digital-teaser-inner">
 <div><p class="eyebrow"><span class="eyebrow-line"></span> THE DIGITAL LIBRARY</p><h2 id="digital-teaser-title">Your next unlock<br><em>starts here.</em></h2><p>Explore the digital categories that connect games, platforms and memberships — with region and platform details treated as essential, not optional.</p><button class="button button-dark" type="button" data-route="digital">Explore digital categories <span aria-hidden="true">↗</span></button></div>
-<div class="digital-teaser-brand-stage" aria-label="Text-only examples of digital platform ecosystems"><p>PLATFORM ECOSYSTEMS</p><div class="digital-teaser-brand-grid" id="home-platform-brand-grid" aria-label="Text-only platform references"></div><small>Platform names appear as plain-text compatibility references only. No third-party logo artwork or endorsement is used.</small></div>
+<div class="digital-teaser-brand-stage" aria-label="Digital platform names"><p>PLATFORM ECOSYSTEMS</p><div class="digital-teaser-brand-grid" id="home-platform-brand-grid" aria-label="Digital platform names"></div></div>
 </div>
 </section>
 </section>
@@ -888,10 +888,10 @@ button,input,select,textarea{font-family:var(--body)}
 <div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE DIGITAL LIBRARY / 04</p><h1 id="digital-title">Your next unlock<br>starts <em>here.</em></h1></div><p>Digital products are not one-size-fits-all. Platform, account region, edition and validity define what is actually usable.</p></div>
 </div>
 <div class="wrap digital-page-wrap">
-<div class="digital-intro-band"><div><p class="eyebrow">FIVE DIGITAL CATEGORIES</p><h2>Choose the kind<br>of <em>access.</em></h2></div><p>The digital library helps identify the platform, region, edition, duration and redemption requirements that matter. Platform names appear only as plain-text compatibility references. Third-party logos and wordmark artwork are withheld from this review build pending asset-specific permissions; no affiliation or endorsement is implied. No digital items are offered for purchase here.</p></div>
+<div class="digital-intro-band"><div><p class="eyebrow">FIVE DIGITAL CATEGORIES</p><h2>Choose the kind<br>of <em>access.</em></h2></div><p>Browse game editions, top-ups, memberships, wallets and digital bundles. Each category brings the key details together so the options are easier to understand and compare.</p></div>
 <div class="digital-category-grid" id="digital-category-grid"></div>
-<p class="digital-asset-credit">Platform names are the property of their respective owners and are shown as text-only references to explain compatibility. Steam is a trademark of Valve Corporation; Xbox is a Microsoft trademark. GameZone is independent and is not sponsored, endorsed, licensed by, or affiliated with the named platform owners.</p>
-<div class="digital-region-note"><div class="region-note-mark">!</div><div><h3>Region is part of the product.</h3><p>A code or membership may be platform- and region-locked. No digital key delivery or redemption is connected in this website prototype; no payment is collected.</p></div></div>
+
+
 </div>
 </section>
 <!-- ABOUT -->
@@ -2403,6 +2403,100 @@ body{background:var(--cotton)!important;}
 .teaser-brand::before{content:"";width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border:1px solid rgba(220,233,255,.42);border-radius:8px;background:rgba(255,255,255,.08);color:#FFFFFF;font-size:11px;font-weight:800;letter-spacing:-.03em;}
 .teaser-brand-steam::before{content:"S";}.teaser-brand-epicgames::before{content:"E";}.teaser-brand-playstation::before{content:"PS";font-size:9px;}.teaser-brand-xbox::before{content:"X";}.teaser-brand-nintendo::before{content:"N";}.teaser-brand-ubisoft::before{content:"U";}
 .digital-teaser-brand-stage{background:transparent!important;border:0!important;box-shadow:none!important;}
+</style>
+
+
+<style id="stage2-visual-refinement-followup">
+/* Stage 2 follow-up: cleaner neutral surfaces and a calmer digital library. */
+:root{
+  --cotton:#FAFBFD;
+  --cotton-deep:#F3F6FA;
+  --paper:#FFFFFF;
+  --paper-strong:#FFFFFF;
+  --surface-soft:#F6F8FB;
+  --line:#E2E9F2;
+}
+html,body{background:#FAFBFD!important;}
+body{color:#142033!important;}
+.section-tint{background:#F6F8FB!important;}
+.section-spacious,.section-block:not(.section-tint){background:transparent;}
+/* Digital Library: remove alert/disclaimer treatment and give category cards more room. */
+.digital-page-wrap{padding-top:38px!important;padding-bottom:76px!important;}
+.digital-intro-band{
+  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+  gap:28px!important;padding:30px 32px!important;margin-bottom:22px!important;
+  border:1px solid #E1E9F3!important;border-radius:16px!important;
+  background:#F4F7FB!important;color:#142033!important;
+}
+.digital-intro-band h2{color:#142033!important;}
+.digital-intro-band h2 em{color:#246BFD!important;}
+.digital-intro-band>p{max-width:440px!important;color:#64748B!important;font-size:11px!important;line-height:1.75!important;}
+.digital-category-grid{gap:14px!important;}
+.digital-category-card{
+  min-width:0!important;min-height:230px!important;padding:19px!important;
+  background:#FFFFFF!important;border:1px solid #E1E8F1!important;
+  border-radius:14px!important;box-shadow:0 6px 18px rgba(20,32,51,.035)!important;
+}
+.digital-category-card:hover{
+  border-color:#B7CCED!important;box-shadow:0 12px 24px rgba(20,32,51,.07)!important;
+}
+.digital-category-card h3{color:#142033!important;}
+.digital-category-card p{color:#64748B!important;}
+.digital-cat-visual{
+  background:#FFFFFF!important;border:1px solid #E7EDF5!important;
+  border-radius:10px!important;min-height:90px!important;
+}
+.digital-glyph-wrap{background:#F5F8FC!important;border-color:#E1E9F3!important;}
+.digital-asset-credit,.digital-region-note{display:none!important;}
+/* Platform ecosystem: retain the names, not the legal/disclaimer copy or bulky tiles. */
+.digital-teaser{background:#10213A!important;color:#FFFFFF!important;border-radius:0!important;}
+.digital-teaser-inner{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)!important;gap:42px!important;}
+.digital-teaser-brand-stage{
+  background:transparent!important;border:0!important;border-left:1px solid rgba(220,233,255,.2)!important;
+  border-radius:0!important;box-shadow:none!important;min-height:0!important;padding:4px 0 4px 30px!important;
+}
+.digital-teaser-brand-stage>p{margin:0 0 20px!important;color:#DCE8FA!important;}
+.digital-teaser-brand-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 12px!important;}
+.teaser-brand{
+  display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;
+  padding:6px 0!important;border:0!important;border-bottom:1px solid rgba(220,233,255,.14)!important;
+  border-radius:0!important;background:transparent!important;color:#FFFFFF!important;
+}
+.teaser-brand::before{
+  width:26px!important;height:26px!important;flex:0 0 26px!important;
+  border-radius:7px!important;background:rgba(255,255,255,.08)!important;
+  border-color:rgba(220,233,255,.22)!important;
+}
+.teaser-brand .platform-brand-name{font-size:10px!important;color:#F5F8FD!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+/* About page: keep editorial hierarchy, remove heavy panel feel, and soften dividers. */
+#view-about{background:#FFFFFF!important;}
+#view-about .page-masthead{background:#F7F9FC!important;}
+#view-about .about-layout{padding-top:56px!important;padding-bottom:76px!important;gap:30px!important;}
+#view-about .about-lead h2{max-width:720px!important;color:#142033!important;font-size:clamp(34px,3.4vw,50px)!important;line-height:1.12!important;letter-spacing:-.035em!important;}
+#view-about .about-lead>p:last-child{max-width:760px!important;color:#5F6F84!important;font-size:12px!important;line-height:1.85!important;}
+#view-about .about-principles article{border-bottom:1px solid #E8EDF4!important;padding:19px 0!important;}
+#view-about .about-principles h3{color:#142033!important;letter-spacing:.015em!important;}
+#view-about .about-principles p{color:#64748B!important;font-size:10px!important;line-height:1.7!important;}
+#view-about .about-boundary{background:#F2F6FB!important;color:#142033!important;border:1px solid #E1E9F3!important;border-radius:16px!important;box-shadow:none!important;}
+#view-about .about-boundary h2{color:#142033!important;}
+#view-about .about-boundary h2 em{color:#246BFD!important;}
+#view-about .about-boundary p:not(.eyebrow){color:#64748B!important;}
+#view-about .boundary-visual{background:#E8EFF8!important;}
+@media(max-width:900px){
+ .digital-teaser-inner{grid-template-columns:1fr!important;gap:26px!important;}
+ .digital-teaser-brand-stage{border-left:0!important;border-top:1px solid rgba(220,233,255,.2)!important;padding:22px 0 0!important;}
+}
+@media(max-width:640px){
+ .digital-intro-band{padding:22px 19px!important;gap:12px!important;}
+ .digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
+ .digital-category-card{padding:14px!important;min-height:216px!important;}
+ .digital-teaser-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ #view-about .about-layout{padding-top:36px!important;padding-bottom:54px!important;}
+}
+@media(max-width:420px){
+ .digital-category-grid{grid-template-columns:1fr!important;}
+ .digital-teaser-brand-grid{grid-template-columns:1fr 1fr!important;}
+}
 </style>
 
 </body>
