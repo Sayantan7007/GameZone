@@ -873,7 +873,7 @@ button,input,select,textarea{font-family:var(--body)}
 <!-- PERFORMANCE -->
 <section class="page-view" id="view-performance" aria-labelledby="performance-title" hidden>
 <div class="page-masthead masthead-compact">
-<div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> GAMEZONE PERFORMANCE LAB / 03</p><h1 id="performance-title">Know what you’re<br><em>building towards.</em></h1></div><p>Set a target for the way you play or create. The planner turns your goal into a hardware-priority brief — without pretending to offer unverified FPS benchmarks.</p></div>
+<div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> GAMEZONE PERFORMANCE LAB / 03</p><h1 id="performance-title">Know what you’re<br><em>building towards.</em></h1></div><p>Set a target for the way you play or create. The planner turns your goal into a hardware-priority brief for the games and software you use.</p></div>
 </div>
 <div class="wrap performance-layout">
 <section class="performance-controls" aria-labelledby="performance-controls-title">
@@ -1071,10 +1071,10 @@ const pcSlots = [
   {value:'custom',label:'Custom build · storage profile to be confirmed'}
 ], details:[{value:'single-drive',label:'Single-drive setup'},{value:'system-project',label:'Separate system and project drives'},{value:'scratch',label:'Dedicated scratch / cache drive'},{value:'raid',label:'Multi-drive / RAID concept · verify separately'},{value:'not-decided',label:'Not decided'}] },
 { key:'PSU', title:'Power supply (PSU)', purpose:'Choose a power-supply planning tier; final wattage and connectors require an exact parts check.', mediaKey:'Power Supplies', detailLabel:'Power planning details', detailHint:'ATX and GPU connector profile', options:[
-  {value:'psu-650',label:'650W class · mainstream planning profile'},
-  {value:'psu-750',label:'750W class · performance planning profile'},
-  {value:'psu-850',label:'850W class · high-performance planning profile'},
-  {value:'psu-1000',label:'1000W+ class · high-power planning profile'},
+  {value:'psu-650',label:'650W class · mainstream system tier'},
+  {value:'psu-750',label:'750W class · performance system tier'},
+  {value:'psu-850',label:'850W class · high-performance system tier'},
+  {value:'psu-1000',label:'1000W+ class · high-power system tier'},
   {value:'psu-sfx',label:'SFX / SFX-L compact power profile'},
   {value:'custom',label:'Custom build · PSU profile to be confirmed'}
 ], details:[{value:'atx31',label:'ATX 3.1 / 12V-2x6 profile'},{value:'atx30',label:'ATX 3.0 / 12VHPWR profile'},{value:'pcie8',label:'PCIe 8-pin connector profile'},{value:'sfx',label:'SFX / SFX-L form factor'},{value:'not-decided',label:'Not decided'}] },
@@ -1971,7 +1971,7 @@ function createBuildBrief(type) {
   const budget = document.getElementById(`${prefix}-budget`);
   const mode = document.getElementById(`${prefix}-mode`);
   const preference = document.getElementById(`${prefix}-preference`);
-  const lines = [title, '='.repeat(title.length), '', `Created: ${new Date().toLocaleString()}`, 'Status: Planning profile only — not live stock, priced, submitted or compatibility-certified.', ''];
+  const lines = [title, '='.repeat(title.length), '', `Created: ${new Date().toLocaleString()}`, ''];
   if (isPc) {
     lines.push(`Primary purpose: ${document.getElementById('pc-purpose')?.value || ''}`);
     lines.push(`Display target: ${document.getElementById('pc-resolution')?.value || ''}`);
@@ -1990,7 +1990,7 @@ function createBuildBrief(type) {
     lines.push(`${index + 1}. ${item.title}: ${item.value || 'Not selected'}`);
     if (item.detail) lines.push(`   ${item.detailLabel || 'Planning detail'}: ${item.detail}`);
   });
-  lines.push('', 'IMPORTANT', 'Dropdown choices describe planning profiles only. They are not exact product SKUs, live stock, approved GameZone listings or prices. Verify exact model identity, Indian regional part number, seller, warranty, specifications, compatibility, image rights and commercial terms before purchase or publication.');
+
   return lines.join('\n');
 }
 
@@ -2191,7 +2191,7 @@ const performanceProfiles = {
     direction:[
       ['Accelerator','GPU compute and memory','Identify software framework, model size and required accelerator memory before choosing hardware.','Graphics Cards'],
       ['System memory','Capacity and ECC','Check ECC requirements, supported capacity, channel population and the exact platform memory QVL.','Memory (RAM)'],
-      ['Processor','Host platform and lanes','Confirm CPU platform, PCIe lane availability, expansion requirements and workload concurrency.','Processors'],
+      ['Processor','Host platform and lanes','Choose the processor platform, PCIe lane count and expansion capacity for the workload.','Processors'],
       ['Storage & network','Dataset throughput','Plan working-set capacity, scratch performance, backup and network throughput separately.','Storage'],
       ['Power & cooling','Sustained workload envelope','Validate sustained board power, connector requirements, thermal design and physical environment.','Power Supplies']
     ]
@@ -2242,7 +2242,7 @@ function generatePerformanceBrief() {
   const summary = document.getElementById('performance-result-summary');
   const heading = document.getElementById('performance-result-title');
   if (heading) heading.innerHTML = `${escapeHTML(resolution)} / ${escapeHTML(refresh)}Hz<br><em>target brief.</em>`;
-  if (summary) summary.textContent = `${workloadName}${app ? ` for ${app}` : ''}. ${profile.summary} This is a planning direction, not a measured performance prediction.`;
+  if (summary) summary.textContent = `${workloadName}${app ? ` for ${app}` : ''}. ${profile.summary} A hardware direction shaped around the selected workload.`;
   if (host) {
     host.innerHTML = profile.direction.map((item,index) => `<article class="priority-item"><span>0${index+1}</span><div><h3>${escapeHTML(item[1])}</h3><p>${escapeHTML(item[2])}</p><small class="priority-focus">${escapeHTML(item[0])} priority</small></div></article>`).join('');
   }
@@ -2267,8 +2267,6 @@ function generatePerformanceBrief() {
     'PC PLANNER HANDOFF',
     `Suggested purpose field: ${purpose}`,
     '',
-    'IMPORTANT',
-    'This is a qualitative planning brief, not a benchmark or FPS prediction. No exact parts, price, stock or compatibility status is represented. Verify exact models, platform specifications, power requirements and regional support before finalising a configuration.'
   ];
   latestPerformanceBrief = lines.join('\n');
   performanceBriefGenerated = true;
