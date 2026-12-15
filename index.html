@@ -1754,11 +1754,11 @@ function productDeckMarkup(item) {
   const profiles = productProfilesFor(item);
   return `<section class="product-deck" aria-label="${escapeHTML(item.name)} options">
     <div class="product-deck-head"><h3>Browse options</h3><p>Choose an option to see its details.</p></div>
-    <div class="product-grid">${profiles.map((profile,index) => `<button type="button" class="product-card product-card-select" data-product-open data-product-index="${index}" aria-label="View details for ${escapeHTML(profile.title)}">
+    <div class="product-grid">${profiles.map((profile,index) => `<button type="button" class="product-card product-card-select" data-product-open data-product-index="${index}" aria-controls="product-detail-view" aria-expanded="false" aria-label="View details for ${escapeHTML(profile.title)}">
       <div class="product-card-media"><div class="product-media-fallback" aria-hidden="true">${iconFor(item.name)}<span>${escapeHTML(profile.title)}</span></div>${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</div>
       <div class="product-card-body"><small class="product-card-kicker">${escapeHTML(profile.tier || item.name)}</small><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(productCardSummary(profile))}</p><span class="product-card-open">View details <b aria-hidden="true">↗</b></span></div>
     </button>`).join('')}</div>
-    <div class="product-detail-view" data-product-detail-view hidden></div>
+    <div class="product-detail-view" id="product-detail-view" data-product-detail-view hidden aria-live="polite"></div>
   </section>`;
 }
 function productCardSummary(profile) {
@@ -2713,6 +2713,7 @@ if (productOpen) {
   const detail = deck?.querySelector('[data-product-detail-view]');
   if (!item || !profile || !detail || !grid) return;
   grid.hidden = true;
+  deck.querySelectorAll('[data-product-open]').forEach(button => button.setAttribute('aria-expanded', String(button === productOpen)));
   detail.hidden = false;
   detail.innerHTML = productDetailMarkup(item, profile);
   detail.scrollIntoView({behavior:'smooth',block:'start'});
@@ -2724,7 +2725,11 @@ if (productBack) {
   const grid = deck?.querySelector('.product-grid');
   const detail = deck?.querySelector('[data-product-detail-view]');
   if (detail) { detail.hidden = true; detail.replaceChildren(); }
-  if (grid) { grid.hidden = false; grid.querySelector('[data-product-open]')?.focus({preventScroll:true}); }
+  if (grid) {
+    grid.hidden = false;
+    grid.querySelectorAll('[data-product-open]').forEach(button => button.setAttribute('aria-expanded','false'));
+    grid.querySelector('[data-product-open]')?.focus({preventScroll:true});
+  }
   return;
 }
 const destination = event.target.closest('[data-destination]');
@@ -4016,6 +4021,15 @@ html[data-theme="dark"] .builder-export-actions .text-button{color:#DDE8F5!impor
 @media(max-width:480px){
  .product-detail-facts{grid-template-columns:1fr 1fr!important;gap:8px!important;}
  .product-detail-fact{min-height:70px;padding:10px!important;}
+}
+</style>
+
+<style id="level2-detail-grid-hidden-state">
+.product-grid[hidden],
+.product-detail-view[hidden]{display:none!important;}
+.product-card-select:focus-visible{outline:3px solid #6A9DF4!important;outline-offset:3px!important;}
+@media(prefers-reduced-motion:reduce){
+ .product-card-select{transition:none!important;}
 }
 </style>
 </body>
