@@ -3362,5 +3362,152 @@ html[data-theme="dark"] #view-about .boundary-visual{background:#1B2B42!importan
 .builder-preview-foot strong{font-size:13px!important;font-weight:750!important}
 .builder-visualizer-count{font-size:11px!important}
 </style>
+
+<style id="level2-full-image-framing">
+/* Product and category photography should show the complete object, not crop its edges. */
+.category-card-media,
+.category-modal .category-detail-media,
+.category-detail-media{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:4/3!important;
+  overflow:hidden!important;
+  padding:10px!important;
+  background:#F1F5F9!important;
+}
+.category-card-media img,
+.category-detail-media img{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:4px!important;
+  transform:none!important;
+}
+.category-detail-media{
+  aspect-ratio:16/9!important;
+  max-height:330px!important;
+  margin:0 0 24px!important;
+  border-radius:16px!important;
+}
+.category-modal .product-card-media,
+.product-card-media{
+  position:relative!important;
+  isolation:isolate!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:4/3!important;
+  overflow:hidden!important;
+  background:#F1F5F9!important;
+}
+.category-modal .product-card-media>img,
+.product-card-media>img{
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:12px!important;
+  transform:none!important;
+}
+.category-modal .product-card-media .product-media-fallback,
+.product-card-media .product-media-fallback{
+  z-index:0!important;
+}
+.category-modal .product-card-media>img.image-error,
+.product-card-media>img.image-error{display:none!important;}
+.department-card .department-photo{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:#EAF0F6!important;
+}
+.department-card .department-photo img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:8px!important;
+  transform:none!important;
+}
+.digital-cat-visual{
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:16/9!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:8px!important;
+  background:#F1F5F9!important;
+}
+.digital-cat-visual .digital-category-image{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:6px!important;
+  transform:none!important;
+}
+.builder-preview-part img{
+  width:66px!important;
+  height:54px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:3px!important;
+  background:#E7EEF6!important;
+}
+.builder-visualizer-hero img{
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#0B1627!important;
+}
+.destination-photo img{
+  object-fit:cover!important;
+  object-position:center 50%!important;
+  transform:none!important;
+}
+@media(max-width:640px){
+  .category-card-media{aspect-ratio:5/4!important;}
+  .category-detail-media{aspect-ratio:4/3!important;max-height:260px!important;}
+  .department-card .department-photo{min-height:150px!important;}
+  .product-card-media{aspect-ratio:1/1!important;}
+  .digital-cat-visual{aspect-ratio:16/9!important;}
+  .category-modal .product-grid{gap:12px!important;}
+}
+@media(max-width:380px){
+  .category-modal .product-grid{grid-template-columns:1fr!important;}
+}
+/* Keep image wells consistent in dark mode without tinting or filtering the photographs. */
+html[data-theme="dark"] .category-card-media,
+html[data-theme="dark"] .category-detail-media,
+html[data-theme="dark"] .product-card-media,
+html[data-theme="dark"] .digital-cat-visual,
+html[data-theme="dark"] .department-card .department-photo{
+  background:#1A2A40!important;
+  border-color:#30435B!important;
+}
+html[data-theme="dark"] .builder-preview-part img{background:#1A2A40!important;}
+html[data-theme="dark"] .builder-visualizer-hero img{background:#0B1627!important;}
+html[data-theme="dark"] img{filter:none!important;}
+</style>
 </body>
 </html>
