@@ -806,6 +806,7 @@ button,input,select,textarea{font-family:var(--body)}
 <div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE HARBOUR DIRECTORY / 01</p><h1 id="catalogue-title">Find your piece<br>of the <em>setup.</em></h1></div><p>Browse by department, purpose or product type. Start broad, narrow down, and keep the technical details in view.</p></div>
 </div>
 <div class="wrap catalogue-layout">
+<div class="catalogue-directory" id="catalogue-directory">
 <div class="catalogue-toolbar">
 <label class="search-field"><span class="sr-only">Search categories, use cases or brands</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4.5 4.5"></path></svg><input type="search" id="catalogue-search" aria-label="Search the catalogue" placeholder="Search categories, brands or use cases" autocomplete="off"><kbd>⌘ / Ctrl K</kbd></label>
 <span class="catalogue-count" id="catalogue-count">48 categories</span>
@@ -813,8 +814,9 @@ button,input,select,textarea{font-family:var(--body)}
 <div class="department-filters" id="department-filters" role="group" aria-label="Filter by department"></div>
 <div class="catalogue-results-grid">
 <div class="category-results" id="category-results" aria-live="polite"></div>
-<aside class="category-detail" id="category-detail" aria-live="polite" hidden></aside>
 </div>
+</div>
+<section class="category-detail-page" id="category-detail" aria-live="polite" hidden></section>
 </div>
 </section>
 <!-- BUILDERS -->
@@ -1211,61 +1213,85 @@ function productProfilesFor(item) {
 }
 function productDeckMarkup(item) {
   const profiles = productProfilesFor(item);
-  return `<section class="product-deck" aria-label="${escapeHTML(item.name)} planning options"><div class="product-deck-head"><h3>Browse options</h3><p>Model and price to verify</p></div><div class="product-grid">${profiles.map(profile => `<article class="product-card"><div class="product-card-media">${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="product-card-glyph" aria-hidden="true">${iconFor(item.name)}</span>`}</div><div class="product-card-body"><span class="product-card-kicker">${escapeHTML(profile.tier)}</span><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(profile.detail)}</p><div class="product-card-foot"><span>Planning profile</span><span>Price pending</span></div></div></article>`).join('')}</div></section>`;
+  const glyph = iconFor(item.name);
+  return '<section class="product-deck" aria-label="' + escapeHTML(item.name) + ' configuration profiles">' +
+    '<div class="product-deck-head"><div><span class="product-deck-index">03 / CONFIGURATION EXPLORER</span><h2>Explore the <em>options.</em></h2></div>' +
+    '<p>Illustrative planning tiers only. These are not verified product models, live stock or customer prices.</p></div>' +
+    '<div class="product-grid">' + profiles.map((profile, index) => {
+      const number = String(index + 1).padStart(2, '0');
+      const tierClass = 'product-card-media--tier-' + (index + 1);
+      return '<article class="product-card">' +
+        '<div class="product-card-media ' + tierClass + '">' +
+          '<span class="product-art-code">GAMEZONE / PLAN ' + number + '</span>' +
+          '<span class="product-card-glyph" aria-hidden="true">' + glyph + '</span>' +
+          '<span class="product-art-label">' + escapeHTML(profile.tier) + '</span>' +
+        '</div>' +
+        '<div class="product-card-body">' +
+          '<span class="product-card-kicker">' + escapeHTML(profile.tier) + '</span>' +
+          '<h3>' + escapeHTML(profile.title) + '</h3>' +
+          '<p>' + escapeHTML(profile.detail) + '</p>' +
+          '<ul class="product-card-checks"><li>Exact model: to be verified</li><li>India availability and warranty: to be verified</li></ul>' +
+          '<div class="product-card-foot"><span>Planning profile</span><span>Price pending</span></div>' +
+        '</div></article>';
+    }).join('') + '</div></section>';
 }
 function renderEmptyCategoryDetail() {
-const host = document.getElementById('category-detail');
-if (!host) return;
-host.hidden = true;
-host.innerHTML = '';
-document.querySelector('.catalogue-results-grid')?.classList.remove('has-detail');
+  const host = document.getElementById('category-detail');
+  const directory = document.getElementById('catalogue-directory');
+  if (host) { host.hidden = true; host.innerHTML = ''; }
+  if (directory) directory.hidden = false;
+  document.title = pageTitles.catalogue;
 }
 function renderCategoryDetail(item) {
-const host = document.getElementById('category-detail');
-if (!host || !item) return;
-host.hidden = false;
-document.querySelector('.catalogue-results-grid')?.classList.add('has-detail');
-const detailPoints = String(item.compareBy || item.detailFields || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
-const compare = detailPoints.length ? detailPoints : ['Exact model identity', 'Supported configuration', 'Regional availability', 'Warranty and service'];
-const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
-host.innerHTML = `
-<div class="detail-content">
-${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-detail-media')}
-<span class="detail-ornament">GZ / CATEGORY NOTE</span>
-<p class="eyebrow">${escapeHTML(displayDepartment)} / ${item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL'}</p>
-<h2>${escapeHTML(item.name)}</h2>
-<p>${escapeHTML(item.scope)}</p>
-<ul class="detail-list">${compare.map(point => `<li>${escapeHTML(point.replace(/\.$/, ''))}</li>`).join('')}</ul>
-${productDeckMarkup(item)}
-<div class="detail-meta"><span>${item.type === 'digital' ? 'Offer validation pending' : 'Product validation pending'}</span><span>Not a live offer</span></div>
-<button class="detail-cta" type="button" data-copy-category="${escapeHTML(item.name)}"><span>＋</span> Copy category brief</button>
-</div>`;
+  const host = document.getElementById('category-detail');
+  const directory = document.getElementById('catalogue-directory');
+  if (!host || !item) return;
+  if (directory) directory.hidden = true;
+  host.hidden = false;
+  const detailPoints = String(item.compareBy || item.detailFields || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
+  const compare = detailPoints.length ? detailPoints : ['Exact model identity', 'Supported configuration', 'Regional availability', 'Warranty and service'];
+  const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
+  const media = imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-page-image');
+  host.innerHTML = '<div class="category-detail-inner">' +
+    '<div class="category-detail-toolbar"><button class="category-back-button" type="button" data-back-categories><span aria-hidden="true">←</span> All categories</button>' +
+    '<span class="category-detail-breadcrumb">CATALOGUE / ' + escapeHTML(displayDepartment.toUpperCase()) + ' / ' + escapeHTML(item.name.toUpperCase()) + '</span></div>' +
+    '<section class="category-detail-hero"><div class="category-detail-hero-copy">' +
+      '<p class="category-detail-kicker">01 / ' + escapeHTML(displayDepartment.toUpperCase()) + ' · ' + (item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL') + '</p>' +
+      '<h1>' + escapeHTML(item.name) + '</h1>' +
+      '<p class="category-detail-summary">' + escapeHTML(item.scope) + '</p>' +
+      '<div class="category-detail-tags"><span>Category guide</span><span>Model validation pending</span></div>' +
+    '</div><div class="category-detail-hero-media">' + media + '<span class="category-image-caption">GZ / CATEGORY REFERENCE</span></div></section>' +
+    '<section class="category-criteria-section"><div class="category-section-heading"><div><span>02 / SELECTION FRAMEWORK</span><h2>What to compare</h2></div>' +
+    '<p>Use these checks to compare candidate models consistently before considering a purchase.</p></div>' +
+    '<div class="category-criteria-grid">' + compare.map((point, index) => '<div class="category-criteria-item"><span>' + String(index + 1).padStart(2, '0') + '</span><p>' + escapeHTML(point.replace(/\\.$/, '')) + '</p></div>').join('') + '</div></section>' +
+    productDeckMarkup(item) +
+    '<div class="category-detail-notice"><div><span>RELEASE STATUS</span><strong>' + (item.type === 'digital' ? 'Offer validation pending' : 'Product validation pending') + '</strong>' +
+    '<p>No exact SKU, India stock status, warranty approval or GameZone selling price is represented as confirmed here.</p></div>' +
+    '<button class="category-copy-button" type="button" data-copy-category="' + escapeHTML(item.name) + '">＋ Copy category brief</button></div>' +
+  '</div>' ;
+  document.title = escapeHTML(item.name) + ' — GameZone';
 }
 function renderCatalogue() {
-const host = document.getElementById('category-results');
-const count = document.getElementById('catalogue-count');
-if (!host) return;
-renderDepartmentFilters();
-const query = document.getElementById('catalogue-search')?.value || '';
-const deptOrder = ['PC Components', 'Gaming Devices', 'Displays & Peripherals', 'Creator & Streaming', 'Workstations & Infrastructure', 'Digital Store'];
-const results = matchingCategories(query, currentDepartment).sort((a, b) => deptOrder.indexOf(a.department) - deptOrder.indexOf(b.department));
-if (selectedCategory && !results.some(item => item.name === selectedCategory.name)) selectedCategory = null;
-document.querySelector('.catalogue-results-grid')?.classList.toggle('has-detail', Boolean(selectedCategory));
-if (count) count.textContent = `${results.length} ${results.length === 1 ? 'category' : 'categories'}`;
-host.innerHTML = results.length ? results.map(item => {
-const isSelected = selectedCategory?.name === item.name;
-const badge = item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL';
-const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
-return `<button type="button" class="category-card${isSelected ? ' is-selected' : ''}" data-category-name="${escapeHTML(item.name)}" aria-pressed="${isSelected}">
-<span class="category-badge">${badge}</span>
-${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-card-media')}
-<h3>${escapeHTML(item.name)}</h3>
-<p>${escapeHTML(item.scope)}</p>
-<span class="category-card-foot"><span>${escapeHTML(item.department)}</span><b>↗</b></span>
-</button>`;
-}).join('') : `<div class="empty-results"><h3>No matching categories.</h3><p>Try another search term or switch to all categories.</p></div>`;
-if (selectedCategory) renderCategoryDetail(selectedCategory);
-else renderEmptyCategoryDetail();
+  const host = document.getElementById('category-results');
+  const count = document.getElementById('catalogue-count');
+  if (!host) return;
+  renderDepartmentFilters();
+  const query = document.getElementById('catalogue-search')?.value || '';
+  const deptOrder = ['PC Components', 'Gaming Devices', 'Displays & Peripherals', 'Creator & Streaming', 'Workstations & Infrastructure', 'Digital Store'];
+  const results = matchingCategories(query, currentDepartment).sort((a, b) => deptOrder.indexOf(a.department) - deptOrder.indexOf(b.department));
+  if (selectedCategory && !results.some(item => item.name === selectedCategory.name)) selectedCategory = null;
+  if (count) count.textContent = results.length + ' ' + (results.length === 1 ? 'category' : 'categories');
+  host.innerHTML = results.length ? results.map(item => {
+    const isSelected = selectedCategory?.name === item.name;
+    const badge = item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL';
+    return '<button type="button" class="category-card' + (isSelected ? ' is-selected' : '') + '" data-category-name="' + escapeHTML(item.name) + '" aria-pressed="' + isSelected + '">' +
+      '<span class="category-badge">' + badge + '</span>' +
+      imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-card-media') +
+      '<h3>' + escapeHTML(item.name) + '</h3><p>' + escapeHTML(item.scope) + '</p>' +
+      '<span class="category-card-foot"><span>' + escapeHTML(item.department) + '</span><b aria-hidden="true">↗</b></span></button>';
+  }).join('') : '<div class="empty-results"><h3>No matching categories.</h3><p>Try another search term or switch to all categories.</p></div>';
+  if (selectedCategory) renderCategoryDetail(selectedCategory);
+  else renderEmptyCategoryDetail();
 }
 function renderDigitalCategories() {
 const host = document.getElementById('digital-category-grid');
@@ -1280,14 +1306,13 @@ host.innerHTML = digitalItems.map((item, index) => `
 </article>`).join('');
 }
 function openCategory(name) {
-const item = categories.find(entry => entry.name === name);
-if (!item) return;
-selectedCategory = item;
-currentDepartment = item.department;
-const input = document.getElementById('catalogue-search');
-if (input) input.value = '';
-goTo('catalogue');
-renderCategoryDetail(item);
+  const item = categories.find(entry => entry.name === name);
+  if (!item) return;
+  selectedCategory = item;
+  currentDepartment = item.department;
+  const input = document.getElementById('catalogue-search');
+  if (input) input.value = '';
+  goTo('catalogue');
 }
 function routeForDestination(destination) {
 const target = {
@@ -1877,7 +1902,14 @@ const category = event.target.closest('[data-category-name]');
 if (category) {
 selectedCategory = categories.find(item => item.name === category.dataset.categoryName) || null;
 renderCatalogue();
-renderCategoryDetail(selectedCategory);
+window.scrollTo({ top: 0, behavior: 'smooth' });
+return;
+}
+const backToCategories = event.target.closest('[data-back-categories]');
+if (backToCategories) {
+selectedCategory = null;
+renderCatalogue();
+window.scrollTo({ top: 0, behavior: 'smooth' });
 return;
 }
 const destination = event.target.closest('[data-destination]');
@@ -1901,7 +1933,7 @@ catch (error) { showToast('Local storage is unavailable. Download the brief inst
 if (name === 'reset-pc' || name === 'reset-server') resetBuilder(type);
 }
 });
-document.getElementById('catalogue-search')?.addEventListener('input', () => renderCatalogue());
+document.getElementById('catalogue-search')?.addEventListener('input', () => { selectedCategory = null; renderCatalogue(); });
 document.getElementById('pc-slots')?.addEventListener('change', () => { refreshPCBuilderDependencies(); updateSlotState('pc', pcSlots); });
 document.getElementById('server-slots')?.addEventListener('change', () => updateSlotState('server', serverSlots));
 ['pc-purpose','pc-resolution','pc-budget','pc-mode','pc-preference'].forEach(id => document.getElementById(id)?.addEventListener('change', () => updateSlotState('pc', pcSlots)));
@@ -2374,6 +2406,97 @@ img[src^="https://"]{background:transparent!important;}
 @media print{
  .builder-export-actions,.builder-export-note{display:none!important}
  .builder-settings,.builder-export-panel{break-inside:avoid;box-shadow:none}
+}
+</style>
+
+<style id="catalogue-full-page-flow">
+/* Catalogue: category selection is a full-page destination, never a side drawer. */
+.catalogue-results-grid{display:block!important;grid-template-columns:1fr!important}
+.catalogue-directory[hidden],.category-detail-page[hidden]{display:none!important}
+.category-results{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.category-detail-page{width:100%;margin:0;padding:0 0 24px}
+.category-detail-inner{width:100%;min-width:0}
+.category-detail-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 22px}
+.category-back-button{display:inline-flex;align-items:center;gap:10px;border:1px solid #C6D3E3;background:#fff;color:#142033;border-radius:999px;padding:11px 17px;font-size:11px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.category-back-button:hover{background:#EAF1FF;border-color:#8FAFE2;transform:translateY(-1px)}
+.category-back-button span{font-size:17px;line-height:1;color:#246BFD}
+.category-detail-breadcrumb{color:#71819A;font-size:8px;font-weight:800;letter-spacing:.14em;text-align:right}
+.category-detail-hero{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(320px,.94fr);min-height:360px;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#10213A 0%,#152E4E 64%,#1F4166 100%);color:#F8FAFC;box-shadow:0 18px 42px rgba(16,33,58,.13)}
+.category-detail-hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,5vw,66px)}
+.category-detail-kicker{margin:0 0 20px;color:#9DB9E3;font-size:9px;font-weight:800;letter-spacing:.16em}
+.category-detail-hero-copy h1{max-width:720px;margin:0;color:#fff;font-size:clamp(40px,5.4vw,70px);line-height:.98;font-weight:520;letter-spacing:-.055em}
+.category-detail-summary{max-width:620px;margin:20px 0 0;color:#D1DDED;font-size:13px;line-height:1.8}
+.category-detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+.category-detail-tags span{border:1px solid rgba(210,226,248,.25);border-radius:999px;padding:7px 11px;color:#DCE9FA;font-size:8px;font-weight:750;letter-spacing:.06em}
+.category-detail-hero-media{position:relative;min-height:360px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#47698F 0,#263F5D 42%,#152A44 100%)}
+.category-page-image{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.category-page-image img{width:100%;height:100%;object-fit:cover;object-position:center 46%;filter:saturate(.86) contrast(1.04)}
+.category-detail-hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,33,58,.2),rgba(16,33,58,0) 40%),linear-gradient(0deg,rgba(16,33,58,.3),transparent 42%);pointer-events:none}
+.category-image-caption{position:absolute;z-index:2;right:18px;bottom:16px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(16,33,58,.68);padding:7px 10px;color:#E6EEF9;font-size:7px;font-weight:800;letter-spacing:.15em}
+.category-criteria-section{padding:42px 0 12px}
+.category-section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:19px}
+.category-section-heading>div>span,.product-deck-index{display:block;margin-bottom:9px;color:#246BFD;font-size:8px;font-weight:850;letter-spacing:.16em}
+.category-section-heading h2,.product-deck-head h2{margin:0;color:#142033;font-size:clamp(29px,3vw,40px);line-height:1.06;font-weight:550;letter-spacing:-.045em}
+.category-section-heading>p{max-width:430px;margin:0;color:#64748B;font-size:11px;line-height:1.7}
+.category-criteria-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.category-criteria-item{display:flex;align-items:flex-start;gap:13px;min-height:78px;padding:17px 18px;border:1px solid #DCE5F0;border-radius:13px;background:#fff;box-shadow:0 6px 16px rgba(20,32,51,.025)}
+.category-criteria-item>span{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:8px;background:#EAF1FF;color:#246BFD;font-size:8px;font-weight:850}
+.category-criteria-item p{margin:2px 0 0;color:#263B56;font-size:11px;font-weight:650;line-height:1.55}
+.product-deck{margin-top:40px;padding:34px 0 0;border-top:1px solid #D9E2EF}
+.product-deck-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.product-deck-head h2{color:#142033}
+.product-deck-head h2 em{color:#246BFD;font-style:normal}
+.product-deck-head>p{max-width:390px;margin:0;color:#6B7B91;font-size:10px;line-height:1.65;text-align:right}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.product-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #DCE5F0;border-radius:16px;background:#fff;box-shadow:0 10px 24px rgba(20,32,51,.045);transition:transform .18s,border-color .18s,box-shadow .18s}
+.product-card:hover{transform:translateY(-3px);border-color:#AFC8F5;box-shadow:0 18px 34px rgba(20,32,51,.09)}
+.product-card-media{position:relative;display:flex;align-items:center;justify-content:center;height:166px;overflow:hidden;background:#E5EDF8}
+.product-card-media:before,.product-card-media:after{content:"";position:absolute;pointer-events:none}
+.product-card-media:before{width:210px;height:210px;border:1px solid rgba(255,255,255,.28);border-radius:50%;right:-54px;top:-86px}
+.product-card-media:after{width:130px;height:130px;border:1px solid rgba(255,255,255,.22);border-radius:50%;left:-42px;bottom:-81px}
+.product-card-media--tier-1{background:radial-gradient(circle at 30% 25%,#527DAA,#24466E 68%,#18314F)}
+.product-card-media--tier-2{background:radial-gradient(circle at 68% 26%,#718EAC,#3B5879 61%,#233D5D)}
+.product-card-media--tier-3{background:radial-gradient(circle at 45% 30%,#788CA5,#3E526B 58%,#182E4B)}
+.product-card-media--tier-4{background:radial-gradient(circle at 50% 30%,#8D9EAF,#4E6178 60%,#273B52)}
+.product-art-code{position:absolute;z-index:1;top:14px;left:16px;color:rgba(255,255,255,.76);font-size:7px;font-weight:850;letter-spacing:.16em}
+.product-card-glyph{position:relative;z-index:1;display:grid;place-items:center;width:88px;height:88px;border:1px solid rgba(255,255,255,.45);border-radius:24px;background:rgba(255,255,255,.13);color:#fff;box-shadow:0 14px 32px rgba(8,20,37,.2);backdrop-filter:blur(5px)}
+.product-card-glyph svg{width:47px;height:47px;stroke-width:1.35}
+.product-art-label{position:absolute;z-index:1;right:15px;bottom:14px;color:#F5F8FC;font-size:8px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.product-card-body{display:flex;flex-direction:column;flex:1;padding:18px 18px 16px}
+.product-card-kicker{display:block;margin-bottom:8px;color:#246BFD;font-size:8px;letter-spacing:.14em;text-transform:uppercase;font-weight:850}
+.product-card h3{margin:0 0 9px;color:#142033;font-size:17px;line-height:1.2;font-weight:750}
+.product-card p{margin:0!important;color:#64748B!important;font-size:10px!important;line-height:1.65!important}
+.product-card-checks{display:grid;gap:6px;margin:15px 0 0;padding:13px 0 0;border-top:1px solid #E8EDF4;list-style:none}
+.product-card-checks li{position:relative;padding-left:13px;color:#71819A;font-size:8px;line-height:1.45}
+.product-card-checks li:before{content:"";position:absolute;left:0;top:5px;width:5px;height:5px;border-radius:50%;background:#8FAFE2}
+.product-card-foot{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid #E8EDF4;color:#526782;font-size:8px;font-weight:800}
+.product-card-foot span:last-child{color:#246BFD}
+.category-detail-notice{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-top:30px;padding:20px 22px;border:1px solid #D8E2EF;border-radius:15px;background:#F7FAFF}
+.category-detail-notice>div>span{display:block;margin-bottom:6px;color:#246BFD;font-size:7px;font-weight:850;letter-spacing:.16em}
+.category-detail-notice strong{display:block;color:#142033;font-size:12px}
+.category-detail-notice p{margin:6px 0 0;color:#64748B;font-size:9px;line-height:1.6}
+.category-copy-button{flex:none;border:1px solid #C6D8F7;border-radius:9px;background:#fff;color:#235FB8;padding:11px 15px;font-size:9px;font-weight:850;cursor:pointer}
+.category-copy-button:hover{background:#EAF1FF}
+@media(max-width:900px){
+ .category-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .category-detail-hero{grid-template-columns:1fr}
+ .category-detail-hero-media{min-height:260px;height:260px}
+ .category-criteria-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .category-results{grid-template-columns:1fr}
+ .category-detail-toolbar{align-items:flex-start;flex-direction:column}
+ .category-detail-breadcrumb{text-align:left;line-height:1.6}
+ .category-detail-hero{border-radius:16px}
+ .category-detail-hero-copy{padding:28px 23px}
+ .category-detail-hero-media{min-height:220px;height:220px}
+ .category-section-heading,.product-deck-head{align-items:flex-start;flex-direction:column}
+ .category-section-heading>p,.product-deck-head>p{text-align:left}
+ .category-criteria-grid,.product-grid{grid-template-columns:1fr}
+ .product-card-media{height:150px}
+ .category-detail-notice{align-items:flex-start;flex-direction:column}
+ .category-copy-button{width:100%}
 }
 </style>
 </body>
