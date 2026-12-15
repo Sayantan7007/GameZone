@@ -747,7 +747,7 @@ button,input,select,textarea{font-family:var(--body)}
 <div class="department-grid">
 <button class="department-card department-parts" type="button" data-department="PC Components">
 <span class="department-index">01 / HARDWARE</span><span class="department-art department-photo"><img src="https://at.adobe.com/ixN2G9HSYyIyk5Mq" alt="PC hardware workbench with motherboard, graphics card, RAM and cooling components" loading="lazy" decoding="async"></span>
-<span class="department-name">PC components</span><span class="department-description">Processors, graphics, memory, storage, power and the parts that bring a system together.</span><span class="department-count">10 CATEGORIES</span><span class="department-arrow">↗</span>
+<span class="department-name">Computer components</span><span class="department-description">Processors, graphics, memory, storage, power and the parts that bring a system together.</span><span class="department-count">10 CATEGORIES</span><span class="department-arrow">↗</span>
 </button>
 <button class="department-card department-devices" type="button" data-department="Gaming Devices">
 <span class="department-index">02 / DEVICES</span><span class="department-art department-photo"><img src="https://at.adobe.com/Hw6E7gLKImIJBgmT" alt="Gaming devices including laptop, console and handheld hardware" loading="lazy" decoding="async"></span>
@@ -808,7 +808,7 @@ button,input,select,textarea{font-family:var(--body)}
 <!-- CATALOGUE -->
 <section class="page-view" id="view-catalogue" aria-labelledby="catalogue-title" hidden>
 <div class="page-masthead">
-<div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE HARBOUR DIRECTORY / 01</p><h1 id="catalogue-title">Find your piece<br>of the <em>setup.</em></h1></div><p>Browse by department, purpose or product type. Start broad, narrow down, and keep the technical details in view.</p></div>
+<div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE HARBOUR DIRECTORY / 01</p><h1 id="catalogue-title">Find your piece<br>of the <em>setup.</em></h1></div><p>Choose a department or search by product, brand or use.</p></div>
 </div>
 <div class="wrap catalogue-layout">
 <div class="catalogue-toolbar">
@@ -1199,7 +1199,7 @@ const host = document.getElementById('department-filters');
 if (!host) return;
 host.innerHTML = departments.filter(dept => dept !== 'All departments').map(dept => {
 const active = dept === currentDepartment;
-const label = dept === 'Digital Store' ? 'Digital Library' : dept;
+const label = dept === 'Digital Store' ? 'Digital Library' : (dept === 'PC Components' ? 'Computer Components' : dept);
 return `<button type="button" class="filter-chip${active ? ' is-active' : ''}" data-filter-department="${escapeHTML(dept)}" aria-pressed="${active}">${escapeHTML(label)}</button>`;
 }).join('');
 }
@@ -1731,7 +1731,7 @@ return `<button type="button" class="category-card${isSelected ? ' is-selected' 
 ${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-card-media')}
 <h3>${escapeHTML(item.name)}</h3>
 <p>${escapeHTML(item.scope)}</p>
-<span class="category-card-foot"><span>${escapeHTML(item.department)}</span><b>↗</b></span>
+<span class="category-card-foot"><span>${escapeHTML(item.department === 'PC Components' ? 'Computer Components' : item.department)}</span><b>↗</b></span>
 </button>`;
 }).join('') : `<div class="empty-results"><h3>No matching categories.</h3><p>Try another search term or choose a different department.</p></div>`;
 if (selectedCategory) renderCategoryDetail(selectedCategory);
@@ -3386,6 +3386,19 @@ html[data-theme="dark"] .about-principles article{border-bottom-color:#30435B!im
 html[data-theme="dark"] .about-boundary h2{color:#F2F6FC!important;}
 html[data-theme="dark"] .about-boundary p{color:#B8C7D9!important;}
 html[data-theme="dark"] .category-modal-backdrop{background:rgba(0,0,0,.82)!important;}
+/* High-specificity About-page overrides, so its former light editorial panels also follow dark mode. */
+html[data-theme="dark"] #view-about{background:#0B1220!important;color:#EDF3FB!important;}
+html[data-theme="dark"] #view-about .page-masthead{background:#111C2B!important;border-color:#30435B!important;}
+html[data-theme="dark"] #view-about .about-lead h2,
+html[data-theme="dark"] #view-about .about-principles h3,
+html[data-theme="dark"] #view-about .about-boundary h2{color:#F1F6FC!important;}
+html[data-theme="dark"] #view-about .about-lead>p:last-child,
+html[data-theme="dark"] #view-about .about-principles p,
+html[data-theme="dark"] #view-about .about-boundary p:not(.eyebrow){color:#B7C6D9!important;}
+html[data-theme="dark"] #view-about .about-principles article{border-color:#30435B!important;}
+html[data-theme="dark"] #view-about .about-boundary{background:#142238!important;color:#EDF3FB!important;border-color:#30435B!important;}
+html[data-theme="dark"] #view-about .about-boundary h2 em{color:#9DBDFF!important;}
+html[data-theme="dark"] #view-about .boundary-visual{background:#1B2B42!important;}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none!important;}}
 </style>
 </body>
