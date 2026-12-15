@@ -834,7 +834,7 @@ button,input,select,textarea{font-family:var(--body)}
 <!-- BUILDERS -->
 <section class="page-view" id="view-builders" aria-labelledby="builders-title" hidden>
 <div class="page-masthead masthead-compact">
-<div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> GAMEZONE BUILD LAB / 02</p><h1 id="builders-title">Design the system.<br><em>Not the guesswork.</em></h1></div><p>Choose components for your setup, review the key details, and organise your build in one place.</p></div>
+<div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> GAMEZONE BUILD LAB / 02</p><h1 id="builders-title">Build a system.<br><em>That fits your needs.</em></h1></div><p>Choose components, review your selections and shape a setup for the way you play or work.</p></div>
 </div>
 <div class="wrap builder-page-wrap">
 <div class="builder-tabs" role="tablist" aria-label="Choose a planner">
@@ -844,12 +844,12 @@ button,input,select,textarea{font-family:var(--body)}
 <section class="builder-panel is-active" id="panel-pc" role="tabpanel" aria-labelledby="tab-pc">
 <div class="builder-intro-row"><div><p class="eyebrow">01 / CUSTOM PC</p><h2>Build around your <em>purpose.</em></h2></div><div class="builder-progress"><span id="pc-progress-count">0 / 8 slots selected</span><div class="progress-track"><i id="pc-progress-bar"></i></div></div></div>
 <section class="builder-settings" aria-labelledby="pc-settings-title">
-<div class="builder-settings-head"><div><p class="eyebrow">PLANNING PREFERENCES</p><h3 id="pc-settings-title">Set the direction</h3></div><span class="builder-settings-count" id="pc-summary-count">0 / 8 selected</span></div>
+<div class="builder-settings-head"><div><p class="eyebrow">SETUP PREFERENCES</p><h3 id="pc-settings-title">Build preferences</h3></div><span class="builder-settings-count" id="pc-summary-count">0 / 8 selected</span></div>
 <div class="builder-settings-grid">
 <div><label class="form-label" for="pc-purpose">Primary purpose</label><select id="pc-purpose"><option value="1440p high-refresh gaming">1440p high-refresh gaming</option><option value="1080p competitive gaming">1080p competitive gaming</option><option value="4K gaming">4K gaming</option><option value="streaming and gaming">Streaming and gaming</option><option value="creator workstation">Creator workstation</option><option value="general productivity">General productivity</option><option value="AI / compute workstation">AI / compute workstation</option></select></div>
 <div><label class="form-label" for="pc-resolution">Display target</label><select id="pc-resolution"><option>1080p</option><option selected>1440p</option><option>4K UHD</option><option>Not decided</option></select></div>
 <div><label class="form-label" for="pc-budget">Target budget range</label><select id="pc-budget"><option value="">Not decided</option><option value="under-50000">Below ₹50,000</option><option value="50000-80000">₹50,000–₹80,000</option><option value="80000-120000">₹80,000–₹1,20,000</option><option value="120000-180000">₹1,20,000–₹1,80,000</option><option value="180000-250000">₹1,80,000–₹2,50,000</option><option value="over-250000">Above ₹2,50,000</option></select></div>
-<div><label class="form-label" for="pc-mode">Build path</label><select id="pc-mode"><option value="guided">Guided parts selection</option><option value="custom">Custom build · custom dropdown profiles</option><option value="performance">Performance Lab handoff</option></select></div>
+<div><label class="form-label" for="pc-mode">Build path</label><select id="pc-mode"><option value="guided">Guided parts selection</option><option value="custom">Custom component selection</option><option value="performance">Performance-focused setup</option></select></div>
 <div><label class="form-label" for="pc-preference">Space and acoustic preference</label><select id="pc-preference"><option value="balanced">Balanced desktop setup</option><option value="airflow">Airflow-first tower</option><option value="quiet">Quiet / low-noise priority</option><option value="compact-matx">Compact micro-ATX</option><option value="compact-itx">Small-form-factor / Mini-ITX</option><option value="upgrade">Upgrade-friendly layout</option><option value="custom">Custom build preference</option></select></div>
 </div></section>
 <div class="builder-form-grid"><div class="builder-main-column"><section class="builder-visualizer" id="pc-build-visual" aria-live="polite" aria-label="Custom PC concept preview"></section><div class="builder-slots" id="pc-slots"></div></div></div>
@@ -858,12 +858,12 @@ button,input,select,textarea{font-family:var(--body)}
 <section class="builder-panel" id="panel-server" role="tabpanel" aria-labelledby="tab-server" hidden>
 <div class="builder-intro-row"><div><p class="eyebrow">02 / SERVER & NAS</p><h2>Plan for the <em>workload.</em></h2></div><div class="builder-progress"><span id="server-progress-count">0 / 4 slots selected</span><div class="progress-track"><i id="server-progress-bar"></i></div></div></div>
 <section class="builder-settings" aria-labelledby="server-settings-title">
-<div class="builder-settings-head"><div><p class="eyebrow">PLANNING PREFERENCES</p><h3 id="server-settings-title">Set the environment</h3></div><span class="builder-settings-count" id="server-summary-count">0 / 4 selected</span></div>
+<div class="builder-settings-head"><div><p class="eyebrow">SETUP PREFERENCES</p><h3 id="server-settings-title">Set the environment</h3></div><span class="builder-settings-count" id="server-summary-count">0 / 4 selected</span></div>
 <div class="builder-settings-grid">
 <div><label class="form-label" for="server-purpose">Primary environment</label><select id="server-purpose"><option>Home lab</option><option>Small office</option><option>Media and backup</option><option>Virtualisation and containers</option><option>Business / professional workload</option></select></div>
 <div><label class="form-label" for="server-budget">Target budget range</label><select id="server-budget"><option value="">Not decided</option><option value="under-50000">Below ₹50,000</option><option value="50000-100000">₹50,000–₹1,00,000</option><option value="100000-200000">₹1,00,000–₹2,00,000</option><option value="200000-400000">₹2,00,000–₹4,00,000</option><option value="over-400000">Above ₹4,00,000</option></select></div>
-<div><label class="form-label" for="server-mode">Planning path</label><select id="server-mode"><option value="guided">Guided infrastructure selection</option><option value="custom">Custom infrastructure profile</option></select></div>
-<div><label class="form-label" for="server-preference">Deployment preference</label><select id="server-preference"><option value="tower">Tower / shelf deployment</option><option value="rack">Rack-mounted deployment</option><option value="quiet">Quiet home / office environment</option><option value="redundancy">Redundancy-first environment</option><option value="expandable">Expandable storage and networking</option><option value="custom">Custom deployment profile</option></select></div>
+<div><label class="form-label" for="server-mode">Selection mode</label><select id="server-mode"><option value="guided">Guided infrastructure selection</option><option value="custom">Custom server setup</option></select></div>
+<div><label class="form-label" for="server-preference">Deployment preference</label><select id="server-preference"><option value="tower">Tower / shelf deployment</option><option value="rack">Rack-mounted deployment</option><option value="quiet">Quiet home / office environment</option><option value="redundancy">Redundancy-first environment</option><option value="expandable">Expandable storage and networking</option><option value="custom">Custom deployment setup</option></select></div>
 </div></section>
 <div class="builder-form-grid"><div class="builder-main-column"><section class="builder-visualizer server-visualizer" id="server-build-visual" aria-live="polite" aria-label="Server and NAS concept preview"></section><div class="builder-slots" id="server-slots"></div></div></div>
 <section class="builder-export-panel" aria-labelledby="server-export-title"><div class="builder-export-heading"><p class="eyebrow">YOUR PLAN SUMMARY</p><h3 id="server-export-title">Take your plan with you.</h3><p>A clean visual PDF with your environment and selected infrastructure.</p></div><div class="builder-export-actions"><button class="button button-red" type="button" data-action="download-server">Download Brief</button><button class="text-button" type="button" data-action="reset-server">Reset Server Planner</button></div></section>
@@ -1032,8 +1032,8 @@ const pcSlots = [
   {value:'amd-am5',label:'AMD AM5 platform · Ryzen 7000 / 8000G / 9000 families',platform:'amd-am5'},
   {value:'intel-lga1851',label:'Intel LGA1851 platform · Core Ultra 200S family',platform:'intel-lga1851'},
   {value:'intel-lga1700',label:'Intel LGA1700 platform · 12th–14th Gen Core families',platform:'intel-lga1700'},
-  {value:'custom',label:'Custom build · processor profile to be confirmed'}
-], details:[{value:'boxed',label:'Retail boxed processor · regional code to verify'},{value:'tray',label:'Tray / OEM processor · warranty class to verify'},{value:'cooler-included',label:'Bundled cooler included · exact model to verify'},{value:'not-decided',label:'Not decided'}] },
+  {value:'custom',label:'Other processor'}
+], details:[{value:'boxed',label:'Retail boxed processor'},{value:'tray',label:'Tray / OEM processor'},{value:'cooler-included',label:'Bundled cooler included'},{value:'not-decided',label:'Not decided'}] },
 { key:'Motherboard', title:'Motherboard', purpose:'Select a board family that matches the chosen CPU platform and memory generation.', mediaKey:'Motherboards', detailLabel:'Board planning details', detailHint:'Connectivity and expansion profile', options:[
   {value:'am5-atx',label:'AMD AM5 · ATX · DDR5',platform:'amd-am5',memory:'DDR5',formFactor:'ATX'},
   {value:'am5-matx',label:'AMD AM5 · micro-ATX · DDR5',platform:'amd-am5',memory:'DDR5',formFactor:'mATX'},
@@ -1044,7 +1044,7 @@ const pcSlots = [
   {value:'lga1700-ddr4-atx',label:'Intel LGA1700 · ATX · DDR4',platform:'intel-lga1700',memory:'DDR4',formFactor:'ATX'},
   {value:'lga1700-ddr5-matx',label:'Intel LGA1700 · micro-ATX · DDR5',platform:'intel-lga1700',memory:'DDR5',formFactor:'mATX'},
   {value:'lga1700-ddr4-matx',label:'Intel LGA1700 · micro-ATX · DDR4',platform:'intel-lga1700',memory:'DDR4',formFactor:'mATX'},
-  {value:'custom',label:'Custom build · motherboard profile to be confirmed'}
+  {value:'custom',label:'Other motherboard'}
 ], details:[{value:'wifi',label:'Wi-Fi and Bluetooth onboard'},{value:'wired',label:'Wired networking priority'},{value:'expansion',label:'Extra M.2 / PCIe expansion priority'},{value:'white-build',label:'White / themed board preference'},{value:'not-decided',label:'Not decided'}] },
 { key:'GPU', title:'Graphics card (GPU)', purpose:'Choose a graphics performance class for the selected workload and display target.', mediaKey:'Graphics Cards', detailLabel:'Graphics planning details', detailHint:'Memory and connector profile', options:[
   {value:'gpu-1080p',label:'Entry / 1080p gaming class'},
@@ -1052,7 +1052,7 @@ const pcSlots = [
   {value:'gpu-4k',label:'High-end / 4K gaming class'},
   {value:'gpu-creator',label:'Creator / GPU compute class'},
   {value:'gpu-integrated',label:'Integrated graphics only'},
-  {value:'custom',label:'Custom build · GPU profile to be confirmed'}
+  {value:'custom',label:'Other graphics card'}
 ], details:[{value:'vram-8',label:'8GB VRAM class'},{value:'vram-12-16',label:'12–16GB VRAM class'},{value:'vram-20plus',label:'20GB+ VRAM class'},{value:'raytracing',label:'Ray tracing / AI acceleration priority'},{value:'not-decided',label:'Not decided'}] },
 { key:'RAM', title:'Memory (RAM)', purpose:'Select a memory generation and capacity profile supported by the chosen motherboard.', mediaKey:'Memory (RAM)', detailLabel:'Memory planning details', detailHint:'Kit layout and memory profile', options:[
   {value:'ddr5-16',label:'DDR5 · 16GB kit',memory:'DDR5'},
@@ -1062,32 +1062,32 @@ const pcSlots = [
   {value:'ddr4-16',label:'DDR4 · 16GB kit',memory:'DDR4'},
   {value:'ddr4-32',label:'DDR4 · 32GB kit',memory:'DDR4'},
   {value:'ddr4-64',label:'DDR4 · 64GB capacity profile',memory:'DDR4'},
-  {value:'custom',label:'Custom build · memory profile to be confirmed'}
-], details:[{value:'2x8',label:'2 × 8GB kit layout'},{value:'2x16',label:'2 × 16GB kit layout'},{value:'2x32',label:'2 × 32GB kit layout'},{value:'4-dimm',label:'Four-DIMM configuration · QVL check required'},{value:'not-decided',label:'Not decided'}] },
+  {value:'custom',label:'Other memory kit'}
+], details:[{value:'2x8',label:'2 × 8GB kit layout'},{value:'2x16',label:'2 × 16GB kit layout'},{value:'2x32',label:'2 × 32GB kit layout'},{value:'4-dimm',label:'Four-DIMM configuration'},{value:'not-decided',label:'Not decided'}] },
 { key:'Storage', title:'Storage', purpose:'Choose system and project storage by interface and capacity profile.', mediaKey:'Storage', detailLabel:'Storage planning details', detailHint:'Drive count and workload', options:[
   {value:'nvme-gen4-1tb',label:'PCIe Gen4 NVMe · 1TB'},
   {value:'nvme-gen4-2tb',label:'PCIe Gen4 NVMe · 2TB'},
   {value:'nvme-gen5-1tb',label:'PCIe Gen5 NVMe · 1TB'},
   {value:'nvme-gen5-2tb',label:'PCIe Gen5 NVMe · 2TB'},
-  {value:'sata-ssd',label:'SATA SSD · capacity to be confirmed'},
-  {value:'hdd-storage',label:'Hard disk storage · capacity to be confirmed'},
-  {value:'custom',label:'Custom build · storage profile to be confirmed'}
-], details:[{value:'single-drive',label:'Single-drive setup'},{value:'system-project',label:'Separate system and project drives'},{value:'scratch',label:'Dedicated scratch / cache drive'},{value:'raid',label:'Multi-drive / RAID concept · verify separately'},{value:'not-decided',label:'Not decided'}] },
+  {value:'sata-ssd',label:'SATA SSD'},
+  {value:'hdd-storage',label:'Hard disk storage'},
+  {value:'custom',label:'Other storage setup'}
+], details:[{value:'single-drive',label:'Single-drive setup'},{value:'system-project',label:'Separate system and project drives'},{value:'scratch',label:'Dedicated scratch / cache drive'},{value:'raid',label:'Multi-drive / RAID setup'},{value:'not-decided',label:'Not decided'}] },
 { key:'PSU', title:'Power supply (PSU)', purpose:'Choose a power-supply planning tier; final wattage and connectors require an exact parts check.', mediaKey:'Power Supplies', detailLabel:'Power planning details', detailHint:'ATX and GPU connector profile', options:[
-  {value:'psu-650',label:'650W class · mainstream system tier'},
-  {value:'psu-750',label:'750W class · performance system tier'},
-  {value:'psu-850',label:'850W class · high-performance system tier'},
-  {value:'psu-1000',label:'1000W+ class · high-power system tier'},
-  {value:'psu-sfx',label:'SFX / SFX-L compact power profile'},
-  {value:'custom',label:'Custom build · PSU profile to be confirmed'}
-], details:[{value:'atx31',label:'ATX 3.1 / 12V-2x6 profile'},{value:'atx30',label:'ATX 3.0 / 12VHPWR profile'},{value:'pcie8',label:'PCIe 8-pin connector profile'},{value:'sfx',label:'SFX / SFX-L form factor'},{value:'not-decided',label:'Not decided'}] },
+  {value:'psu-650',label:'650W mainstream PSU'},
+  {value:'psu-750',label:'750W performance PSU'},
+  {value:'psu-850',label:'850W high-performance PSU'},
+  {value:'psu-1000',label:'1000W+ high-power PSU'},
+  {value:'psu-sfx',label:'SFX / SFX-L compact PSU'},
+  {value:'custom',label:'Other power supply'}
+], details:[{value:'atx31',label:'ATX 3.1 / 12V-2x6 connector'},{value:'atx30',label:'ATX 3.0 / 12VHPWR connector'},{value:'pcie8',label:'PCIe 8-pin connectors'},{value:'sfx',label:'SFX / SFX-L form factor'},{value:'not-decided',label:'Not decided'}] },
 { key:'Cooling', title:'CPU cooler', purpose:'Choose a cooling approach and verify the mounting kit, radiator and case clearances.', mediaKey:'CPU Cooling', detailLabel:'Cooling planning details', detailHint:'Socket mount and radiator dimensions', options:[
   {value:'air-single',label:'Single-tower air cooler'},
   {value:'air-dual',label:'Dual-tower air cooler'},
   {value:'aio-240',label:'240mm liquid AIO'},
   {value:'aio-360',label:'360mm liquid AIO'},
   {value:'low-profile',label:'Low-profile / compact cooler'},
-  {value:'custom',label:'Custom build · cooler profile to be confirmed'}
+  {value:'custom',label:'Other CPU cooler'}
 ], details:[{value:'am5-mount',label:'AMD AM5 mounting support required'},{value:'lga1851-mount',label:'Intel LGA1851 mounting support required'},{value:'lga1700-mount',label:'Intel LGA1700 mounting support required'},{value:'radiator-top',label:'Top radiator installation preference'},{value:'not-decided',label:'Not decided'}] },
 { key:'Case', title:'Cabinet / case', purpose:'Choose a chassis format that supports the board size, GPU length, cooling and airflow plan.', mediaKey:'PC Cases', detailLabel:'Chassis planning details', detailHint:'GPU and radiator clearance profile', options:[
   {value:'case-atx',label:'ATX mid-tower · ATX / mATX / Mini-ITX',supports:'ATX,mATX,Mini-ITX'},
@@ -1095,7 +1095,7 @@ const pcSlots = [
   {value:'case-matx',label:'Compact micro-ATX case · mATX / Mini-ITX',supports:'mATX,Mini-ITX'},
   {value:'case-itx',label:'Mini-ITX case · Mini-ITX only',supports:'Mini-ITX'},
   {value:'case-full',label:'Full tower · ATX / mATX / Mini-ITX',supports:'ATX,mATX,Mini-ITX'},
-  {value:'custom',label:'Custom build · chassis profile to be confirmed'}
+  {value:'custom',label:'Other PC case'}
 ], details:[{value:'gpu-standard',label:'Standard GPU clearance profile'},{value:'gpu-extended',label:'Extended GPU clearance profile'},{value:'radiator-240',label:'240mm radiator support required'},{value:'radiator-360',label:'360mm radiator support required'},{value:'mesh-front',label:'Mesh-front airflow preference'},{value:'not-decided',label:'Not decided'}] }
 ];
 const serverSlots = [
@@ -1104,14 +1104,14 @@ const serverSlots = [
   {value:'rack-1u',label:'1U rack server platform'},
   {value:'rack-2u',label:'2U rack server platform'},
   {value:'workstation-node',label:'Workstation-class compute node'},
-  {value:'custom',label:'Custom infrastructure profile'}
+  {value:'custom',label:'Custom server setup'}
 ], details:[{value:'single-socket',label:'Single-socket compute'},{value:'dual-socket',label:'Dual-socket compute'},{value:'ecc-udimm',label:'ECC UDIMM memory profile'},{value:'ecc-rdimm',label:'ECC RDIMM memory profile'},{value:'redundant-psu',label:'Redundant PSU preference'},{value:'not-decided',label:'Not decided'}] },
 { key:'NAS', title:'NAS storage array', purpose:'Choose an enclosure size and storage-growth profile.', mediaKey:'NAS', detailLabel:'NAS planning details', options:[
   {value:'nas-2bay',label:'2-bay desktop NAS'},
   {value:'nas-4bay',label:'4-bay desktop NAS'},
   {value:'nas-6-8bay',label:'6–8 bay NAS'},
   {value:'nas-12bay',label:'12-bay+ rack NAS'},
-  {value:'custom',label:'Custom NAS / storage profile'}
+  {value:'custom',label:'Custom NAS setup'}
 ], details:[{value:'capacity-8',label:'Up to 8TB raw capacity target'},{value:'capacity-16',label:'8–16TB raw capacity target'},{value:'capacity-32',label:'16–32TB raw capacity target'},{value:'capacity-64',label:'32–64TB+ raw capacity target'},{value:'redundancy',label:'RAID / redundancy planning required'},{value:'not-decided',label:'Not decided'}] },
 { key:'Network equipment', title:'Network & gateway', purpose:'Choose a network speed tier and device role.', mediaKey:'Networking', detailLabel:'Network planning details', options:[
   {value:'network-1g',label:'1GbE router / switch profile'},
@@ -1119,15 +1119,15 @@ const serverSlots = [
   {value:'network-10g',label:'10GbE network profile'},
   {value:'network-poe',label:'Managed PoE switch profile'},
   {value:'network-firewall',label:'Router / firewall appliance profile'},
-  {value:'custom',label:'Custom network profile'}
+  {value:'custom',label:'Custom network setup'}
 ], details:[{value:'copper',label:'Copper Ethernet cabling'},{value:'fiber',label:'Fibre uplink / SFP profile'},{value:'poe',label:'PoE / PoE+ endpoints required'},{value:'vlan',label:'VLAN / managed network preference'},{value:'not-decided',label:'Not decided'}] },
 { key:'UPS', title:'UPS power backup', purpose:'Choose a UPS class, then size it against measured load and runtime.', mediaKey:'UPS & Power Backup', detailLabel:'UPS planning details', options:[
-  {value:'ups-1kva',label:'Around 1kVA UPS profile'},
-  {value:'ups-1.5kva',label:'Around 1.5kVA UPS profile'},
-  {value:'ups-2-3kva',label:'2–3kVA UPS profile'},
-  {value:'ups-online',label:'Online double-conversion UPS profile'},
-  {value:'ups-rack',label:'Rack-mount UPS profile'},
-  {value:'custom',label:'Custom UPS / backup profile'}
+  {value:'ups-1kva',label:'Around 1kVA UPS'},
+  {value:'ups-1.5kva',label:'Around 1.5kVA UPS'},
+  {value:'ups-2-3kva',label:'2–3kVA UPS'},
+  {value:'ups-online',label:'Online double-conversion UPS'},
+  {value:'ups-rack',label:'Rack-mount UPS'},
+  {value:'custom',label:'Custom UPS / backup setup'}
 ], details:[{value:'runtime-10',label:'Around 10-minute runtime target'},{value:'runtime-20',label:'Around 20-minute runtime target'},{value:'runtime-30',label:'Around 30-minute runtime target'},{value:'shutdown',label:'Graceful shutdown / monitoring required'},{value:'not-decided',label:'Not decided'}] }
 ];
 const iconPaths = {
@@ -2007,7 +2007,7 @@ function renderSlots(targetId, slots, prefix) {
         <div class="slot-head"><span>0${index + 1} / ${prefix === 'pc' ? 'PC COMPONENT' : 'INFRASTRUCTURE'}</span><span class="slot-state" id="${prefix}-state-${index}">Not selected</span></div>
         <h3>${escapeHTML(slot.title)}</h3>
         <p>${escapeHTML(slot.purpose)}</p>
-        <label class="form-label" for="${prefix}-slot-${index}">Choose a component family</label>
+        <label class="form-label" for="${prefix}-slot-${index}">Choose a component</label>
         <select id="${prefix}-slot-${index}" data-build-slot="${escapeHTML(slot.key)}">
           <option value="">Choose an option…</option>${renderSelectOptions(slot.options, true)}
         </select>
@@ -2086,7 +2086,7 @@ function updateSlotState(prefix, slots) {
   values.forEach((item, index) => {
     const state = document.getElementById(`${prefix}-state-${index}`);
     const card = document.getElementById(`${prefix}-card-${index}`);
-    if (state) { state.textContent = item.choice ? 'Profile selected' : 'Choose a profile'; state.classList.toggle('is-filled', Boolean(item.choice)); }
+    if (state) { state.textContent = item.choice ? 'Selected' : 'Choose'; state.classList.toggle('is-filled', Boolean(item.choice)); }
     if (card) card.classList.toggle('is-filled', Boolean(item.choice));
   });
   renderBuildPreview(prefix, values);
@@ -2108,12 +2108,12 @@ function renderBuildPreview(type, values) {
     return `<article class="builder-preview-part"><img src="${escapeHTML(media?.src || hero)}" alt="${escapeHTML(media?.purpose || item.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><small>${escapeHTML(item.title)}</small><strong>${escapeHTML(item.value)}</strong>${item.detail ? `<span>${escapeHTML(item.detail)}</span>` : ''}</div></article>`;
   }).join('');
   const empty = isPc
-    ? 'Add a processor, graphics card, memory and other parts. Each selection will appear here with its own category visual.'
-    : 'Add your compute node, NAS, network and backup choices. Each entry will appear here as part of the infrastructure plan.';
-  host.innerHTML = `<div class="builder-visualizer-head"><div><p>${isPc ? 'PC CONFIGURATION BOARD' : 'INFRASTRUCTURE CONFIGURATION BOARD'}</p><h3>${isPc ? 'Your system concept' : 'Your infrastructure concept'}</h3></div><span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span></div>
+    ? 'Choose a component to add it to your build.'
+    : 'Choose a server, NAS or network component to begin.';
+  host.innerHTML = `<div class="builder-visualizer-head"><div><p>${isPc ? 'YOUR PC BUILD' : 'YOUR SERVER & NAS SETUP'}</p><h3>${isPc ? 'Your PC build' : 'Your server and NAS setup'}</h3></div><span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span></div>
     <div class="builder-visualizer-main"><div class="builder-visualizer-hero"><img src="${hero}" alt="${heroAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-    <div class="builder-visualizer-list">${cards || `<div class="builder-visualizer-empty"><strong>Start with your first component.</strong>${escapeHTML(empty)}</div>`}</div></div>
-    <div class="builder-preview-foot"><span>Configuration direction</span><strong>${escapeHTML(purpose)}</strong></div>`;
+    <div class="builder-visualizer-list">${cards || `<div class="builder-visualizer-empty"><strong>Your build starts here.</strong>${escapeHTML(empty)}</div>`}</div></div>
+    <div class="builder-preview-foot"><span>Build focus</span><strong>${escapeHTML(purpose)}</strong></div>`;
 }
 
 function collectBuildBriefData(type) {
