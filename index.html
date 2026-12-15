@@ -1809,19 +1809,29 @@ function productAttributeMeaning(label) {
   const match = rules.find(([pattern]) => pattern.test(key));
   return match ? match[1] : 'A useful specification for comparing options in this product category.';
 }
+function cleanProductFeature(value) {
+  return String(value || '')
+    .replace(/\s+to verify$/i,'')
+    .replace(/\s+to be confirmed$/i,'')
+    .replace(/\s+check required$/i,'')
+    .replace(/\s+verify separately$/i,'')
+    .replace(/\s+to compare$/i,'')
+    .replace(/\s*\/\s*/g,' and ')
+    .trim();
+}
 function productDetailFactsFor(item, profile) {
   if (Array.isArray(profile.specs) && profile.specs.length) {
     return profile.specs.map(fact => ({...fact,meaning:productAttributeMeaning(fact.label)}));
   }
-  const fieldSource = String(item.detailFields || item.compareBy || '');
-  const fields = fieldSource.split(/[;,]/).map(x => x.trim()).filter(Boolean)
-    .filter(x => !/(price|stock|availability|seller|warranty|validation)/i.test(x)).slice(0,6);
-  if (fields.length) return fields.map(label => ({label,value:productAttributeMeaning(label)}));
-  return [
-    {label:'Product type',value:profile.tier || item.name},
-    {label:'Main feature',value:profile.title},
-    {label:'Category',value:item.name}
-  ];
+  const facts = [];
+  if (profile.tier) facts.push({label:'Product type',value:cleanProductFeature(profile.tier)});
+  if (profile.footLeft) facts.push({label:'Format',value:cleanProductFeature(profile.footLeft)});
+  if (profile.footRight) facts.push({label:'Key feature',value:cleanProductFeature(profile.footRight)});
+  if (!facts.length) {
+    facts.push({label:'Category',value:item.name});
+    facts.push({label:'Option',value:profile.title});
+  }
+  return facts;
 }
 function productDetailMarkup(item, profile) {
   const brands = Array.isArray(item.brands) ? item.brands : String(item.brands || '').split(/[,;|]/);
@@ -1839,7 +1849,7 @@ function productDetailMarkup(item, profile) {
         <p class="product-detail-kicker">${escapeHTML(profile.tier || item.name)}</p>
         <h3>${escapeHTML(profile.title)}</h3>
         <p class="product-detail-summary">${escapeHTML(summary)}</p>
-        <h4>${isTechnicalProduct ? 'Typical specifications' : 'Key features'}</h4>
+        <h4>${isTechnicalProduct ? 'Typical specifications' : 'At a glance'}</h4>
         <div class="product-detail-facts">${facts.map(fact => `<div class="product-detail-fact"><span>${escapeHTML(fact.label)}</span><strong>${escapeHTML(fact.value)}</strong>${fact.meaning ? `<p>${escapeHTML(fact.meaning)}</p>` : ''}</div>`).join('')}</div>
         ${brandNames.length ? `<div class="product-detail-brands"><h4>Popular brands</h4><div>${brandNames.map(name => `<span>${escapeHTML(name)}</span>`).join('')}</div></div>` : ''}
       </div>
@@ -3993,6 +4003,19 @@ html[data-theme="dark"] .builder-export-actions .text-button{color:#DDE8F5!impor
  .builder-export-panel{align-items:stretch!important;flex-direction:column!important;padding:21px!important;}
  .builder-export-actions{justify-content:flex-start!important;}
  .builder-export-actions .button{flex:1 1 180px!important;}
+}
+</style>
+
+<style id="level2-product-detail-simple-facts">
+.product-detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.product-detail-fact{min-height:76px;justify-content:center;}
+.product-detail-fact span{font-size:9px!important;}
+.product-detail-fact strong{font-size:12px!important;line-height:1.42!important;}
+.product-detail-brands{padding-top:6px;}
+.product-detail-brands span{font-size:10px!important;}
+@media(max-width:480px){
+ .product-detail-facts{grid-template-columns:1fr 1fr!important;gap:8px!important;}
+ .product-detail-fact{min-height:70px;padding:10px!important;}
 }
 </style>
 </body>
