@@ -1721,21 +1721,60 @@ function productDeckMarkup(item) {
 }
 function productCardSummary(profile) {
   const source = String(profile.detail || '');
-  const parts = source.split(/(?<=[.!?])\\s+/).filter(Boolean);
+  const parts = source.split(/(?<=[.!?])\s+/).filter(Boolean);
   const customerPart = parts.find(part => !/^(confirm|check|verify|ensure|validate|review|compare the exact)/i.test(part.trim()));
   return (customerPart || parts[0] || profile.title).trim();
 }
-function productDetailMarkup(item, profile) {
-  const brands = Array.isArray(item.brands)
-    ? item.brands
-    : String(item.brands || '').split(/[,;|]/);
-  const brandNames = brands.map(x => String(x).trim()).filter(Boolean).slice(0,8);
-  const genericFacts = [
+function productAttributeMeaning(label) {
+  const key = String(label || '').toLowerCase();
+  const rules = [
+    [/screen size|display size|diagonal/, 'Screen measurement from one corner to the opposite corner. A larger screen gives you more viewing area.'],
+    [/resolution|pixel/, 'The number of pixels on the screen. More pixels create a sharper image when content and screen size are comparable.'],
+    [/aspect ratio|screen format/, 'The screen width compared with its height. Wider formats give more horizontal workspace.'],
+    [/panel|display technolog/, 'The screen technology affects contrast, colour, viewing angles and motion clarity.'],
+    [/refresh rate|hz/, 'How many times the screen can refresh each second. Higher refresh rates make motion look smoother.'],
+    [/hdr|brightness|local dimming/, 'Affects highlight detail, brightness and contrast in supported HDR content.'],
+    [/connection|port|i\/o|interface/, 'Determines which devices can connect and which features can be used.'],
+    [/socket|platform/, 'The processor and motherboard platform must match for the parts to work together.'],
+    [/generation|architecture/, 'Identifies the hardware family and the features supported by that generation.'],
+    [/core|thread/, 'More cores and threads can help with workloads that run many tasks at the same time.'],
+    [/vram|graphics memory/, 'Memory dedicated to graphics workloads, including high-resolution textures and rendering.'],
+    [/memory|ram|capacity/, 'The amount and type of memory available for active applications and workloads.'],
+    [/storage|ssd|hdd|drive/, 'Describes storage type, capacity and speed for files, applications and projects.'],
+    [/cooling|fan|airflow|thermal/, 'Affects temperatures, noise and sustained performance under heavy workloads.'],
+    [/power|watt|connector/, 'Determines the power available and the connectors needed by the components.'],
+    [/form factor|size|clearance|dimensions/, 'Describes the physical size and the space needed for the part to fit.'],
+    [/keyboard layout|key map|layout/, 'Shows which keys are included and how much desk space the keyboard uses.'],
+    [/switch|key feel/, 'Changes the feel, sound and force required when pressing a key.'],
+    [/sensor|polling|weight|shape/, 'Influences tracking, responsiveness and comfort during use.'],
+    [/microphone type|polar pattern|input/, 'Describes how sound is captured and what recording setup the microphone suits.'],
+    [/drive.bay|raid|backup/, 'Describes storage expansion and how data is organised or protected.'],
+    [/network|ethernet|throughput|bandwidth|wifi/, 'Affects connection speed, capacity and how many devices can communicate.'],
+    [/battery|runtime/, 'Describes how long a portable device can operate before it needs charging.'],
+    [/camera|lens|sensor/, 'Affects image capture, detail, low-light performance and creative control.']
+  ];
+  const match = rules.find(([pattern]) => pattern.test(key));
+  return match ? match[1] : 'A useful specification for comparing options in this product category.';
+}
+function productDetailFactsFor(item, profile) {
+  if (Array.isArray(profile.specs) && profile.specs.length) {
+    return profile.specs.map(fact => ({...fact,meaning:productAttributeMeaning(fact.label)}));
+  }
+  const fieldSource = String(item.detailFields || item.compareBy || '');
+  const fields = fieldSource.split(/[;,]/).map(x => x.trim()).filter(Boolean)
+    .filter(x => !/(price|stock|availability|seller|warranty|validation)/i.test(x)).slice(0,6);
+  if (fields.length) return fields.map(label => ({label,value:productAttributeMeaning(label)}));
+  return [
     {label:'Product type',value:profile.tier || item.name},
-    {label:profile.footLeft || 'Main feature',value:profile.title},
+    {label:'Main feature',value:profile.title},
     {label:'Category',value:item.name}
   ];
-  const facts = Array.isArray(profile.specs) && profile.specs.length ? profile.specs : genericFacts;
+}
+function productDetailMarkup(item, profile) {
+  const brands = Array.isArray(item.brands) ? item.brands : String(item.brands || '').split(/[,;|]/);
+  const brandNames = brands.map(x => String(x).trim()).filter(Boolean).slice(0,8);
+  const facts = productDetailFactsFor(item, profile);
+  const isTechnicalProduct = Array.isArray(profile.specs) && profile.specs.length;
   const summary = productCardSummary(profile);
   const media = profile.image || CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
   const image = media?.src ? `<img src="${escapeHTML(media.src)}" alt="${escapeHTML(media.alt || profile.title)}" loading="eager" decoding="async" referrerpolicy="no-referrer">` : '';
@@ -1747,14 +1786,13 @@ function productDetailMarkup(item, profile) {
         <p class="product-detail-kicker">${escapeHTML(profile.tier || item.name)}</p>
         <h3>${escapeHTML(profile.title)}</h3>
         <p class="product-detail-summary">${escapeHTML(summary)}</p>
-        <h4>Key specifications</h4>
-        <div class="product-detail-facts">${facts.map(fact => `<div class="product-detail-fact"><span>${escapeHTML(fact.label)}</span><strong>${escapeHTML(fact.value)}</strong></div>`).join('')}</div>
+        <h4>${isTechnicalProduct ? 'Key specifications' : 'What to look for'}</h4>
+        <div class="product-detail-facts">${facts.map(fact => `<div class="product-detail-fact"><span>${escapeHTML(fact.label)}</span><strong>${escapeHTML(fact.value)}</strong>${fact.meaning ? `<p>${escapeHTML(fact.meaning)}</p>` : ''}</div>`).join('')}</div>
         ${brandNames.length ? `<div class="product-detail-brands"><h4>Brands in this category</h4><div>${brandNames.map(name => `<span>${escapeHTML(name)}</span>`).join('')}</div></div>` : ''}
       </div>
     </div>
   </section>`;
 }
-
 function closeCategoryModal(restoreFocus = true) {
   const modal = document.getElementById('category-modal');
   const host = document.getElementById('category-detail');
@@ -3705,6 +3743,12 @@ html[data-theme="dark"] .product-detail-brands span{background:#1A2B42!important
  .product-detail-fact strong{font-size:11px;}
  .product-detail-summary{font-size:12px!important;}
 }
+</style>
+
+<style id="level2-product-detail-explanations">
+.product-detail-fact p{margin:5px 0 0!important;color:#6D7D92!important;font-size:9px!important;line-height:1.45!important;}
+.product-detail-fact strong{display:block;}
+html[data-theme="dark"] .product-detail-fact p{color:#AFC0D5!important;}
 </style>
 </body>
 </html>
