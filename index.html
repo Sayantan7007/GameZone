@@ -813,7 +813,16 @@ button,input,select,textarea{font-family:var(--body)}
 <div class="department-filters" id="department-filters" role="group" aria-label="Filter by department"></div>
 <div class="catalogue-results-grid">
 <div class="category-results" id="category-results" aria-live="polite"></div>
+<div class="category-modal" id="category-modal" hidden>
+<div class="category-modal-backdrop" data-close-category aria-hidden="true"></div>
+<section class="category-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="category-modal-title" tabindex="-1">
+<div class="category-modal-toolbar">
+<div><span class="category-modal-kicker">GAMEZONE / CATEGORY EXPLORER</span><span class="category-modal-subtitle">Browse products and compare the options</span></div>
+<button class="category-modal-close" id="category-modal-close" type="button" data-close-category aria-label="Close category explorer"><span aria-hidden="true">×</span> Close</button>
+</div>
 <aside class="category-detail" id="category-detail" aria-live="polite" hidden></aside>
+</section>
+</div>
 </div>
 </div>
 </section>
@@ -1008,6 +1017,7 @@ about: 'Our Approach — GameZone'
 };
 let currentDepartment = 'All departments';
 let selectedCategory = null;
+let categoryModalTrigger = null;
 let toastTimer = null;
 const pcSlots = [
 { key:'CPU', title:'Processor (CPU)', purpose:'Choose a processor platform before narrowing the motherboard selection.', mediaKey:'Processors', detailLabel:'CPU planning details', detailHint:'Retail / OEM and cooler support', options:[
@@ -1437,33 +1447,53 @@ function productDeckMarkup(item) {
   const profiles = productProfilesFor(item);
   return `<section class="product-deck" aria-label="${escapeHTML(item.name)} planning options"><div class="product-deck-head"><h3>Browse options</h3><p>Models and prices are not verified listings</p></div><div class="product-grid">${profiles.map(profile => `<article class="product-card"><div class="product-card-media">${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="product-card-glyph" aria-hidden="true">${iconFor(item.name)}</span>`}</div><div class="product-card-body"><span class="product-card-kicker">${escapeHTML(profile.tier)}</span><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(profile.detail)}</p><div class="product-card-foot"><span>${escapeHTML(profile.footLeft || 'Planning profile')}</span><span>${escapeHTML(profile.footRight || 'Price pending')}</span></div></div></article>`).join('')}</div></section>`;
 }
+function closeCategoryModal(restoreFocus = true) {
+  const modal = document.getElementById('category-modal');
+  const host = document.getElementById('category-detail');
+  if (modal) modal.hidden = true;
+  if (host) {
+    host.hidden = true;
+    host.innerHTML = '';
+  }
+  document.body.classList.remove('category-modal-open');
+  document.querySelector('.catalogue-results-grid')?.classList.remove('has-detail');
+  selectedCategory = null;
+  document.querySelectorAll('[data-category-name]').forEach(button => {
+    button.classList.remove('is-selected');
+    button.setAttribute('aria-pressed', 'false');
+  });
+  if (restoreFocus && categoryModalTrigger && document.contains(categoryModalTrigger)) {
+    categoryModalTrigger.focus({ preventScroll: true });
+  }
+  categoryModalTrigger = null;
+}
 function renderEmptyCategoryDetail() {
-const host = document.getElementById('category-detail');
-if (!host) return;
-host.hidden = true;
-host.innerHTML = '';
-document.querySelector('.catalogue-results-grid')?.classList.remove('has-detail');
+  closeCategoryModal(false);
 }
 function renderCategoryDetail(item) {
-const host = document.getElementById('category-detail');
-if (!host || !item) return;
-host.hidden = false;
-document.querySelector('.catalogue-results-grid')?.classList.add('has-detail');
-const detailPoints = String(item.compareBy || item.detailFields || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
-const compare = detailPoints.length ? detailPoints : ['Exact model identity', 'Supported configuration', 'Regional availability', 'Warranty and service'];
-const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
-host.innerHTML = `
+  const host = document.getElementById('category-detail');
+  const modal = document.getElementById('category-modal');
+  if (!host || !modal || !item) return;
+  host.hidden = false;
+  modal.hidden = false;
+  document.body.classList.add('category-modal-open');
+  document.querySelector('.catalogue-results-grid')?.classList.remove('has-detail');
+  const detailPoints = String(item.compareBy || item.detailFields || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
+  const compare = detailPoints.length ? detailPoints : ['Exact model identity', 'Supported configuration', 'Regional availability', 'Warranty and service'];
+  const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
+  host.innerHTML = `
 <div class="detail-content">
 ${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-detail-media')}
 <span class="detail-ornament">GZ / CATEGORY NOTE</span>
 <p class="eyebrow">${escapeHTML(displayDepartment)} / ${item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL'}</p>
-<h2>${escapeHTML(item.name)}</h2>
+<h2 id="category-modal-title">${escapeHTML(item.name)}</h2>
 <p>${escapeHTML(item.scope)}</p>
 <ul class="detail-list">${compare.map(point => `<li>${escapeHTML(point.replace(/\.$/, ''))}</li>`).join('')}</ul>
 ${productDeckMarkup(item)}
 <div class="detail-meta"><span>${item.type === 'digital' ? 'Offer validation pending' : 'Product validation pending'}</span><span>Not a live offer</span></div>
 <button class="detail-cta" type="button" data-copy-category="${escapeHTML(item.name)}"><span>＋</span> Copy category brief</button>
 </div>`;
+  document.getElementById('category-modal-close')?.focus({ preventScroll: true });
 }
 function renderCatalogue() {
 const host = document.getElementById('category-results');
@@ -2096,6 +2126,8 @@ copyText(text);
 }
 function bindEvents() {
 document.addEventListener('click', event => {
+const closeCategory = event.target.closest('[data-close-category]');
+if (closeCategory) { closeCategoryModal(true); return; }
 const route = event.target.closest('[data-route]');
 if (route) {
 event.preventDefault();
@@ -2109,9 +2141,9 @@ const filter = event.target.closest('[data-filter-department]');
 if (filter) { currentDepartment = filter.dataset.filterDepartment; selectedCategory = null; renderCatalogue(); return; }
 const category = event.target.closest('[data-category-name]');
 if (category) {
+categoryModalTrigger = category;
 selectedCategory = categories.find(item => item.name === category.dataset.categoryName) || null;
 renderCatalogue();
-renderCategoryDetail(selectedCategory);
 return;
 }
 const destination = event.target.closest('[data-destination]');
@@ -2134,6 +2166,33 @@ catch (error) { showToast('Local storage is unavailable. Download the brief inst
 }
 if (name === 'reset-pc' || name === 'reset-server') resetBuilder(type);
 }
+});
+document.addEventListener('keydown', event => {
+  const modal = document.getElementById('category-modal');
+  if (!modal || modal.hidden) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeCategoryModal(true);
+    return;
+  }
+  if (event.key !== 'Tab') return;
+  const dialog = modal.querySelector('.category-modal-dialog');
+  const focusable = [...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.offsetWidth || el.offsetHeight || el === document.activeElement);
+  if (!focusable.length) {
+    event.preventDefault();
+    dialog.focus();
+    return;
+  }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 });
 document.getElementById('catalogue-search')?.addEventListener('input', () => renderCatalogue());
 document.getElementById('pc-slots')?.addEventListener('change', () => { refreshPCBuilderDependencies(); updateSlotState('pc', pcSlots); });
@@ -2781,5 +2840,120 @@ body{color:#142033!important;}
  .product-card-media{height:160px!important;}
 }
 </style>
+
+<style id="catalogue-category-modal">
+/* Catalogue category details now open as a wide, independent modal. */
+body.category-modal-open{overflow:hidden!important;}
+.category-modal[hidden]{display:none!important;}
+.category-modal{
+  position:fixed!important;inset:0!important;z-index:10050!important;
+  display:grid!important;place-items:center!important;
+  padding:clamp(10px,2.4vw,34px)!important;
+}
+.category-modal-backdrop{
+  position:absolute!important;inset:0!important;
+  background:rgba(8,18,32,.72)!important;
+  backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important;
+}
+.category-modal-dialog{
+  position:relative!important;z-index:1!important;
+  display:flex!important;flex-direction:column!important;
+  width:min(1380px,100%)!important;height:min(92vh,1000px)!important;
+  max-height:92vh!important;min-height:0!important;overflow:hidden!important;
+  border:1px solid rgba(220,232,248,.8)!important;border-radius:22px!important;
+  background:#F7F9FC!important;
+  box-shadow:0 32px 100px rgba(0,0,0,.34)!important;
+  outline:none!important;
+}
+.category-modal-toolbar{
+  flex:0 0 auto!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:18px!important;
+  min-height:68px!important;padding:13px 24px!important;
+  border-bottom:1px solid #E2E9F2!important;background:#FFFFFF!important;
+}
+.category-modal-toolbar>div{display:flex!important;flex-direction:column!important;gap:4px!important;}
+.category-modal-kicker{font-size:8px!important;line-height:1.2!important;font-weight:850!important;letter-spacing:.14em!important;color:#246BFD!important;}
+.category-modal-subtitle{font-size:11px!important;line-height:1.4!important;color:#627188!important;}
+.category-modal-close{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  min-height:40px!important;padding:0 15px!important;border:1px solid #DCE5F0!important;
+  border-radius:999px!important;background:#F7F9FC!important;color:#1E2A3A!important;
+  font-size:10px!important;font-weight:750!important;cursor:pointer!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+.category-modal-close:hover{background:#EAF1FF!important;border-color:#BFD2F1!important;transform:translateY(-1px)!important;}
+.category-modal-close span{font-size:19px!important;line-height:1!important;font-weight:400!important;}
+.category-modal .category-detail,
+.category-modal .category-detail[hidden]{
+  display:block!important;position:relative!important;top:auto!important;order:initial!important;
+  flex:1 1 auto!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;
+  max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0 0 20px 20px!important;
+  background:#FFFFFF!important;color:#142033!important;box-shadow:none!important;
+  overscroll-behavior:contain!important;scrollbar-gutter:stable!important;
+}
+.category-modal .category-detail[hidden]{display:none!important;}
+.category-modal .category-detail .detail-content{max-width:1240px!important;margin:0 auto!important;padding:0 34px 38px!important;}
+.category-modal .category-detail-media{height:clamp(180px,22vh,245px)!important;margin:0 -34px 27px!important;border-radius:0!important;}
+.category-modal .category-detail .detail-ornament{display:inline-block!important;margin:0 0 10px!important;color:#246BFD!important;font-size:8px!important;letter-spacing:.14em!important;}
+.category-modal .category-detail .eyebrow{margin:0 0 8px!important;color:#246BFD!important;}
+.category-modal .category-detail h2{margin:0 0 10px!important;color:#142033!important;font-size:clamp(30px,3vw,43px)!important;line-height:1.05!important;letter-spacing:-.045em!important;}
+.category-modal .category-detail p{max-width:980px!important;color:#5F6F84!important;font-size:12px!important;line-height:1.8!important;}
+.category-modal .detail-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px 22px!important;margin:18px 0 24px!important;padding:0!important;}
+.category-modal .detail-list li{font-size:10px!important;line-height:1.55!important;color:#40516A!important;}
+.category-modal .product-deck{margin:24px 0 0!important;padding:24px 0 0!important;border-top:1px solid #E3EAF2!important;}
+.category-modal .product-deck-head{display:flex!important;align-items:end!important;justify-content:space-between!important;gap:16px!important;margin:0 0 16px!important;}
+.category-modal .product-deck-head h3{font-size:27px!important;color:#142033!important;}
+.category-modal .product-deck-head p{font-size:9px!important;color:#71819A!important;}
+.category-modal .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:15px!important;}
+.category-modal .product-card{background:#FFFFFF!important;border:1px solid #E0E8F1!important;border-radius:13px!important;box-shadow:0 7px 18px rgba(20,32,51,.045)!important;}
+.category-modal .product-card-media{height:clamp(135px,16vw,190px)!important;background:#F3F6FA!important;}
+.category-modal .product-card-media img{width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important;}
+.category-modal .product-card-body{padding:15px!important;}
+.category-modal .product-card h4{font-size:14px!important;line-height:1.3!important;color:#142033!important;}
+.category-modal .product-card p{font-size:10px!important;line-height:1.65!important;color:#64748B!important;}
+.category-modal .product-card-kicker{font-size:8px!important;letter-spacing:.1em!important;color:#246BFD!important;}
+.category-modal .product-card-foot{margin-top:13px!important;padding-top:10px!important;border-top:1px solid #E7EDF4!important;color:#64748B!important;font-size:8px!important;}
+.category-modal .product-card-foot span:last-child{color:#246BFD!important;}
+.category-modal .detail-meta{margin-top:24px!important;padding-top:14px!important;border-top:1px solid #E7EDF4!important;color:#71819A!important;}
+.category-modal .detail-cta{margin-top:18px!important;color:#1E5FD1!important;}
+/* The catalogue behind the overlay remains full-width; no side panel reservation. */
+.catalogue-results-grid,.catalogue-results-grid.has-detail{grid-template-columns:minmax(0,1fr)!important;gap:24px!important;}
+.category-results{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
+@media(max-width:980px){
+ .category-modal{padding:12px!important;}
+ .category-modal-dialog{width:100%!important;height:94vh!important;max-height:94vh!important;border-radius:18px!important;}
+ .category-modal .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ .category-modal .detail-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ .category-results{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media(max-width:640px){
+ .category-modal{padding:0!important;}
+ .category-modal-dialog{width:100%!important;height:100dvh!important;max-height:100dvh!important;border:0!important;border-radius:0!important;}
+ .category-modal-toolbar{min-height:60px!important;padding:10px 15px!important;}
+ .category-modal-subtitle{font-size:9px!important;}
+ .category-modal-close{min-height:36px!important;padding:0 12px!important;}
+ .category-modal .category-detail{border-radius:0!important;}
+ .category-modal .category-detail .detail-content{padding:0 16px 26px!important;}
+ .category-modal .category-detail-media{height:165px!important;margin:0 -16px 19px!important;}
+ .category-modal .category-detail h2{font-size:30px!important;}
+ .category-modal .category-detail p{font-size:11px!important;}
+ .category-modal .detail-list{grid-template-columns:1fr!important;gap:7px!important;margin:14px 0 20px!important;}
+ .category-modal .product-deck{margin-top:20px!important;padding-top:18px!important;}
+ .category-modal .product-deck-head{align-items:start!important;flex-direction:column!important;gap:4px!important;}
+ .category-modal .product-deck-head h3{font-size:24px!important;}
+ .category-modal .product-grid{grid-template-columns:1fr!important;gap:12px!important;}
+ .category-modal .product-card{display:grid!important;grid-template-columns:116px minmax(0,1fr)!important;align-items:stretch!important;}
+ .category-modal .product-card-media{height:auto!important;min-height:132px!important;}
+ .category-modal .product-card-body{padding:12px!important;}
+ .category-modal .product-card h4{font-size:12px!important;}
+ .category-modal .product-card p{font-size:9px!important;}
+ .category-results{grid-template-columns:1fr!important;}
+}
+@media(prefers-reduced-motion:reduce){
+ .category-modal-close{transition:none!important;}
+}
+</style>
+
 </body>
 </html>
