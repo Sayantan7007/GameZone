@@ -1595,7 +1595,7 @@ function productProfilesFor(item) {
 }
 function productDeckMarkup(item) {
   const profiles = productProfilesFor(item);
-  return `<section class="product-deck" aria-label="${escapeHTML(item.name)} planning options"><div class="product-deck-head"><h3>Browse options</h3><p>Models and prices are not verified listings</p></div><div class="product-grid">${profiles.map(profile => `<article class="product-card"><div class="product-card-media">${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : `<span class="product-card-glyph" aria-hidden="true">${iconFor(item.name)}</span>`}</div><div class="product-card-body"><span class="product-card-kicker">${escapeHTML(profile.tier)}</span><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(profile.detail)}</p><div class="product-card-foot"><span>${escapeHTML(profile.footLeft || 'Planning profile')}</span><span>${escapeHTML(profile.footRight || 'Price pending')}</span></div></div></article>`).join('')}</div></section>`;
+  return `<section class="product-deck" aria-label="${escapeHTML(item.name)} planning options"><div class="product-deck-head"><h3>Browse options</h3><p>Models and prices are not verified listings</p></div><div class="product-grid">${profiles.map(profile => `<article class="product-card"><div class="product-card-media"><div class="product-media-fallback" aria-hidden="true">${iconFor(item.name)}<span>${escapeHTML(profile.title)}</span></div>${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</div><div class="product-card-body"><span class="product-card-kicker">${escapeHTML(profile.tier)}</span><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(profile.detail)}</p><div class="product-card-foot"><span>${escapeHTML(profile.footLeft || 'Planning profile')}</span><span>${escapeHTML(profile.footRight || 'Price pending')}</span></div></div></article>`).join('')}</div></section>`;
 }
 function closeCategoryModal(restoreFocus = true) {
   const modal = document.getElementById('category-modal');
@@ -1634,6 +1634,35 @@ function renderCategoryDetail(item) {
   const host = document.getElementById('category-detail');
   const modal = document.getElementById('category-modal');
   if (!host || !modal || !item) return;
+
+  const detailPoints = String(item.compareBy || item.detailFields || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
+  const compare = detailPoints.length ? detailPoints : ['Exact model identity', 'Supported configuration', 'Regional availability', 'Warranty and service'];
+  const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
+  let detailMarkup = '';
+
+  try {
+    detailMarkup = `
+<div class="detail-content">
+${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-detail-media')}
+<span class="detail-ornament">GZ / CATEGORY NOTE</span>
+<p class="eyebrow">${escapeHTML(displayDepartment)} / ${item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL'}</p>
+<h2 id="category-modal-title">${escapeHTML(item.name)}</h2>
+<p>${escapeHTML(item.scope)}</p>
+<ul class="detail-list">${compare.map(point => `<li>${escapeHTML(point.replace(/\\.$/, ''))}</li>`).join('')}</ul>
+${productDeckMarkup(item)}
+<div class="detail-meta"><span>${item.type === 'digital' ? 'Offer validation pending' : 'Product validation pending'}</span><span>Not a live offer</span></div>
+<button class="detail-cta" type="button" data-copy-category="${escapeHTML(item.name)}"><span>＋</span> Copy category brief</button>
+</div>`;
+  } catch (error) {
+    console.error('GameZone category explorer failed to render:', error);
+    detailMarkup = `<div class="category-modal-error"><p class="eyebrow">GAMEZONE / CATEGORY EXPLORER</p><h2 id="category-modal-title">${escapeHTML(item.name)}</h2><p>This category could not be displayed. Close the explorer and try opening it again.</p></div>`;
+  }
+
+  if (!detailMarkup.trim()) {
+    detailMarkup = `<div class="category-modal-error"><h2 id="category-modal-title">${escapeHTML(item.name)}</h2><p>No category content was returned. Close the explorer and try again.</p></div>`;
+  }
+  host.innerHTML = detailMarkup;
+
   if (modal.parentElement !== document.body) document.body.appendChild(modal);
   host.hidden = false;
   modal.removeAttribute('hidden');
@@ -1643,24 +1672,7 @@ function renderCategoryDetail(item) {
   document.body.dataset.activeCategory = item.name;
   document.body.classList.add('category-modal-open');
   document.querySelector('.catalogue-results-grid')?.classList.remove('has-detail');
-  const detailPoints = String(item.compareBy || item.detailFields || '').split(/[;,]/).map(x => x.trim()).filter(Boolean).slice(0, 6);
-  const compare = detailPoints.length ? detailPoints : ['Exact model identity', 'Supported configuration', 'Regional availability', 'Warranty and service'];
-  const displayDepartment = item.department === 'Digital Store' ? 'Digital Library' : item.department;
-  host.innerHTML = `
-<div class="detail-content">
-${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-detail-media')}
-<span class="detail-ornament">GZ / CATEGORY NOTE</span>
-<p class="eyebrow">${escapeHTML(displayDepartment)} / ${item.type === 'digital' ? 'DIGITAL' : 'PHYSICAL'}</p>
-<h2 id="category-modal-title">${escapeHTML(item.name)}</h2>
-<p>${escapeHTML(item.scope)}</p>
-<ul class="detail-list">${compare.map(point => `<li>${escapeHTML(point.replace(/\.$/, ''))}</li>`).join('')}</ul>
-${productDeckMarkup(item)}
-<div class="detail-meta"><span>${item.type === 'digital' ? 'Offer validation pending' : 'Product validation pending'}</span><span>Not a live offer</span></div>
-<button class="detail-cta" type="button" data-copy-category="${escapeHTML(item.name)}"><span>＋</span> Copy category brief</button>
-</div>`;
-  if (!host.innerHTML.trim()) {
-    host.innerHTML = `<div class="category-modal-error"><h2>${escapeHTML(item.name)}</h2><p>Product details could not be loaded. Close this window and reopen the category.</p></div>`;
-  }
+
   const closeButton = document.getElementById('category-modal-close');
   if (closeButton) closeButton.focus({ preventScroll: true });
 }
@@ -2412,7 +2424,7 @@ const watchedImages = new WeakSet();
 function markImageUnavailable(image) {
   if (!image || image.classList.contains('image-error')) return;
   image.classList.add('image-error');
-  const photoHost = image.closest('.category-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.performance-visual-image');
+  const photoHost = image.closest('.category-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.performance-visual-image,.product-card-media');
   if (photoHost) photoHost.classList.add('has-image-error');
   const brandHost = image.closest('.teaser-brand,.brand-mark');
   if (brandHost && !brandHost.querySelector('.brand-error-note')) {
@@ -3135,6 +3147,24 @@ body.category-modal-open{overflow:hidden!important;}
 @media(prefers-reduced-motion:reduce){
  .category-modal-close{transition:none!important;}
 }
+
+/* Product-image resilience: keep a deliberate visual in every option tile if a remote image is unavailable. */
+.category-modal .product-card-media{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#E7EEF7!important;}
+.category-modal .product-media-fallback{
+  position:absolute!important;inset:0!important;z-index:0!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:10px!important;padding:14px!important;text-align:center!important;
+  background:radial-gradient(circle at 50% 42%,#F9FBFE 0%,#E8EFF7 62%,#D8E3F0 100%)!important;
+  color:#49627F!important;
+}
+.category-modal .product-media-fallback svg{width:46px!important;height:46px!important;stroke-width:1.45!important;opacity:.9!important;}
+.category-modal .product-media-fallback span{max-width:90%!important;color:#526782!important;font-size:8px!important;line-height:1.35!important;font-weight:750!important;letter-spacing:.06em!important;text-transform:uppercase!important;}
+.category-modal .product-card-media>img{position:absolute!important;inset:0!important;z-index:1!important;width:100%!important;height:100%!important;object-fit:cover!important;}
+.category-modal .product-card-media>img.image-error{display:none!important;opacity:0!important;}
+.category-modal .product-card-media.has-image-error{background:#E7EEF7!important;}
+.category-modal .category-modal-error{padding:34px!important;color:#142033!important;}
+.category-modal .category-modal-error h2{margin:0 0 12px!important;color:#142033!important;}
+.category-modal .category-modal-error p{max-width:620px!important;color:#52627A!important;font-size:13px!important;line-height:1.7!important;}
 </style>
 
 </body>
