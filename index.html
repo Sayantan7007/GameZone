@@ -1582,10 +1582,45 @@ function productProfilesFor(item) {
     {tier:'WORKSTATION UPGRADE',title:'Workstation upgrade bundle',detail:'A storage and connectivity upgrade concept. Confirm host ports, supported storage interfaces, memory compatibility and the included components.',image:{src:'https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:7c2258de-4c49-4026-8919-2da77a960cee',alt:'Generic workstation upgrade bundle with storage, hub and memory'},footLeft:'Upgrade kit',footRight:'Platform / fit to verify'}
   ];
   if (item.name === 'Motherboards') return [
-    { tier: 'Value tier', title: 'Compact mATX / DDR5', detail: 'Space-efficient platform with the essentials for a balanced build.', image: CATEGORY_MEDIA.Motherboards },
-    { tier: 'Balanced tier', title: 'ATX / DDR5 gaming board', detail: 'Upgrade-friendly layout with stronger expansion and storage planning.', image: CATEGORY_MEDIA.Motherboards },
-    { tier: 'Performance tier', title: 'High-I/O ATX platform', detail: 'More connectivity and expansion headroom for demanding builds.', image: CATEGORY_MEDIA.Motherboards },
-    { tier: 'Creator tier', title: 'Workstation-oriented board', detail: 'Prioritises memory capacity, storage lanes and reliable connectivity.', image: CATEGORY_MEDIA.Motherboards }
+    {
+      tier: 'Value tier',
+      title: 'Compact mATX / DDR5',
+      detail: 'Space-efficient platform with the essentials for a balanced build.',
+      image: {
+        src: 'https://images.unsplash.com/photo-1712701815718-29f5fe510c0e?auto=format&fit=crop&fm=jpg&q=85&w=1200',
+        alt: 'Computer motherboard photographed on a clean light surface',
+        credit: 'Andrey Matveev',
+        source: 'Unsplash'
+      }
+    },
+    {
+      tier: 'Balanced tier',
+      title: 'ATX / DDR5 gaming board',
+      detail: 'Upgrade-friendly layout with stronger expansion and storage planning.',
+      image: CATEGORY_MEDIA.Motherboards
+    },
+    {
+      tier: 'Performance tier',
+      title: 'High-I/O ATX platform',
+      detail: 'More connectivity and expansion headroom for demanding builds.',
+      image: {
+        src: 'https://images.unsplash.com/photo-1694466464544-4f93703b0503?auto=format&fit=crop&fm=jpg&q=85&w=1200',
+        alt: 'Detailed close-up of a modern desktop motherboard',
+        credit: 'Andrey Matveev',
+        source: 'Unsplash'
+      }
+    },
+    {
+      tier: 'Creator tier',
+      title: 'Workstation-oriented board',
+      detail: 'Prioritises memory capacity, storage lanes and reliable connectivity.',
+      image: {
+        src: 'https://images.unsplash.com/photo-1722888595120-2727377cd209?auto=format&fit=crop&fm=jpg&q=85&w=1200',
+        alt: 'Modern motherboard with a detailed component layout',
+        credit: 'Andrey Matveev',
+        source: 'Unsplash'
+      }
+    }
   ];
   return [
     { tier: 'Value tier', title: `${item.name} / essential`, detail: item.detailFields || item.scope },
