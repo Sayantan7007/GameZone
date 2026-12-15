@@ -795,7 +795,7 @@ button,input,select,textarea{font-family:var(--body)}
 </section>
 <section class="section-block digital-teaser" aria-labelledby="digital-teaser-title">
 <div class="wrap digital-teaser-inner">
-<div><p class="eyebrow"><span class="eyebrow-line"></span> THE DIGITAL LIBRARY</p><h2 id="digital-teaser-title">Your next unlock<br><em>starts here.</em></h2><p>Explore the digital categories that connect games, platforms and memberships — with region and platform details treated as essential, not optional.</p><button class="button button-dark" type="button" data-route="digital">Explore digital categories <span aria-hidden="true">↗</span></button></div>
+<div><p class="eyebrow"><span class="eyebrow-line"></span> THE DIGITAL LIBRARY</p><h2 id="digital-teaser-title">Your next unlock<br><em>starts here.</em></h2><p>Explore games, add-ons, memberships and digital services across the platforms you use.</p><button class="button button-dark" type="button" data-route="digital">Explore digital categories <span aria-hidden="true">↗</span></button></div>
 <div class="digital-teaser-brand-stage" aria-label="Digital platform names"><p>PLATFORM ECOSYSTEMS</p><div class="digital-teaser-brand-grid" id="home-platform-brand-grid" aria-label="Digital platform names"></div></div>
 </div>
 </section>
@@ -3200,6 +3200,30 @@ body.category-modal-open{overflow:hidden!important;}
 .category-modal .category-modal-error{padding:34px!important;color:#142033!important;}
 .category-modal .category-modal-error h2{margin:0 0 12px!important;color:#142033!important;}
 .category-modal .category-modal-error p{max-width:620px!important;color:#52627A!important;font-size:13px!important;line-height:1.7!important;}
+</style>
+
+<style id="stage2-clean-product-surfaces">
+/* Keep failed-image fallbacks calm and close to the neutral catalogue surface. */
+.category-modal .product-card-media,
+.category-modal .product-card-media.has-image-error{
+  background:#F7FAFE!important;
+}
+.category-modal .product-media-fallback{
+  background:linear-gradient(145deg,#FFFFFF 0%,#F8FBFF 58%,#EEF4FB 100%)!important;
+  color:#536B89!important;
+}
+.category-modal .product-media-fallback span{
+  color:#536B89!important;
+}
+.category-modal .product-card{
+  background:#FFFFFF!important;
+  border-color:#E5ECF4!important;
+  box-shadow:0 5px 16px rgba(20,32,51,.035)!important;
+}
+.category-modal .product-card:hover{
+  border-color:#C9D9EE!important;
+  box-shadow:0 12px 26px rgba(20,32,51,.07)!important;
+}
 </style>
 
 </body>
