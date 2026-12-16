@@ -904,8 +904,7 @@ button,input,select,textarea{font-family:var(--body)}
 <div class="wrap digital-page-wrap">
 <div class="digital-intro-band"><div><p class="eyebrow">FIVE DIGITAL CATEGORIES</p><h2>Choose the kind<br>of <em>access.</em></h2></div><p>Browse game editions, top-ups, memberships, wallets and digital bundles. Each category brings the key details together so the options are easier to understand and compare.</p></div>
 <div class="digital-category-grid" id="digital-category-grid"></div>
-
-
+<section class="digital-options-panel" id="digital-options-panel" aria-live="polite" hidden></section>
 </div>
 </section>
 <!-- ABOUT -->
@@ -958,6 +957,36 @@ const DIGITAL_BRANDS = {
 };
 // Third-party platform names are rendered as text references only. Platform logos/wordmark artwork are archived outside the deploy payload pending individual written permissions and asset-specific licence review.
 const DIGITAL_CATEGORY_MEDIA = {"Digital Games & Editions":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:841bc382-b024-492c-963e-400b0c7d5d47","alt":"Generic original game edition case artwork"},"Game Currency & Top-Ups":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:bb5bf6d2-db6a-4bd4-89da-27c639e79d3c","alt":"Generic digital game currency token stack"},"Passes & Subscriptions":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:d5ebcc79-b14a-4ed5-b257-24566d12b091","alt":"Generic seasonal digital pass card"},"Gift Cards & Wallets":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:a405551f-229c-48bf-87a4-34a9fcdf40f0","alt":"Generic digital gift card with blank centre"},"GameZone Bundles":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:b566dd1e-9040-4dda-9c63-3a372ef2b157","alt":"GameZone gaming essentials bundle concept"}};
+const DIGITAL_OPTION_PROFILES = {
+  "Digital Games & Editions": [
+    {title:"Standard edition",tag:"GAME EDITION",detail:"Base game access for a supported platform and region."},
+    {title:"Deluxe edition",tag:"GAME EDITION",detail:"Base game with edition-specific extras or bonus content."},
+    {title:"Expansion / DLC",tag:"ADD-ON",detail:"Additional story, maps or downloadable content for a compatible game."},
+    {title:"Game upgrade",tag:"UPGRADE",detail:"An upgrade path between editions or platform versions."}
+  ],
+  "Game Currency & Top-Ups": [
+    {title:"In-game currency pack",tag:"CURRENCY",detail:"Coins, credits, gems or similar game-specific currency."},
+    {title:"Wallet top-up",tag:"WALLET",detail:"Add balance to a supported platform wallet."},
+    {title:"Points / credits",tag:"POINTS",detail:"Game-specific points or account credits."},
+    {title:"Season / event tokens",tag:"EVENT",detail:"Time-limited tokens or event currency for a supported title."}
+  ],
+  "Passes & Subscriptions": [
+    {title:"Monthly membership",tag:"MEMBERSHIP",detail:"Recurring access for a supported platform or service."},
+    {title:"Annual membership",tag:"MEMBERSHIP",detail:"Longer-term membership with platform and region requirements."},
+    {title:"Season pass",tag:"SEASON PASS",detail:"Access to a defined season of game content."},
+    {title:"Extra content bundle",tag:"ADD-ON",detail:"A grouped set of downloadable extras for a compatible account."}
+  ],
+  "Gift Cards & Wallets": [
+    {title:"Digital gift card",tag:"GIFT CARD",detail:"A platform-issued code with a matching region and currency."},
+    {title:"Store wallet credit",tag:"WALLET",detail:"Credit for a compatible digital storefront."},
+    {title:"Wallet top-up",tag:"TOP-UP",detail:"A balance addition for a supported account."}
+  ],
+  "GameZone Bundles": [
+    {title:"Gaming essentials bundle",tag:"BUNDLE",detail:"A curated combination of digital gaming essentials."},
+    {title:"Game + currency bundle",tag:"BUNDLE",detail:"A game edition paired with a related currency profile."},
+    {title:"Starter pack",tag:"BUNDLE",detail:"A simple starting collection for a selected gaming setup."}
+  ]
+};
 const BRAND_LABELS = {steam:"Steam",epicgames:"Epic Games",playstation:"PlayStation",xbox:"Xbox",nintendo:"Nintendo",ubisoft:"Ubisoft","publisher-issued":"Publisher / game issuer",gamezone:"GameZone"};
 const BRAND_ICON_URLS = {
   gamezone:"assets/gamezone-approved-circular.svg"
@@ -1026,6 +1055,8 @@ about: 'Our Approach — GameZone'
 let currentDepartment = 'All departments';
 let selectedCategory = null;
 let categoryModalTrigger = null;
+let selectedDigitalCategory = '';
+let selectedDigitalOption = '';
 let toastTimer = null;
 const pcSlots = [
 { key:'CPU', title:'Processor (CPU)', purpose:'Choose the processor platform for your build.', mediaKey:'Processors', detailLabel:'CPU details', options:[
@@ -1963,8 +1994,9 @@ host.innerHTML = digitalItems.map((item, index) => {
   const visual = media
     ? `<img class="digital-category-image" src="${escapeHTML(media.src)}" alt="${escapeHTML(media.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
     : digitalCategoryGlyphMarkup(item.name);
+  const selected = selectedDigitalCategory === item.name;
   return `
-<article class="digital-category-card">
+<button type="button" class="digital-category-card${selected ? ' is-selected' : ''}" data-digital-category="${escapeHTML(item.name)}" aria-pressed="${selected}">
   <div class="digital-cat-visual">${visual}</div>
   <div class="digital-reference-block">
     <small class="digital-reference-title">PLATFORM OPTIONS</small>
@@ -1973,8 +2005,35 @@ host.innerHTML = digitalItems.map((item, index) => {
   <span>0${index + 1} / DIGITAL CATEGORY</span>
   <h3>${escapeHTML(item.name)}</h3>
   <p>${escapeHTML(item.scope)}</p>
-</article>`;
+  <span class="digital-category-action">View options <b aria-hidden="true">↗</b></span>
+</button>`;
 }).join('');
+}
+function renderDigitalOptions(name) {
+  const panel = document.getElementById('digital-options-panel');
+  if (!panel) return;
+  const options = DIGITAL_OPTION_PROFILES[name] || [];
+  const item = categories.find(entry => entry.name === name);
+  selectedDigitalOption = '';
+  panel.hidden = false;
+  panel.dataset.category = name;
+  panel.innerHTML = `
+    <div class="digital-options-heading">
+      <div><span class="digital-options-kicker">OPTION PROFILES</span><h3>${escapeHTML(name)}</h3></div>
+      <span class="digital-options-count">${options.length} formats</span>
+    </div>
+    <div class="digital-option-grid">
+      ${options.map((option, index) => `
+        <button type="button" class="digital-option-card" data-digital-option="${index}" aria-pressed="false">
+          <span class="digital-option-tag">${escapeHTML(option.tag)}</span>
+          <strong>${escapeHTML(option.title)}</strong>
+          <span>${escapeHTML(option.detail)}</span>
+          <em>Select option <b aria-hidden="true">＋</b></em>
+        </button>`).join('')}
+    </div>
+    <p class="digital-selection-note" id="digital-selection-note">Select an option to add it to your planning shortlist. ${item ? 'Platform and region still need checking.' : ''}</p>
+    <small class="digital-options-disclaimer">Planning profiles only · no live offers, prices, stock, payment or code delivery.</small>
+  `;
 }
 function openCategory(name) {
 const item = categories.find(entry => entry.name === name);
