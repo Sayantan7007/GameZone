@@ -2924,18 +2924,34 @@ if (menu && !menu.hidden) { menu.hidden = true; menuButton?.setAttribute('aria-e
 window.addEventListener('popstate', () => goTo((location.hash || '#home').slice(1), { push: false }));
 window.addEventListener('hashchange', () => goTo((location.hash || '#home').slice(1), { push: false }));
 const watchedImages = new WeakSet();
+function clearImageStatus(image) {
+  if (!image) return;
+  image.classList.remove('image-error', 'image-slow');
+  const photoHost = image.closest('.category-media,.category-card-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.builder-preview-image,.performance-visual-image,.product-card-media,.digital-cat-visual');
+  if (photoHost) photoHost.classList.remove('has-image-error', 'has-image-slow');
+}
 function markImageUnavailable(image) {
-  if (!image || image.classList.contains('image-error')) return;
+  if (!image) return;
+  image.classList.remove('image-slow');
   image.classList.add('image-error');
-  const photoHost = image.closest('.category-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.performance-visual-image,.product-card-media');
-  if (photoHost) photoHost.classList.add('has-image-error');
+  const photoHost = image.closest('.category-media,.category-card-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.builder-preview-image,.performance-visual-image,.product-card-media,.digital-cat-visual');
+  if (photoHost) {
+    photoHost.classList.remove('has-image-slow');
+    photoHost.classList.add('has-image-error');
+  }
   const brandHost = image.closest('.teaser-brand,.brand-mark');
   if (brandHost && !brandHost.querySelector('.brand-error-note')) {
     const note = document.createElement('span');
     note.className = 'brand-error-note';
-    note.textContent = 'logo unavailable';
+    note.textContent = 'Logo unavailable';
     brandHost.append(note);
   }
+}
+function markImageSlow(image) {
+  if (!image || (image.complete && image.naturalWidth > 0)) return;
+  image.classList.add('image-slow');
+  const photoHost = image.closest('.category-media,.category-card-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.builder-preview-image,.performance-visual-image,.product-card-media,.digital-cat-visual');
+  if (photoHost) photoHost.classList.add('has-image-slow');
 }
 function watchRemoteImage(image) {
   if (!(image instanceof HTMLImageElement) || watchedImages.has(image) || !/^https?:/i.test(image.currentSrc || image.src)) return;
@@ -2946,25 +2962,35 @@ function watchRemoteImage(image) {
     if (timer !== null) window.clearTimeout(timer);
     if (observer) observer.disconnect();
   };
-  image.addEventListener('load', () => { if (image.naturalWidth > 0) clearWatch(); }, { once: true });
-  image.addEventListener('error', () => { clearWatch(); markImageUnavailable(image); }, { once: true });
+  image.addEventListener('load', () => {
+    if (image.naturalWidth > 0) clearImageStatus(image);
+    clearWatch();
+  }, { once: true });
+  image.addEventListener('error', () => {
+    clearWatch();
+    markImageUnavailable(image);
+  }, { once: true });
   if (image.complete) {
-    if (image.naturalWidth === 0) markImageUnavailable(image);
+    if (image.naturalWidth > 0) clearImageStatus(image);
+    else markImageUnavailable(image);
     return;
   }
-  const startTimeout = () => {
+  const startTimer = () => {
     if (timer !== null) return;
     timer = window.setTimeout(() => {
-      if (!image.complete || image.naturalWidth === 0) markImageUnavailable(image);
-      clearWatch();
-    }, 12000);
+      if (!image.complete || image.naturalWidth === 0) markImageSlow(image);
+      timer = null;
+    }, 8000);
   };
   if ('IntersectionObserver' in window) {
     observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) startTimeout();
-    }, { rootMargin: '180px' });
+      if (entries.some(entry => entry.isIntersecting)) {
+        startTimer();
+        observer.disconnect();
+      }
+    }, { rootMargin: '260px' });
     observer.observe(image);
-  } else startTimeout();
+  } else startTimer();
 }
 function monitorRemoteImages() {
   document.querySelectorAll('img').forEach(watchRemoteImage);
