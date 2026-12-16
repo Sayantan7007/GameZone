@@ -1770,6 +1770,9 @@ function productCardSummary(profile) {
 function productAttributeMeaning(label) {
   const key = String(label || '').toLowerCase();
   const rules = [
+    [/product type|category/, 'This tells you what kind of product this option represents and what it is generally used for.'],
+    [/^format$/, 'This describes the product’s physical design, layout or connection format.'],
+    [/key feature/, 'This highlights the main capability that makes this option useful.'],
     [/screen size|display size|diagonal/, 'Screen measurement from one corner to the opposite corner. A larger screen gives you more viewing area.'],
     [/resolution|pixel/, 'The number of pixels on the screen. More pixels create a sharper image when content and screen size are comparable.'],
     [/aspect ratio|screen format/, 'The screen width compared with its height. Wider formats give more horizontal workspace.'],
@@ -1828,10 +1831,10 @@ function productDetailFactsFor(item, profile) {
   if (profile.footLeft) facts.push({label:'Format',value:cleanProductFeature(profile.footLeft)});
   if (profile.footRight) facts.push({label:'Key feature',value:cleanProductFeature(profile.footRight)});
   if (!facts.length) {
-    facts.push({label:'Category',value:item.name});
+    facts.push({label:'Product type',value:item.name});
     facts.push({label:'Option',value:profile.title});
   }
-  return facts;
+  return facts.map(fact => ({...fact,meaning:fact.meaning || productAttributeMeaning(fact.label)}));
 }
 function productDetailMarkup(item, profile) {
   const brands = Array.isArray(item.brands) ? item.brands : String(item.brands || '').split(/[,;|]/);
@@ -2632,19 +2635,6 @@ document.getElementById('panel-pc').hidden = !pcActive;
 document.getElementById('panel-server').hidden = pcActive;
 window.dispatchEvent(new Event('scroll'));
 }
-function categoryBrief(name) {
-const item = categories.find(entry => entry.name === name);
-if (!item) return;
-const text = [
-`GAMEZONE CATEGORY BRIEF — ${item.name}`,
-`Department: ${item.department}`,
-`Scope: ${item.scope}`,
-`What to compare: ${item.compareBy}`,
-`Required detail: ${item.detailFields}`,
-`Status: Category research structure only. No customer-facing product listing has been approved.`
-].join('\n');
-copyText(text);
-}
 function applyTheme(theme, persist = true) {
   const dark = theme === 'dark';
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'cotton');
@@ -2736,8 +2726,6 @@ const destination = event.target.closest('[data-destination]');
 if (destination) { routeForDestination(destination.dataset.destination); return; }
 const searchCategory = event.target.closest('[data-search-category]');
 if (searchCategory) { const name = searchCategory.dataset.searchCategory; closeSearch(); openCategory(name); return; }
-const copyCategory = event.target.closest('[data-copy-category]');
-if (copyCategory) { categoryBrief(copyCategory.dataset.copyCategory); return; }
 const builderTab = event.target.closest('[data-builder-tab]');
 if (builderTab) { switchBuilderTab(builderTab.dataset.builderTab); return; }
 const action = event.target.closest('[data-action]');
