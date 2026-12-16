@@ -853,7 +853,7 @@ button,input,select,textarea{font-family:var(--body)}
 <div><label class="form-label" for="pc-preference">Space and acoustic preference</label><select id="pc-preference"><option value="balanced">Balanced desktop setup</option><option value="airflow">Airflow-first tower</option><option value="quiet">Quiet / low-noise priority</option><option value="compact-matx">Compact micro-ATX</option><option value="compact-itx">Small-form-factor / Mini-ITX</option><option value="upgrade">Upgrade-friendly layout</option><option value="custom">Custom build preference</option></select></div>
 </div></section>
 <div class="builder-form-grid"><div class="builder-main-column"><section class="builder-visualizer" id="pc-build-visual" aria-live="polite" aria-label="Custom PC concept preview"></section><div class="builder-slots" id="pc-slots"></div></div></div>
-<section class="builder-export-panel" aria-labelledby="pc-export-title"><div class="builder-export-heading"><p class="eyebrow">YOUR BUILD SUMMARY</p><h3 id="pc-export-title">Take your build with you.</h3><p>A clean visual PDF with your preferences and selected components.</p></div><div class="builder-export-actions"><button class="button button-red" type="button" data-action="download-pc">Download Brief</button><button class="text-button" type="button" data-action="reset-pc">Reset PC Planner</button></div></section>
+<section class="builder-export-panel" aria-labelledby="pc-export-title"><div class="builder-export-heading"><p class="eyebrow">YOUR BUILD SUMMARY</p><h3 id="pc-export-title">Build summary</h3><p>Your selected components, ready to export.</p></div><div class="builder-export-actions"><button class="button button-red" type="button" data-action="download-pc">Download Brief</button><button class="button button-soft" type="button" data-action="reset-pc">Reset PC Planner</button></div></section>
 </section>
 <section class="builder-panel" id="panel-server" role="tabpanel" aria-labelledby="tab-server" hidden>
 <div class="builder-intro-row"><div><p class="eyebrow">02 / SERVER & NAS</p><h2>Plan for the <em>workload.</em></h2></div><div class="builder-progress"><span id="server-progress-count">0 / 4 slots selected</span><div class="progress-track"><i id="server-progress-bar"></i></div></div></div>
@@ -873,7 +873,7 @@ button,input,select,textarea{font-family:var(--body)}
 <!-- PERFORMANCE -->
 <section class="page-view" id="view-performance" aria-labelledby="performance-title" hidden>
 <div class="page-masthead masthead-compact">
-<div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> GAMEZONE PERFORMANCE LAB / 03</p><h1 id="performance-title">Know what you’re<br><em>building towards.</em></h1></div><p>Set a target for the way you play or create. The planner turns your goal into a hardware-priority brief for the games and software you use.</p></div>
+<div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> GAMEZONE PERFORMANCE LAB / 03</p><h1 id="performance-title">Know what you’re<br><em>building towards.</em></h1></div><p>Choose a workload and screen target. Get a clear component-priority guide.</p></div>
 </div>
 <div class="wrap performance-layout">
 <section class="performance-controls" aria-labelledby="performance-controls-title">
@@ -902,10 +902,9 @@ button,input,select,textarea{font-family:var(--body)}
 <div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE DIGITAL LIBRARY / 04</p><h1 id="digital-title">Your next unlock<br>starts <em>here.</em></h1></div><p>Digital products are not one-size-fits-all. Platform, account region, edition and validity define what is actually usable.</p></div>
 </div>
 <div class="wrap digital-page-wrap">
-<div class="digital-intro-band"><div><p class="eyebrow">FIVE DIGITAL CATEGORIES</p><h2>Choose the kind<br>of <em>access.</em></h2></div><p>Browse game editions, top-ups, memberships, wallets and digital bundles. Each category brings the key details together so the options are easier to understand and compare.</p></div>
+<div class="digital-intro-band"><div><p class="eyebrow">FIVE DIGITAL CATEGORIES</p><h2>Choose the kind<br>of <em>access.</em></h2></div><p>Choose a category to see the available formats and planning options.</p></div>
 <div class="digital-category-grid" id="digital-category-grid"></div>
-
-
+<section class="digital-options-panel" id="digital-options-panel" aria-live="polite" hidden></section>
 </div>
 </section>
 <!-- ABOUT -->
@@ -914,9 +913,9 @@ button,input,select,textarea{font-family:var(--body)}
 <div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> ABOUT GAMEZONE / 05</p><h1 id="about-title">A harbour for<br><em>good decisions.</em></h1></div><p>GameZone brings together components, devices, creator equipment, digital essentials and guided planning — organised around what people need to do.</p></div>
 </div>
 <div class="wrap about-layout">
-<section class="about-lead"><p class="eyebrow">THE GAMEZONE IDEA</p><h2>Technology is complicated enough. Finding your way through it should not be.</h2><p>GameZone brings gaming hardware, creator equipment, digital essentials and guided setup tools together in one organised space. Explore by category, discover useful features and plan a setup that fits your needs.</p></section>
-<section class="about-principles"><article><span>01</span><div><h3>Organised around use</h3><p>Start with a job, a workflow or a category — without hiding the rest of the category directory.</p></div></article><article><span>02</span><div><h3>Explore the details</h3><p>Discover product features, formats and connections in a clear, organised view.</p></div></article><article><span>03</span><div><h3>Plan with purpose</h3><p>Use guided tools to organise a PC or server setup around your requirements.</p></div></article><article><span>04</span><div><h3>Built for discovery</h3><p>Move between hardware, peripherals, creator tools and digital categories with ease.</p></div></article></section>
-<section class="about-boundary"><div class="boundary-visual"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjEyMDAiIHZpZXdCb3g9IjAgMCAxMjAwIDEyMDAiPgo8dGl0bGU+R2FtZVpvbmUgY2lyY3VsYXIgYnJhbmQgbWFyazwvdGl0bGU+CjxkZXNjPkdlb21ldHJpYyBjaXJjdWxhciBiYWRnZSB3aXRoIGEgY2xlYW4gb3V0bGluZWQgcmluZywgcmVzdHJhaW5lZCBncmFwaGljIGFjY2VudHMgYW5kIGEgY3VzdG9tIGl0YWxpYyBHQU1FWk9ORSB3b3JkbWFyay4gVGhlIFogaXMgY29yYWwgcmVkLjwvZGVzYz4KPGRlZnM+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJkaXNjIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxODIzMzIiLz4KICAgIDxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzExMTkyMyIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMEIxMTE5Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJhbmQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFDMjkzOCIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTExQTI1Ii8+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8Y2xpcFBhdGggaWQ9ImRpc2NDbGlwIj48Y2lyY2xlIGN4PSI2MDAiIGN5PSI2MDAiIHI9IjUyNiIvPjwvY2xpcFBhdGg+CjwvZGVmcz4KPCEtLSBUcmFuc3BhcmVudCBjYW52YXMgb3V0c2lkZSB0aGUgY2lyY3VsYXIgYnJhbmQgYmFkZ2UgLS0+CjxjaXJjbGUgY3g9IjYwMCIgY3k9IjYwMCIgcj0iNTQ4IiBmaWxsPSIjMEQxMzFCIiBzdHJva2U9IiNGRjYyNEYiIHN0cm9rZS13aWR0aD0iOCIvPgo8Y2lyY2xlIGN4PSI2MDAiIGN5PSI2MDAiIHI9IjUzMSIgZmlsbD0idXJsKCNkaXNjKSIgc3Ryb2tlPSIjNjY3NDg3IiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8ZyBjbGlwLXBhdGg9InVybCgjZGlzY0NsaXApIj4KICA8IS0tIFF1aWV0LCBicm9hZCBnZW9tZXRyaWMgZmFjZXRzIGFkZCBkZXB0aCB3aXRob3V0IHZpc3VhbCBub2lzZSAtLT4KICA8cGF0aCBkPSJNNjAgMzMwIEwzNDAgNTQgTDU3NSA1NCBMMjUwIDM5NSBMNjAgNDg1IFoiIGZpbGw9IiMxQzI5MzciIG9wYWNpdHk9Ii41NiIvPgogIDxwYXRoIGQ9Ik0xMTQwIDg1MCBMODcwIDExNDUgTDYzNSAxMTQ1IEw5NTUgODAwIEwxMTQwIDcxMCBaIiBmaWxsPSIjMUIyODM3IiBvcGFjaXR5PSIuNTgiLz4KICA8cGF0aCBkPSJNOTUgODQwIEwyNjAgNjc1IEwzMTAgNjc1IEwxNTAgODQwIFoiIGZpbGw9IiMyNTM0NDciIG9wYWNpdHk9Ii40NSIvPgogIDxwYXRoIGQ9Ik0xMTA1IDM2MCBMOTQ1IDUyMCBMOTAwIDUyMCBMMTA1MCAzNjAgWiIgZmlsbD0iIzI1MzQ0NyIgb3BhY2l0eT0iLjQyIi8+CiAgPCEtLSBUaGluIGlubmVyIHJpbmcgYW5kIG1lYXN1cmVkIGFjY2VudCBhcmNzIC0tPgogIDxjaXJjbGUgY3g9IjYwMCIgY3k9IjYwMCIgcj0iNDkwIiBmaWxsPSJub25lIiBzdHJva2U9IiMzOTQ5NUIiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjkiLz4KICA8cGF0aCBkPSJNMjIyIDMwMCBBNDgwIDQ4MCAwIDAgMSA0MjggMTUxIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRjYyNEYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTc3MiAxMDQ5IEE0ODAgNDgwIDAgMCAxIDk3OCA5MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGNjI0RiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNNDcyIDExOCBBNDgwIDQ4MCAwIDAgMSA3MjggMTE4IiBmaWxsPSJub25lIiBzdHJva2U9IiM3MzgxOTYiIHN0cm9rZS13aWR0aD0iMyIgb3BhY2l0eT0iLjc1Ii8+CiAgPHBhdGggZD0iTTQ3MiAxMDgyIEE0ODAgNDgwIDAgMCAwIDcyOCAxMDgyIiBmaWxsPSJub25lIiBzdHJva2U9IiM3MzgxOTYiIHN0cm9rZS13aWR0aD0iMyIgb3BhY2l0eT0iLjc1Ii8+CiAgPCEtLSBDb3JuZXIgc2xhc2ggbW90aWZzOiByZXBlYXRlZCB3aXRoIGNvbnNpc3RlbnQgZ2VvbWV0cnkgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwwKSI+CiAgICA8cGF0aCBkPSJNODIwIDIyMCBMODY0IDIyMCBMODI0IDI3NSBMNzgwIDI3NSBaIiBmaWxsPSIjRkY2MjRGIi8+CiAgICA8cGF0aCBkPSJNODg0IDIyMCBMOTI4IDIyMCBMODg4IDI3NSBMODQ0IDI3NSBaIiBmaWxsPSIjRjFGMkYwIiBvcGFjaXR5PSIuODgiLz4KICAgIDxwYXRoIGQ9Ik05NDggMjIwIEw5OTIgMjIwIEw5NTIgMjc1IEw5MDggMjc1IFoiIGZpbGw9IiM1MzY1N0EiLz4KICA8L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIwMCwxMjAwKSByb3RhdGUoMTgwKSI+CiAgICA8cGF0aCBkPSJNODIwIDIyMCBMODY0IDIyMCBMODI0IDI3NSBMNzgwIDI3NSBaIiBmaWxsPSIjRkY2MjRGIi8+CiAgICA8cGF0aCBkPSJNODg0IDIyMCBMOTI4IDIyMCBMODg4IDI3NSBMODQ0IDI3NSBaIiBmaWxsPSIjRjFGMkYwIiBvcGFjaXR5PSIuODgiLz4KICAgIDxwYXRoIGQ9Ik05NDggMjIwIEw5OTIgMjIwIEw5NTIgMjc1IEw5MDggMjc1IFoiIGZpbGw9IiM1MzY1N0EiLz4KICA8L2c+CiAgPCEtLSBNYWluIG5hbWVwbGF0ZTogY2xlYW4gY3V0IGNvcm5lcnMgYW5kIHJlc3RyYWluZWQgb3V0bGluZSAtLT4KICA8cGF0aCBkPSJNMTMzIDUwNyBMMTA2NyA1MDcgTDEwOTYgNTM2IEwxMDk2IDY2NCBMMTA2NyA2OTMgTDEzMyA2OTMgTDEwNCA2NjQgTDEwNCA1MzYgWiIgZmlsbD0idXJsKCNiYW5kKSIgc3Ryb2tlPSIjNEE1QTZEIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTM2IDUxNiBMMTA2NCA1MTYiIHN0cm9rZT0iIzk0QTFCMSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIuMzUiLz4KICA8cGF0aCBkPSJNMTM2IDY4NCBMMTA2NCA2ODQiIHN0cm9rZT0iIzA4MEQxMyIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuOSIvPgogIDwhLS0gU21hbGwgcmVkIGluc2V0cyBvbiB0aGUgbmFtZXBsYXRlIGVkZ2VzIC0tPgogIDxwYXRoIGQ9Ik0xMDQgNTQ4IEwxMDQgNjUyIEwxMjUgNjMyIEwxMjUgNTY4IFoiIGZpbGw9IiNGRjYyNEYiLz4KICA8cGF0aCBkPSJNMTA5NiA1NDggTDEwOTYgNjUyIEwxMDc1IDYzMiBMMTA3NSA1NjggWiIgZmlsbD0iI0ZGNjI0RiIvPgogIDwhLS0gVGhlIG9ubHkgbGFyZ2UgbGV0dGVyaW5nOiBjcmlzcCwgb3V0bGluZWQgd29yZG1hcmsgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTUwLjAwLDY0Nykgc2NhbGUoMC4xODc2NTYzOCwtMC4xODc2NTYzOCkiPgogICAgPHBhdGggZD0iTTI4NCAtMTBRMTcxIC0xMCAxMDcuNSA1Ny4wUTQ0IDEyNCA0NCAyNTJRNDQgMzM4IDY3LjUgNDIyLjBROTEgNTA2IDEzOC41IDU3NC41UTE4NiA2NDMgMjU5LjUgNjg0LjBRMzMzIDcyNSA0MzMgNzI1UTQ4OCA3MjUgNTQwLjUgNzEwLjVRNTkzIDY5NiA2MjcgNjcyTDU1NyA1MjlRNTMwIDU0NiA0OTcuMCA1NTguMFE0NjQgNTcwIDQyNSA1NzBRMzczIDU3MCAzMzYuMCA1MzkuNVEyOTkgNTA5IDI3Ni4wIDQ2MS41UTI1MyA0MTQgMjQyLjAgMzYwLjVRMjMxIDMwNyAyMzEgMjYyUTIzMSAyMDIgMjUwLjUgMTczLjVRMjcwIDE0NSAzMDUgMTQ1UTMxOSAxNDUgMzMwLjAgMTQ2LjVRMzQxIDE0OCAzNTYgMTUxTDM4MiAyNzJIMjkyTDMyNSA0MThINTkyTDUxMCAzMlE0NTggMTMgNDAxLjAgMS41UTM0NCAtMTAgMjg0IC0xMFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAsMCkiIGZpbGw9IiNGMUYyRjAiLz4KPHBhdGggZD0iTS01NiAwIDI3NyA3MTVINTEyTDU0NSAwSDM2MkwzNjMgMTM2SDE4OUwxMzYgMFpNMjU1IDI4NUgzNjRMMzY1IDQ4M1EzNjUgNTA3IDM2NS41IDUzMC41UTM2NiA1NTQgMzY4IDU3OEgzNjVRMzU0IDUzMyAzMzYgNDg3WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjA5LjAwLDApIiBmaWxsPSIjRjFGMkYwIi8+CjxwYXRoIGQ9Ik02IDAgMTU3IDcxNEgzOTdMMzkyIDI0MkgzOTVMNTk2IDcxNEg4NDNMNjkwIDBINTIyTDU4MyAyODhRNjAwIDM2NyA2MTEuNSA0MDcuNVE2MjMgNDQ4IDYyNyA0NzFINjI0TDQyMyAwSDI1OEwyNjQgNDY5SDI2MFEyNTUgNDM2IDI0OC41IDM5OC4wUTI0MiAzNjAgMjM2LjAgMzI2LjBRMjMwIDI5MiAyMjYgMjcxTDE3MiAwWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIwNS4wMCwwKSIgZmlsbD0iI0YxRjJGMCIvPgo8cGF0aCBkPSJNNiAwIDE1NyA3MTRINTM0TDUwMSA1NjNIMzA3TDI4NCA0NDVINDY1TDQzMCAyOTRIMjUwTDIyMiAxNTNINDE2TDM4MiAwWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjAxNS4wMCwwKSIgZmlsbD0iI0YxRjJGMCIvPgo8cGF0aCBkPSJNLTQzIDAgLTE5IDExOCAyOTAgNTYySDgxTDExNSA3MTRINTQ5TDUyNCA1OTVMMjEyIDE1Mkg0NDRMNDEwIDBaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDk4LjAwLDApIiBmaWxsPSIjRkY2MjRGIi8+CjxwYXRoIGQ9Ik0yODMgLTEwUTE2MiAtMTAgMTAzLjAgNTguMFE0NCAxMjYgNDQgMjUwUTQ0IDMxNyA1OC4wIDM4NC41UTcyIDQ1MiAxMDEuMCA1MTMuMFExMzAgNTc0IDE3My4wIDYyMi4wUTIxNiA2NzAgMjczLjUgNjk3LjVRMzMxIDcyNSA0MDMgNzI1UTUyMSA3MjUgNTc5LjAgNjU2LjBRNjM3IDU4NyA2MzcgNDY2UTYzNyA0MDIgNjI0LjAgMzM1LjVRNjExIDI2OSA1ODMuNSAyMDcuNVE1NTYgMTQ2IDUxNC4wIDk2LjVRNDcyIDQ3IDQxNC41IDE4LjVRMzU3IC0xMCAyODMgLTEwWk0zMDAgMTQ1UTMzMyAxNDUgMzYwLjUgMTc0LjBRMzg4IDIwMyA0MDguNSAyNTAuNVE0MjkgMjk4IDQ0MC4wIDM1NC4wUTQ1MSA0MTAgNDUxIDQ2NVE0NTEgNTE2IDQzNC4wIDU0My41UTQxNyA1NzEgMzg2IDU3MVEzNTAgNTcxIDMyMS41IDU0MC41UTI5MyA1MTAgMjcyLjUgNDYxLjBRMjUyIDQxMiAyNDEuMCAzNTYuNVEyMzAgMzAxIDIzMCAyNTFRMjMwIDE5NSAyNDcuNSAxNzAuMFEyNjUgMTQ1IDMwMCAxNDVaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTcyLjAwLDApIiBmaWxsPSIjRjFGMkYwIi8+CjxwYXRoIGQ9Ik02IDAgMTU3IDcxNEgzNjZMNDY5IDI2MEg0NzJRNDc0IDI2OCA0NzcuNSAyODguMFE0ODEgMzA4IDQ4NC41IDMzNC4wUTQ4OCAzNjAgNDkxLjUgMzg1LjBRNDk1IDQxMCA0OTggNDI3TDU1OCA3MTRINzIzTDU3MiAwSDM2MkwyNjAgNDcySDI1N1EyNTUgNDUzIDI1MS4wIDQxOS41UTI0NyAzODYgMjQyLjAgMzUwLjVRMjM3IDMxNSAyMzEgMjg4TDE3MSAwWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzYxNC4wMCwwKSIgZmlsbD0iI0YxRjJGMCIvPgo8cGF0aCBkPSJNNiAwIDE1NyA3MTRINTM0TDUwMSA1NjNIMzA3TDI4NCA0NDVINDY1TDQzMCAyOTRIMjUwTDIyMiAxNTNINDE2TDM4MiAwWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDMwMy4wMCwwKSIgZmlsbD0iI0YxRjJGMCIvPgogIDwvZz4KICA8IS0tIFNtYWxsIGRlc2NyaXB0b3I7IHNlcGFyYXRlIGZyb20gdGhlIHdvcmRtYXJrIGFuZCBvcHRpY2FsbHkgY2VudGVyZWQgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjAwLjAwLDgzMCkgc2NhbGUoMC4wMTI2OTUzMSwtMC4wMTI2OTUzMSkiPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEwODQ0LjAwLDApIj48cGF0aCBkPSJNMTM2IDBIMzU4VjU2MUg2ODFDMTAwMCA1NjEgMTIwNyA3NDAgMTIwNyAxMDI2QzEyMDcgMTMxMSAxMDA3IDE0OTAgNjg4IDE0OTBIMTM2Wk0zNTggNzUzVjEyOTdINjc3Qzg2OSAxMjk3IDk4OCAxMTk0IDk4OCAxMDI2Qzk4OCA4NTggODY5IDc1MyA2NzcgNzUzWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4wMCwwKSIgZmlsbD0iI0MzQ0NENyIvPgo8cGF0aCBkPSJNMTM2IDBIMTA2M1YxOTVIMzU4VjE0OTBIMTM2WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTM3MS4wMCwwKSIgZmlsbD0iI0MzQ0NENyIvPgo8cGF0aCBkPSJNMTYgMEgyNTJMMzg4IDM4N0g5ODlMMTEyMSAwSDEzNjJMODI1IDE0OTBINTU3Wk00NTUgNTc2IDU0OCA4NDBDNTg5IDk2MyA2MzIgMTA5NCA2OTIgMTI4N0M3NTEgMTA5NCA3OTMgOTYzIDgzNCA4NDBMOTI0IDU3NloiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1ODcuMDAsMCkiIGZpbGw9IiNDM0NDRDciLz4KPHBhdGggZD0iTTU2NiAwSDc4NlY1OTVMMTMzMiAxNDkwSDEwNzdMNzk3IDEwMjBDNzU1IDk1MCA3MTYgODgxIDY3NyA4MTJDNjM4IDg4MSA1OTggOTUwIDU1NiAxMDIwTDI3MyAxNDkwSDE2TDU2NiA1OTVaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MDcxLjAwLDApIiBmaWxsPSIjQzNDQ0Q3Ii8+PC9nPgo8Y2lyY2xlIGN4PSItNTAwMC4wMCIgY3k9IjMwMCIgcj0iMTUwIiBmaWxsPSIjRkY2MjRGIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00NTc1LjAwLDApIj48cGF0aCBkPSJNNzc2IC0yNEMxMTAxIC0yNCAxMzUzIDE3NyAxNDA0IDQ5NEgxMTc5QzExMzIgMjkyIDk4MCAxNzkgNzc4IDE3OUM0ODQgMTc5IDMwNCA0MDcgMzA0IDc0NEMzMDQgMTA4MyA0ODQgMTMxMSA3NzggMTMxMUM5ODEgMTMxMSAxMTM0IDExOTcgMTE3OCA5OTRIMTQwNEMxMzUyIDEzMTIgMTEwMSAxNTE0IDc3NiAxNTE0QzM2NCAxNTE0IDgxIDEyMDMgODEgNzQ0QzgxIDI4OCAzNjUgLTI0IDc3NiAtMjRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwLDApIiBmaWxsPSIjQzNDQ0Q3Ii8+CjxwYXRoIGQ9Ik0xMzYgMEgzNThWNTY0SDY4OEM2OTEgNTY0IDY5NSA1NjQgNjk4IDU2NEw5OTUgMEgxMjQ1TDkyMyA2MDFDMTEwOSA2NjggMTIyMiA4MTggMTIyMiAxMDI2QzEyMjIgMTMxMSAxMDIyIDE0OTAgNzAzIDE0OTBIMTM2Wk0zNTggNzUzVjEyOThINjkzQzg4NSAxMjk4IDEwMDMgMTE5NCAxMDAzIDEwMjZDMTAwMyA4NTggODg2IDc1MyA2OTQgNzUzWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU4Ny4wMCwwKSIgZmlsbD0iI0MzQ0NENyIvPgo8cGF0aCBkPSJNMTM2IDBIMTEzOFYxOTVIMzU4VjY2M0gxMDgwVjg1NkgzNThWMTI5NUgxMTM4VjE0OTBIMTM2WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjk5OS4wMCwwKSIgZmlsbD0iI0MzQ0NENyIvPgo8cGF0aCBkPSJNMTYgMEgyNTJMMzg4IDM4N0g5ODlMMTEyMSAwSDEzNjJMODI1IDE0OTBINTU3Wk00NTUgNTc2IDU0OCA4NDBDNTg5IDk2MyA2MzIgMTA5NCA2OTIgMTI4N0M3NTEgMTA5NCA3OTMgOTYzIDgzNCA4NDBMOTI0IDU3NloiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQzMTAuMDAsMCkiIGZpbGw9IiNDM0NDRDciLz4KPHBhdGggZD0iTTQ4IDEyOTVINTIzVjBINzQ2VjEyOTVIMTIxOVYxNDkwSDQ4WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTc5NC4wMCwwKSIgZmlsbD0iI0MzQ0NENyIvPgo8cGF0aCBkPSJNMTM2IDBIMTEzOFYxOTVIMzU4VjY2M0gxMDgwVjg1NkgzNThWMTI5NUgxMTM4VjE0OTBIMTM2WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzE2Ni4wMCwwKSIgZmlsbD0iI0MzQ0NENyIvPjwvZz4KPGNpcmNsZSBjeD0iNDIyMi4wMCIgY3k9IjMwMCIgcj0iMTUwIiBmaWxsPSIjRkY2MjRGIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2NDcuMDAsMCkiPjxwYXRoIGQ9Ik0xMzYgMEg3MTBDMTA2MiAwIDEyMzkgMTY2IDEyMzkgNDE5QzEyMzkgNjMxIDExMDMgNzQ4IDkzMCA3NzJWNzc0QzEwODYgODIyIDExODAgOTI3IDExODAgMTA5OEMxMTgwIDEzMzcgMTAwMCAxNDkwIDY5MyAxNDkwSDEzNlpNMzU2IDE4N1Y2NjVINzA0QzkwMSA2NjUgMTAxMyA1NzEgMTAxMyA0MjBDMTAxMyAyNjggODk4IDE4NyA2OTYgMTg3Wk0zNTYgODQ4VjEzMDNINjkwQzg1OSAxMzAzIDk2MCAxMjE1IDk2MCAxMDc1Qzk2MCA5MzUgODU5IDg0OCA2OTAgODQ4WiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4wMCwwKSIgZmlsbD0iI0MzQ0NENyIvPgo8cGF0aCBkPSJNNzIwIC0yNEMxMDc4IC0yNCAxMzEyIDE5OSAxMzEyIDUxMFYxNDkwSDEwOTFWNTI4QzEwOTEgMzI0IDk1MCAxNzcgNzIwIDE3N0M0OTEgMTc3IDM1MCAzMjQgMzUwIDUyOFYxNDkwSDEyOVY1MTBDMTI5IDE5OSAzNjIgLTI0IDcyMCAtMjRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDE2LjAwLDApIiBmaWxsPSIjQzNDQ0Q3Ii8+CjxwYXRoIGQ9Ik0zNTggMTQ5MEgxMzZWMEgzNThaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTYyLjAwLDApIiBmaWxsPSIjQzNDQ0Q3Ii8+CjxwYXRoIGQ9Ik0xMzYgMEgxMDYzVjE5NUgzNThWMTQ5MEgxMzZaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTYxLjAwLDApIiBmaWxsPSIjQzNDQ0Q3Ii8+CjxwYXRoIGQ9Ik02MTggMEMxMDczIDAgMTMzOSAyODQgMTMzOSA3NDdDMTMzOSAxMjA4IDEwNzIgMTQ5MCA2MzMgMTQ5MEgxMzZWMFpNMzU4IDE5M1YxMjk3SDYxOUM5NTEgMTI5NyAxMTE2IDEwOTIgMTExNiA3NDdDMTExNiA0MDAgOTUxIDE5MyA2MDQgMTkzWiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDc3Ny4wMCwwKSIgZmlsbD0iI0MzQ0NENyIvPjwvZz4KICA8L2c+CiAgPHBhdGggZD0iTTQyMCA4NTYgTDUzNSA4NTYgTTY2NSA4NTYgTDc4MCA4NTYiIHN0cm9rZT0iIzUyNjE3NiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIuNyIvPgo8L2c+CjwhLS0gUHJlY2lzaW9uIG1hcmtlcnMgb24gdGhlIG91dHNpZGUgcmluZyAtLT4KPHBhdGggZD0iTTYwMCA1MiBMNjAwIDc4IE02MDAgMTEyMiBMNjAwIDExNDggTTUyIDYwMCBMNzggNjAwIE0xMTIyIDYwMCBMMTE0OCA2MDAiIHN0cm9rZT0iI0YxRjJGMCIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNyIvPgo8L3N2Zz4=" alt="GameZone approved circular logo" loading="lazy"></div><div class="about-boundary-copy"><p class="eyebrow">THE GAMEZONE EXPERIENCE</p><h2>Explore your next setup.</h2><p>From a single component to a complete workspace, find the categories and tools to bring your ideas together.</p><button class="button button-red" type="button" data-route="catalogue">Explore categories <span aria-hidden="true">↗</span></button></div></section>
+<section class="about-lead"><p class="eyebrow">THE GAMEZONE IDEA</p><h2>The right technology, easier to choose.</h2><p>Find the right categories, understand the essentials and plan a setup that fits your needs.</p></section>
+<section class="about-principles"><article><span>01</span><div><h3>Organised around use</h3><p>Start with what you want to do.</p></div></article><article><span>02</span><div><h3>Explore the details</h3><p>Compare the details that matter.</p></div></article><article><span>03</span><div><h3>Plan with purpose</h3><p>Choose compatible parts, one step at a time.</p></div></article><article><span>04</span><div><h3>Built for discovery</h3><p>Explore components, devices and digital tools.</p></div></article></section>
+
 </div>
 </section>
 </main>
@@ -940,7 +939,7 @@ button,input,select,textarea{font-family:var(--body)}
 (() => {
 'use strict';
 const categories = Array.isArray(window.GZ_CATEGORIES) ? window.GZ_CATEGORIES : [];
-const CATEGORY_MEDIA = {"Processors":{"src":"https://at.adobe.com/ejbhq0bWXwXzsIQZ","purpose":"Desktop CPU processor package","credit":"Djenz Van Eysendeyk","alt":"Desktop CPU processor package"},"Graphics Cards":{"src":"https://at.adobe.com/VZ3EoNxekkV8I52n","purpose":"Unbranded triple-fan graphics card product photograph","credit":"Nikhil Pawar","alt":"Unbranded triple-fan graphics card product photograph"},"Motherboards":{"src":"https://images.pexels.com/photos/37368175/pexels-photo-37368175.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Close-up motherboard circuitry and component layout","credit":"Jonathan Borba","alt":"Close-up photograph of motherboard circuitry and components"},"Memory (RAM)":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:ec464a71-e21d-4a17-815a-b3c9e4fa67a3","purpose":"Pair of desktop DDR5 memory modules","credit":"Matheus Bertelli","alt":"Pair of desktop DDR5 memory modules"},"Storage":{"src":"https://images.pexels.com/photos/17924342/pexels-photo-17924342.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"External hard disk product photograph","credit":"Uwukuri Emery","alt":"External hard disk on a dark background"},"Power Supplies":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:4f206af5-7fe3-4179-bc77-19de44644dea","purpose":"ATX desktop power supply unit","credit":"Andrey Matveev","alt":"ATX desktop power supply unit"},"CPU Cooling":{"src":"https://images.pexels.com/photos/28657039/pexels-photo-28657039.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Computer cooling fan detail","credit":"Andrey Matveev"},"PC Cases":{"src":"https://at.adobe.com/12O4pMQn9DXXJDau","purpose":"Tempered-glass black PC tower case","credit":"Nikhil Pawar","alt":"Tempered-glass black PC tower case"},"Case Fans & Cooling Accessories":{"src":"https://at.adobe.com/1M0sQMjG93q4a5M9","purpose":"120mm PWM computer case fan","credit":"Andrey Matveev","alt":"120mm PWM computer case fan"},"Gaming / Creator Laptops":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:71d50293-3530-4a78-9831-e43350f27e8c","purpose":"Open gaming laptop with blue screen","credit":"Abdulvahap Demir","alt":"Open gaming laptop with blue screen"},"Smartphones":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:5604abb8-c66f-46b4-b6fb-35256b8a4749","purpose":"Premium unbranded smartphone front and back","credit":"Katrin Bolovtsova","alt":"Premium unbranded smartphone front and back"},"Tablets":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:b2e1bffa-2ab2-48b7-a588-3fde837f4de1","purpose":"Standard tablet with stylus","credit":"Matheus Bertelli","alt":"Standard tablet with stylus"},"Consoles & Handhelds":{"src":"https://at.adobe.com/AMqu15Yz0a59nql9","purpose":"Modern home gaming console and controller","credit":"Wasin Pirom","alt":"Modern home gaming console and controller"},"Monitors & Displays":{"src":"https://images.pexels.com/photos/27559482/pexels-photo-27559482.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Widescreen monitor and gaming peripherals on a clean desk","credit":"Minh Phuc","alt":"Widescreen monitor, keyboard, mouse and controller on a clean desk"},"Keyboards":{"src":"https://images.pexels.com/photos/15372897/pexels-photo-15372897.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Mechanical keyboard detail","credit":"Pew Nguyen"},"Mice":{"src":"https://images.pexels.com/photos/16311111/pexels-photo-16311111.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"White honeycomb gaming mouse on a dark surface","credit":"Sogi .","alt":"White honeycomb gaming mouse on a dark surface"},"Mousepads":{"src":"https://at.adobe.com/eiFWnllnkg4IsX9f","purpose":"Extended cloth gaming desk mat","credit":"Matthias Haltenhof","alt":"Extended cloth gaming desk mat"},"Controllers":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:68e5b67e-21c1-4412-9e50-6ee43a546fc8","purpose":"Wireless game controller","credit":"Artem Podrez","alt":"Wireless game controller"},"Racing & Flight Controls":{"src":"https://at.adobe.com/rYKEBpxRSCfDbRyJ","purpose":"Direct-drive racing wheel and pedals","credit":"Tima Miroshnichenko","alt":"Direct-drive racing wheel and pedals"},"Gaming Chairs":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:2e61f2da-9085-4433-953d-29c0cb8cbcd8","purpose":"Fabric gaming chair","credit":"Lucas Andrade","alt":"Fabric gaming chair"},"Gaming Headsets":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:298c7eec-2a69-4a27-9ca7-f7c697867b09","purpose":"Wired over-ear gaming headset","credit":"Petar Starčević","alt":"Wired over-ear gaming headset"},"Speakers & Soundbars":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:715bbc12-4619-4016-8e92-b57f15a9c67a","purpose":"Pair of desktop speakers","credit":"cottonbro studio","alt":"Pair of desktop speakers"},"Webcams":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:5e2675b5-6fe6-4dba-a830-6e0906226966","purpose":"USB webcam","credit":"Jakub Zerdzicki","alt":"USB webcam"},"Mirrorless Cameras":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:322cad6a-92a1-478f-b0c7-2ae31de464fd","purpose":"Professional full-frame mirrorless camera with lens","credit":"Richard L.","alt":"Professional full-frame mirrorless camera with lens"},"Action & Pocket Cameras":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:dd1b8808-8512-48e1-b89c-51decc28ad6f","purpose":"Compact rugged action camera","credit":"Sergey Meshkov","alt":"Compact rugged action camera"},"Camera & Studio Accessories":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:61fbe8b4-f9f5-4fec-be8b-811fa5b4c0d0","purpose":"Three-axis camera gimbal stabilizer","credit":"Nguyen Huy","alt":"Three-axis camera gimbal stabilizer"},"Stream Deck & Control Surfaces":{"src":"https://at.adobe.com/Rkw6C0CXCHzWZYZs","purpose":"12-key desktop streaming control deck","credit":"Søubhik Bera","alt":"12-key desktop streaming control deck"},"Capture Cards":{"src":"https://at.adobe.com/RiAnXoy3Lb6bGl91","purpose":"External HDMI video capture card","credit":"Jakub Zerdzicki","alt":"External HDMI video capture card"},"Microphones":{"src":"https://at.adobe.com/h7ZaEijyPI7kdzqR","purpose":"Broadcast dynamic microphone","credit":"Jakub Zerdzicki","alt":"Broadcast dynamic microphone"},"Audio Interfaces":{"src":"https://at.adobe.com/YnPWwmkat6hTSYnW","purpose":"Compact two-channel USB audio interface","credit":"Søubhik Bera","alt":"Compact two-channel USB audio interface"},"Servers":{"src":"https://at.adobe.com/sP8xwiSUqd6lBeE1","purpose":"2U rackmount compute server","credit":"Brett Sayles","alt":"2U rackmount compute server"},"NAS":{"src":"https://at.adobe.com/C9H7E3sWEwClEv3W","purpose":"Four-bay desktop NAS enclosure","credit":"Marta Branco","alt":"Four-bay desktop NAS enclosure"},"Networking":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:03b8ba46-811f-40e2-9d56-5f764b1d3513","purpose":"Wi-Fi router with four external antennas","credit":"Jakub Zerdzicki","alt":"Wi-Fi router with four external antennas"},"UPS & Power Backup":{"src":"https://at.adobe.com/9fMP9zXYSBnyfJHb","purpose":"Tower uninterruptible power supply","credit":"Work With Sounds","alt":"Tower uninterruptible power supply","creditText":"UPS photo: Work With Sounds (unmodified)","creditUrl":"https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG","licenseText":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},"Docking Stations":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:2e6efd67-5918-4392-b6d3-2b21549b9a5a","purpose":"Thunderbolt desktop docking station","credit":"Rann Vijay","alt":"Thunderbolt desktop docking station"},"Drawing Tablets":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:db1b6a4f-ab35-42b4-a9f2-0e37a6bab713","purpose":"16-inch pen display drawing monitor","credit":"Mike Murray","alt":"16-inch pen display drawing monitor"},"Memory Cards & Flash":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:c870f5a4-763e-453e-bf02-5b80109ada13","purpose":"CFexpress memory card and reader","credit":"Alexey Demidov","alt":"CFexpress memory card and reader"},"Studio Accessories":{"src":"https://at.adobe.com/Jqyu9ffagODKXE4K","purpose":"Professional microphone boom arm","credit":"Jakub Zerdzicki","alt":"Professional microphone boom arm"},"External & DAS Storage":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:52538909-4cbd-40f8-94ca-31df1f83d4a7","purpose":"Desktop direct-attached storage enclosure","credit":"Arina Krasnikova","alt":"Desktop direct-attached storage enclosure"},"Cables & Adapters":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:3c3e48e3-ba29-4118-bc13-01e3c303c79d","purpose":"Compact USB-C multiport hub","credit":"Rann Vijay","alt":"Compact USB-C multiport hub with HDMI, USB-A and card-reader ports"},"Rack & KVM Accessories":{"src":"https://at.adobe.com/qKYSNaL2hGTCWofO","purpose":"Professional server rack cabinet","credit":"Brett Sayles","alt":"Professional server rack cabinet"},"Creator Desktops":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:0bbc4a05-22ee-4063-8dd4-4de0221bfa39","purpose":"Complete creator desktop workstation tower","credit":"Josh Sorenson","alt":"Complete creator desktop workstation tower"},"Custom & Prebuilt PCs":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:b0621869-48c7-4b9a-bfda-3ca3d0103be9","purpose":"Complete prebuilt gaming desktop PC","credit":"Nikhil Pawar","alt":"Complete prebuilt gaming desktop PC"}};
+const CATEGORY_MEDIA = {"Processors":{"src":"/assets/pc-components/01_cpu_processor.webp","purpose":"Desktop CPU processor package","credit":"Djenz Van Eysendeyk","alt":"Desktop CPU processor package"},"Graphics Cards":{"src":"/assets/pc-components/02_graphics_card.webp","purpose":"Unbranded triple-fan graphics card product photograph","credit":"Nikhil Pawar","alt":"Unbranded triple-fan graphics card product photograph"},"Motherboards":{"src":"/assets/pc-components/03_motherboard.webp","purpose":"Close-up motherboard circuitry and component layout","credit":"Jonathan Borba","alt":"Close-up photograph of motherboard circuitry and components"},"Memory (RAM)":{"src":"/assets/pc-components/04_memory_ram.webp","purpose":"Pair of desktop DDR5 memory modules","credit":"Matheus Bertelli","alt":"Pair of desktop DDR5 memory modules"},"Storage":{"src":"/assets/pc-components/05_storage_ssd_hdd.webp","purpose":"External hard disk product photograph","credit":"Uwukuri Emery","alt":"External hard disk on a dark background"},"Power Supplies":{"src":"/assets/pc-components/06_power_supply.webp","purpose":"ATX desktop power supply unit","credit":"Andrey Matveev","alt":"ATX desktop power supply unit"},"CPU Cooling":{"src":"/assets/pc-components/07_cpu_cooling.webp","purpose":"Computer cooling fan detail","credit":"Andrey Matveev"},"PC Cases":{"src":"/assets/pc-components/08_pc_case.webp","purpose":"Tempered-glass black PC tower case","credit":"Nikhil Pawar","alt":"Tempered-glass black PC tower case"},"Case Fans & Cooling Accessories":{"src":"/assets/pc-components/09_case_fans.webp","purpose":"120mm PWM computer case fan","credit":"Andrey Matveev","alt":"120mm PWM computer case fan"},"Gaming / Creator Laptops":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:71d50293-3530-4a78-9831-e43350f27e8c","purpose":"Open gaming laptop with blue screen","credit":"Abdulvahap Demir","alt":"Open gaming laptop with blue screen"},"Smartphones":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:5604abb8-c66f-46b4-b6fb-35256b8a4749","purpose":"Premium unbranded smartphone front and back","credit":"Katrin Bolovtsova","alt":"Premium unbranded smartphone front and back"},"Tablets":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:b2e1bffa-2ab2-48b7-a588-3fde837f4de1","purpose":"Standard tablet with stylus","credit":"Matheus Bertelli","alt":"Standard tablet with stylus"},"Consoles & Handhelds":{"src":"https://at.adobe.com/AMqu15Yz0a59nql9","purpose":"Modern home gaming console and controller","credit":"Wasin Pirom","alt":"Modern home gaming console and controller"},"Monitors & Displays":{"src":"https://images.pexels.com/photos/27559482/pexels-photo-27559482.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Widescreen monitor and gaming peripherals on a clean desk","credit":"Minh Phuc","alt":"Widescreen monitor, keyboard, mouse and controller on a clean desk"},"Keyboards":{"src":"https://images.pexels.com/photos/15372897/pexels-photo-15372897.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"Mechanical keyboard detail","credit":"Pew Nguyen"},"Mice":{"src":"https://images.pexels.com/photos/16311111/pexels-photo-16311111.jpeg?auto=compress&cs=tinysrgb&w=1000","purpose":"White honeycomb gaming mouse on a dark surface","credit":"Sogi .","alt":"White honeycomb gaming mouse on a dark surface"},"Mousepads":{"src":"https://at.adobe.com/eiFWnllnkg4IsX9f","purpose":"Extended cloth gaming desk mat","credit":"Matthias Haltenhof","alt":"Extended cloth gaming desk mat"},"Controllers":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:68e5b67e-21c1-4412-9e50-6ee43a546fc8","purpose":"Wireless game controller","credit":"Artem Podrez","alt":"Wireless game controller"},"Racing & Flight Controls":{"src":"https://at.adobe.com/rYKEBpxRSCfDbRyJ","purpose":"Direct-drive racing wheel and pedals","credit":"Tima Miroshnichenko","alt":"Direct-drive racing wheel and pedals"},"Gaming Chairs":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:2e61f2da-9085-4433-953d-29c0cb8cbcd8","purpose":"Fabric gaming chair","credit":"Lucas Andrade","alt":"Fabric gaming chair"},"Gaming Headsets":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:298c7eec-2a69-4a27-9ca7-f7c697867b09","purpose":"Wired over-ear gaming headset","credit":"Petar Starčević","alt":"Wired over-ear gaming headset"},"Speakers & Soundbars":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:715bbc12-4619-4016-8e92-b57f15a9c67a","purpose":"Pair of desktop speakers","credit":"cottonbro studio","alt":"Pair of desktop speakers"},"Webcams":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:5e2675b5-6fe6-4dba-a830-6e0906226966","purpose":"USB webcam","credit":"Jakub Zerdzicki","alt":"USB webcam"},"Mirrorless Cameras":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:322cad6a-92a1-478f-b0c7-2ae31de464fd","purpose":"Professional full-frame mirrorless camera with lens","credit":"Richard L.","alt":"Professional full-frame mirrorless camera with lens"},"Action & Pocket Cameras":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:dd1b8808-8512-48e1-b89c-51decc28ad6f","purpose":"Compact rugged action camera","credit":"Sergey Meshkov","alt":"Compact rugged action camera"},"Camera & Studio Accessories":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:61fbe8b4-f9f5-4fec-be8b-811fa5b4c0d0","purpose":"Three-axis camera gimbal stabilizer","credit":"Nguyen Huy","alt":"Three-axis camera gimbal stabilizer"},"Stream Deck & Control Surfaces":{"src":"https://at.adobe.com/Rkw6C0CXCHzWZYZs","purpose":"12-key desktop streaming control deck","credit":"Søubhik Bera","alt":"12-key desktop streaming control deck"},"Capture Cards":{"src":"https://at.adobe.com/RiAnXoy3Lb6bGl91","purpose":"External HDMI video capture card","credit":"Jakub Zerdzicki","alt":"External HDMI video capture card"},"Microphones":{"src":"https://at.adobe.com/h7ZaEijyPI7kdzqR","purpose":"Broadcast dynamic microphone","credit":"Jakub Zerdzicki","alt":"Broadcast dynamic microphone"},"Audio Interfaces":{"src":"https://at.adobe.com/YnPWwmkat6hTSYnW","purpose":"Compact two-channel USB audio interface","credit":"Søubhik Bera","alt":"Compact two-channel USB audio interface"},"Servers":{"src":"https://at.adobe.com/sP8xwiSUqd6lBeE1","purpose":"2U rackmount compute server","credit":"Brett Sayles","alt":"2U rackmount compute server"},"NAS":{"src":"https://at.adobe.com/C9H7E3sWEwClEv3W","purpose":"Four-bay desktop NAS enclosure","credit":"Marta Branco","alt":"Four-bay desktop NAS enclosure"},"Networking":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:03b8ba46-811f-40e2-9d56-5f764b1d3513","purpose":"Wi-Fi router with four external antennas","credit":"Jakub Zerdzicki","alt":"Wi-Fi router with four external antennas"},"UPS & Power Backup":{"src":"https://at.adobe.com/9fMP9zXYSBnyfJHb","purpose":"Tower uninterruptible power supply","credit":"Work With Sounds","alt":"Tower uninterruptible power supply","creditText":"UPS photo: Work With Sounds (unmodified)","creditUrl":"https://commons.wikimedia.org/wiki/File:UPS_-_uninterruptible_power_supply.JPG","licenseText":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},"Docking Stations":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:2e6efd67-5918-4392-b6d3-2b21549b9a5a","purpose":"Thunderbolt desktop docking station","credit":"Rann Vijay","alt":"Thunderbolt desktop docking station"},"Drawing Tablets":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:db1b6a4f-ab35-42b4-a9f2-0e37a6bab713","purpose":"16-inch pen display drawing monitor","credit":"Mike Murray","alt":"16-inch pen display drawing monitor"},"Memory Cards & Flash":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:c870f5a4-763e-453e-bf02-5b80109ada13","purpose":"CFexpress memory card and reader","credit":"Alexey Demidov","alt":"CFexpress memory card and reader"},"Studio Accessories":{"src":"https://at.adobe.com/Jqyu9ffagODKXE4K","purpose":"Professional microphone boom arm","credit":"Jakub Zerdzicki","alt":"Professional microphone boom arm"},"External & DAS Storage":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:52538909-4cbd-40f8-94ca-31df1f83d4a7","purpose":"Desktop direct-attached storage enclosure","credit":"Arina Krasnikova","alt":"Desktop direct-attached storage enclosure"},"Cables & Adapters":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:3c3e48e3-ba29-4118-bc13-01e3c303c79d","purpose":"Compact USB-C multiport hub","credit":"Rann Vijay","alt":"Compact USB-C multiport hub with HDMI, USB-A and card-reader ports"},"Rack & KVM Accessories":{"src":"https://at.adobe.com/qKYSNaL2hGTCWofO","purpose":"Professional server rack cabinet","credit":"Brett Sayles","alt":"Professional server rack cabinet"},"Creator Desktops":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:0bbc4a05-22ee-4063-8dd4-4de0221bfa39","purpose":"Complete creator desktop workstation tower","credit":"Josh Sorenson","alt":"Complete creator desktop workstation tower"},"Custom & Prebuilt PCs":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:b0621869-48c7-4b9a-bfda-3ca3d0103be9","purpose":"Complete prebuilt gaming desktop PC","credit":"Nikhil Pawar","alt":"Complete prebuilt gaming desktop PC"}};
 const DESTINATION_MEDIA = {
   "Gamer": {src:"https://at.adobe.com/le5xBYF1LhzFcvfl",alt:"Gaming workstation with a desktop PC tower, dual monitors, keyboard and ambient lighting"},
   "Streamer": {src:"https://at.adobe.com/1lTewUC9TIkoglLP",alt:"Podcast microphone and recording setup"},
@@ -958,6 +957,36 @@ const DIGITAL_BRANDS = {
 };
 // Third-party platform names are rendered as text references only. Platform logos/wordmark artwork are archived outside the deploy payload pending individual written permissions and asset-specific licence review.
 const DIGITAL_CATEGORY_MEDIA = {"Digital Games & Editions":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:841bc382-b024-492c-963e-400b0c7d5d47","alt":"Generic original game edition case artwork"},"Game Currency & Top-Ups":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:bb5bf6d2-db6a-4bd4-89da-27c639e79d3c","alt":"Generic digital game currency token stack"},"Passes & Subscriptions":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:d5ebcc79-b14a-4ed5-b257-24566d12b091","alt":"Generic seasonal digital pass card"},"Gift Cards & Wallets":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:a405551f-229c-48bf-87a4-34a9fcdf40f0","alt":"Generic digital gift card with blank centre"},"GameZone Bundles":{"src":"https://photoshop-api.adobe.io/v2/short-url/urn:aaid:ps:US:b566dd1e-9040-4dda-9c63-3a372ef2b157","alt":"GameZone gaming essentials bundle concept"}};
+const DIGITAL_OPTION_PROFILES = {
+  "Digital Games & Editions": [
+    {title:"Standard edition",tag:"GAME EDITION",detail:"Base game access for a supported platform and region."},
+    {title:"Deluxe edition",tag:"GAME EDITION",detail:"Base game with edition-specific extras or bonus content."},
+    {title:"Expansion / DLC",tag:"ADD-ON",detail:"Additional story, maps or downloadable content for a compatible game."},
+    {title:"Game upgrade",tag:"UPGRADE",detail:"An upgrade path between editions or platform versions."}
+  ],
+  "Game Currency & Top-Ups": [
+    {title:"In-game currency pack",tag:"CURRENCY",detail:"Coins, credits, gems or similar game-specific currency."},
+    {title:"Wallet top-up",tag:"WALLET",detail:"Add balance to a supported platform wallet."},
+    {title:"Points / credits",tag:"POINTS",detail:"Game-specific points or account credits."},
+    {title:"Season / event tokens",tag:"EVENT",detail:"Time-limited tokens or event currency for a supported title."}
+  ],
+  "Passes & Subscriptions": [
+    {title:"Monthly membership",tag:"MEMBERSHIP",detail:"Recurring access for a supported platform or service."},
+    {title:"Annual membership",tag:"MEMBERSHIP",detail:"Longer-term membership with platform and region requirements."},
+    {title:"Season pass",tag:"SEASON PASS",detail:"Access to a defined season of game content."},
+    {title:"Extra content bundle",tag:"ADD-ON",detail:"A grouped set of downloadable extras for a compatible account."}
+  ],
+  "Gift Cards & Wallets": [
+    {title:"Digital gift card",tag:"GIFT CARD",detail:"A platform-issued code with a matching region and currency."},
+    {title:"Store wallet credit",tag:"WALLET",detail:"Credit for a compatible digital storefront."},
+    {title:"Wallet top-up",tag:"TOP-UP",detail:"A balance addition for a supported account."}
+  ],
+  "GameZone Bundles": [
+    {title:"Gaming essentials bundle",tag:"BUNDLE",detail:"A curated combination of digital gaming essentials."},
+    {title:"Game + currency bundle",tag:"BUNDLE",detail:"A game edition paired with a related currency profile."},
+    {title:"Starter pack",tag:"BUNDLE",detail:"A simple starting collection for a selected gaming setup."}
+  ]
+};
 const BRAND_LABELS = {steam:"Steam",epicgames:"Epic Games",playstation:"PlayStation",xbox:"Xbox",nintendo:"Nintendo",ubisoft:"Ubisoft","publisher-issued":"Publisher / game issuer",gamezone:"GameZone"};
 const BRAND_ICON_URLS = {
   gamezone:"assets/gamezone-approved-circular.svg"
@@ -1026,6 +1055,8 @@ about: 'Our Approach — GameZone'
 let currentDepartment = 'All departments';
 let selectedCategory = null;
 let categoryModalTrigger = null;
+let selectedDigitalCategory = '';
+let selectedDigitalOption = '';
 let toastTimer = null;
 const pcSlots = [
 { key:'CPU', title:'Processor (CPU)', purpose:'Choose the processor platform for your build.', mediaKey:'Processors', detailLabel:'CPU details', options:[
@@ -1963,8 +1994,9 @@ host.innerHTML = digitalItems.map((item, index) => {
   const visual = media
     ? `<img class="digital-category-image" src="${escapeHTML(media.src)}" alt="${escapeHTML(media.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
     : digitalCategoryGlyphMarkup(item.name);
+  const selected = selectedDigitalCategory === item.name;
   return `
-<article class="digital-category-card">
+<article class="digital-category-card${selected ? ' is-selected' : ''}" role="button" tabindex="0" data-digital-category="${escapeHTML(item.name)}" aria-pressed="${selected}">
   <div class="digital-cat-visual">${visual}</div>
   <div class="digital-reference-block">
     <small class="digital-reference-title">PLATFORM OPTIONS</small>
@@ -1973,8 +2005,35 @@ host.innerHTML = digitalItems.map((item, index) => {
   <span>0${index + 1} / DIGITAL CATEGORY</span>
   <h3>${escapeHTML(item.name)}</h3>
   <p>${escapeHTML(item.scope)}</p>
+  <span class="digital-category-action">View options <b aria-hidden="true">↗</b></span>
 </article>`;
 }).join('');
+}
+function renderDigitalOptions(name) {
+  const panel = document.getElementById('digital-options-panel');
+  if (!panel) return;
+  const options = DIGITAL_OPTION_PROFILES[name] || [];
+  const item = categories.find(entry => entry.name === name);
+  selectedDigitalOption = '';
+  panel.hidden = false;
+  panel.dataset.category = name;
+  panel.innerHTML = `
+    <div class="digital-options-heading">
+      <div><span class="digital-options-kicker">OPTION PROFILES</span><h3>${escapeHTML(name)}</h3></div>
+      <span class="digital-options-count">${options.length} formats</span>
+    </div>
+    <div class="digital-option-grid">
+      ${options.map((option, index) => `
+        <button type="button" class="digital-option-card" data-digital-option="${index}" aria-pressed="false">
+          <span class="digital-option-tag">${escapeHTML(option.tag)}</span>
+          <strong>${escapeHTML(option.title)}</strong>
+          <span>${escapeHTML(option.detail)}</span>
+          <em>Select option <b aria-hidden="true">＋</b></em>
+        </button>`).join('')}
+    </div>
+    <p class="digital-selection-note" id="digital-selection-note">Select an option to add it to your planning shortlist. ${item ? 'Platform and region still need checking.' : ''}</p>
+    <small class="digital-options-disclaimer">Planning profiles only · no live offers, prices, stock, payment or code delivery.</small>
+  `;
 }
 function openCategory(name) {
 const item = categories.find(entry => entry.name === name);
@@ -2012,6 +2071,8 @@ function renderSlots(targetId, slots, prefix) {
   if (!host) return;
   host.innerHTML = slots.map((slot, index) => {
     const media = CATEGORY_MEDIA[slot.mediaKey] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
+    const pcSelectNames = {CPU:'processor',Motherboard:'motherboard',GPU:'graphics card',RAM:'RAM',Storage:'storage',PSU:'power supply',Cooling:'cooler',Case:'case'};
+    const selectName = prefix === 'pc' ? (pcSelectNames[slot.key] || slot.title.toLowerCase()) : slot.title.toLowerCase();
     const src = escapeHTML(media?.src || '');
     const alt = escapeHTML(media?.purpose || `${slot.title} visual`);
     return `<article class="builder-slot" id="${prefix}-card-${index}">
@@ -2020,9 +2081,9 @@ function renderSlots(targetId, slots, prefix) {
         <div class="slot-head"><span>0${index + 1} / ${prefix === 'pc' ? 'PC COMPONENT' : 'INFRASTRUCTURE'}</span><span class="slot-state" id="${prefix}-state-${index}">Not selected</span></div>
         <h3>${escapeHTML(slot.title)}</h3>
         <p>${escapeHTML(slot.purpose)}</p>
-        <label class="form-label" for="${prefix}-slot-${index}">Choose a component</label>
+        <label class="form-label" for="${prefix}-slot-${index}">Select a ${selectName}</label>
         <select id="${prefix}-slot-${index}" data-build-slot="${escapeHTML(slot.key)}">
-          <option value="">Choose an option…</option>${renderSelectOptions(slot.options, true)}
+          <option value="">Select a ${selectName}…</option>${renderSelectOptions(slot.options, true)}
         </select>
         <label class="form-label" for="${prefix}-detail-${index}">${escapeHTML(slot.detailLabel || 'Key details')}</label>
         <select id="${prefix}-detail-${index}" data-build-detail="${escapeHTML(slot.key)}">
@@ -2112,23 +2173,45 @@ function renderBuildPreview(type, values) {
   const slots = isPc ? pcSlots : serverSlots;
   const filled = values.filter(item => item.value);
   const purpose = document.getElementById(isPc ? 'pc-purpose' : 'server-purpose')?.value || '';
-  const hero = isPc
-    ? 'https://images.pexels.com/photos/13260076/pexels-photo-13260076.jpeg?auto=compress&cs=tinysrgb&w=1500'
-    : 'https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1500';
-  const heroAlt = isPc ? 'Assembled desktop PC with chassis, graphics card and cooling' : 'Server rack and infrastructure installation';
+
+  if (isPc) {
+    const previewCards = slots.map((slot, index) => {
+      const item = values[index] || {};
+      const media = CATEGORY_MEDIA[slot.mediaKey] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
+      const shortName = ({CPU:'Processor',Motherboard:'Motherboard',GPU:'Graphics card',RAM:'RAM',Storage:'Storage',PSU:'Power supply',Cooling:'Cooler',Case:'Case'})[slot.key] || slot.title;
+      const status = item.choice ? 'Selected' : 'Choose component';
+      const selectedValue = item.value || `Select ${shortName.toLowerCase()}`;
+      return `
+        <button type="button" class="builder-preview-part builder-preview-select${item.choice ? ' is-filled' : ''}" data-focus-build-slot="pc-slot-${index}" aria-label="${item.choice ? 'Edit' : 'Select'} ${escapeHTML(shortName)}">
+          <span class="builder-preview-image"><img src="${escapeHTML(media?.src || '')}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+          <span class="builder-preview-copy">
+            <small>0${index + 1} / ${escapeHTML(shortName.toUpperCase())}</small>
+            <strong>${escapeHTML(selectedValue)}</strong>
+            <em>${status} <b aria-hidden="true">${item.choice ? '✓' : '＋'}</b></em>
+          </span>
+        </button>`;
+    }).join('');
+    host.innerHTML = `
+      <div class="builder-visualizer-head">
+        <div><p>BUILD STARTS HERE</p><h3>Choose your components</h3></div>
+        <span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span>
+      </div>
+      <div class="builder-preview-grid">${previewCards}</div>
+      <div class="builder-preview-foot"><span>LIVE BUILD SUMMARY</span><strong>${escapeHTML(purpose)}</strong></div>`;
+    return;
+  }
+
+  const hero = 'https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1500';
   const cards = filled.map(item => {
     const media = CATEGORY_MEDIA[item.mediaKey] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
     return `<article class="builder-preview-part"><img src="${escapeHTML(media?.src || hero)}" alt="${escapeHTML(media?.purpose || item.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><small>${escapeHTML(item.title)}</small><strong>${escapeHTML(item.value)}</strong>${item.detail ? `<span>${escapeHTML(item.detail)}</span>` : ''}</div></article>`;
   }).join('');
-  const empty = isPc
-    ? 'Choose a component to add it to your build.'
-    : 'Choose a server, NAS or network component to begin.';
-  host.innerHTML = `<div class="builder-visualizer-head"><div><p>${isPc ? 'YOUR PC BUILD' : 'YOUR SERVER & NAS SETUP'}</p><h3>${isPc ? 'Your PC build' : 'Your server and NAS setup'}</h3></div><span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span></div>
-    <div class="builder-visualizer-main"><div class="builder-visualizer-hero"><img src="${hero}" alt="${heroAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-    <div class="builder-visualizer-list">${cards || `<div class="builder-visualizer-empty"><strong>Your build starts here.</strong>${escapeHTML(empty)}</div>`}</div></div>
+  const empty = 'Choose a server, NAS or network component to begin.';
+  host.innerHTML = `<div class="builder-visualizer-head"><div><p>YOUR SERVER & NAS SETUP</p><h3>Your infrastructure plan</h3></div><span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span></div>
+    <div class="builder-visualizer-main"><div class="builder-visualizer-hero"><img src="${hero}" alt="Server rack and infrastructure installation" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+    <div class="builder-visualizer-list">${cards || `<div class="builder-visualizer-empty"><strong>Start with your first component.</strong>${escapeHTML(empty)}</div>`}</div></div>
     <div class="builder-preview-foot"><span>Build focus</span><strong>${escapeHTML(purpose)}</strong></div>`;
 }
-
 function collectBuildBriefData(type) {
   const isPc = type === 'pc';
   const prefix = isPc ? 'pc' : 'server';
@@ -2552,9 +2635,13 @@ function generatePerformanceBrief() {
   const summary = document.getElementById('performance-result-summary');
   const heading = document.getElementById('performance-result-title');
   if (heading) heading.innerHTML = `${escapeHTML(resolution)} / ${escapeHTML(refresh)}Hz<br><em>target brief.</em>`;
-  if (summary) summary.textContent = `${workloadName}${app ? ` for ${app}` : ''}. ${profile.summary} A hardware direction shaped around the selected workload.`;
+  if (summary) summary.textContent = `${workloadName}${app ? ` · ${app}` : ''} · ${resolution} · ${refresh}Hz target.`;
   if (host) {
-    host.innerHTML = profile.direction.map((item,index) => `<article class="priority-item"><span>0${index+1}</span><div><h3>${escapeHTML(item[1])}</h3><p>${escapeHTML(item[2])}</p><small class="priority-focus">${escapeHTML(item[0])} priority</small></div></article>`).join('');
+    host.innerHTML = profile.direction.map((item,index) => {
+      const full = String(item[2] || '').replace(/\s+/g, ' ').trim();
+      const compact = full.length > 104 ? full.slice(0, 101).replace(/\s+\S*$/, '') + '…' : full;
+      return `<article class="priority-item"><span>0${index+1}</span><div><h3>${escapeHTML(item[1])}</h3><p>${escapeHTML(compact)}</p><small class="priority-focus">${escapeHTML(item[0])}</small></div></article>`;
+    }).join('');
   }
   renderPerformanceVisual(data);
   const actions = document.getElementById('performance-actions');
@@ -2658,11 +2745,54 @@ function loadTheme() {
   applyTheme(saved === 'dark' ? 'dark' : 'cotton', false);
 }
 function bindEvents() {
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  const card = event.target.closest('[data-digital-category][role="button"]');
+  if (card) {
+    event.preventDefault();
+    card.click();
+  }
+});
 document.addEventListener('click', event => {
 const themeToggle = event.target.closest('[data-theme-toggle]');
 if (themeToggle) {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   applyTheme(isDark ? 'cotton' : 'dark', true);
+  return;
+}
+const digitalCategory = event.target.closest('[data-digital-category]');
+if (digitalCategory) {
+  selectedDigitalCategory = digitalCategory.dataset.digitalCategory || '';
+  selectedDigitalOption = '';
+  document.querySelectorAll('[data-digital-category]').forEach(button => {
+    const active = button === digitalCategory;
+    button.classList.toggle('is-selected', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  renderDigitalOptions(selectedDigitalCategory);
+  return;
+}
+const digitalOption = event.target.closest('[data-digital-option]');
+if (digitalOption) {
+  selectedDigitalOption = digitalOption.dataset.digitalOption || '';
+  const panel = document.getElementById('digital-options-panel');
+  panel?.querySelectorAll('[data-digital-option]').forEach(button => {
+    const active = button === digitalOption;
+    button.classList.toggle('is-selected', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  const option = DIGITAL_OPTION_PROFILES[selectedDigitalCategory]?.[Number(selectedDigitalOption)];
+  const note = document.getElementById('digital-selection-note');
+  if (note && option) note.textContent = `Selected for your shortlist: ${option.title}. Confirm platform and region before choosing an actual product.`;
+  return;
+}
+const focusBuildSlot = event.target.closest('[data-focus-build-slot]');
+if (focusBuildSlot) {
+  const select = document.getElementById(focusBuildSlot.dataset.focusBuildSlot);
+  if (select) {
+    select.scrollIntoView({behavior:'smooth',block:'center'});
+    select.focus({preventScroll:true});
+  }
   return;
 }
 const closeCategory = event.target.closest('[data-close-category]');
@@ -2802,18 +2932,34 @@ if (menu && !menu.hidden) { menu.hidden = true; menuButton?.setAttribute('aria-e
 window.addEventListener('popstate', () => goTo((location.hash || '#home').slice(1), { push: false }));
 window.addEventListener('hashchange', () => goTo((location.hash || '#home').slice(1), { push: false }));
 const watchedImages = new WeakSet();
+function clearImageStatus(image) {
+  if (!image) return;
+  image.classList.remove('image-error', 'image-slow');
+  const photoHost = image.closest('.category-media,.category-card-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.builder-preview-image,.performance-visual-image,.product-card-media,.digital-cat-visual');
+  if (photoHost) photoHost.classList.remove('has-image-error', 'has-image-slow');
+}
 function markImageUnavailable(image) {
-  if (!image || image.classList.contains('image-error')) return;
+  if (!image) return;
+  image.classList.remove('image-slow');
   image.classList.add('image-error');
-  const photoHost = image.closest('.category-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.performance-visual-image,.product-card-media');
-  if (photoHost) photoHost.classList.add('has-image-error');
+  const photoHost = image.closest('.category-media,.category-card-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.builder-preview-image,.performance-visual-image,.product-card-media,.digital-cat-visual');
+  if (photoHost) {
+    photoHost.classList.remove('has-image-slow');
+    photoHost.classList.add('has-image-error');
+  }
   const brandHost = image.closest('.teaser-brand,.brand-mark');
   if (brandHost && !brandHost.querySelector('.brand-error-note')) {
     const note = document.createElement('span');
     note.className = 'brand-error-note';
-    note.textContent = 'logo unavailable';
+    note.textContent = 'Logo unavailable';
     brandHost.append(note);
   }
+}
+function markImageSlow(image) {
+  if (!image || (image.complete && image.naturalWidth > 0)) return;
+  image.classList.add('image-slow');
+  const photoHost = image.closest('.category-media,.category-card-media,.category-detail-media,.destination-photo,.department-photo,.photo-stage,.build-feature-visual,.builder-slot-media,.builder-visualizer-hero,.builder-preview-image,.performance-visual-image,.product-card-media,.digital-cat-visual');
+  if (photoHost) photoHost.classList.add('has-image-slow');
 }
 function watchRemoteImage(image) {
   if (!(image instanceof HTMLImageElement) || watchedImages.has(image) || !/^https?:/i.test(image.currentSrc || image.src)) return;
@@ -2824,25 +2970,35 @@ function watchRemoteImage(image) {
     if (timer !== null) window.clearTimeout(timer);
     if (observer) observer.disconnect();
   };
-  image.addEventListener('load', () => { if (image.naturalWidth > 0) clearWatch(); }, { once: true });
-  image.addEventListener('error', () => { clearWatch(); markImageUnavailable(image); }, { once: true });
+  image.addEventListener('load', () => {
+    if (image.naturalWidth > 0) clearImageStatus(image);
+    clearWatch();
+  }, { once: true });
+  image.addEventListener('error', () => {
+    clearWatch();
+    markImageUnavailable(image);
+  }, { once: true });
   if (image.complete) {
-    if (image.naturalWidth === 0) markImageUnavailable(image);
+    if (image.naturalWidth > 0) clearImageStatus(image);
+    else markImageUnavailable(image);
     return;
   }
-  const startTimeout = () => {
+  const startTimer = () => {
     if (timer !== null) return;
     timer = window.setTimeout(() => {
-      if (!image.complete || image.naturalWidth === 0) markImageUnavailable(image);
-      clearWatch();
-    }, 12000);
+      if (!image.complete || image.naturalWidth === 0) markImageSlow(image);
+      timer = null;
+    }, 8000);
   };
   if ('IntersectionObserver' in window) {
     observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) startTimeout();
-    }, { rootMargin: '180px' });
+      if (entries.some(entry => entry.isIntersecting)) {
+        startTimer();
+        observer.disconnect();
+      }
+    }, { rootMargin: '260px' });
     observer.observe(image);
-  } else startTimeout();
+  } else startTimer();
 }
 function monitorRemoteImages() {
   document.querySelectorAll('img').forEach(watchRemoteImage);
@@ -4020,5 +4176,209 @@ html[data-theme="dark"] .builder-export-actions .text-button{color:#DDE8F5!impor
  .product-card-select{transition:none!important;}
 }
 </style>
+
+<style id="gamezone-visual-fixes-2026-12">
+/* PC Builder: the first screen now shows every component slot instead of an empty hero. */
+.builder-visualizer{min-height:0!important;border-radius:18px!important;box-shadow:0 12px 30px rgba(16,33,58,.08)!important;}
+.builder-visualizer-head{padding:18px 20px 14px!important;align-items:center!important;}
+.builder-visualizer-head p{font-size:8px!important;letter-spacing:.13em!important;margin:0 0 5px!important;}
+.builder-visualizer-head h3{font-size:clamp(20px,2.1vw,27px)!important;line-height:1.12!important;}
+.builder-visualizer-count{padding:7px 10px!important;font-size:10px!important;}
+.builder-preview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 18px 16px;}
+.builder-preview-select{display:flex!important;flex-direction:column;gap:0!important;min-width:0;min-height:155px;padding:0!important;border:1px solid #DCE5F0!important;border-radius:12px!important;overflow:hidden;background:#F8FAFD!important;color:#17263A!important;text-align:left!important;cursor:pointer;box-shadow:none!important;transition:border-color .18s,background .18s,transform .18s!important;}
+.builder-preview-select:hover{transform:translateY(-2px)!important;border-color:#9CB8E0!important;}
+.builder-preview-image{display:flex;align-items:center;justify-content:center;width:100%;height:78px;overflow:hidden;background:#E8EEF5;}
+.builder-preview-image img{width:100%;height:100%;object-fit:cover;object-position:center 46%;padding:0!important;display:block;}
+.builder-preview-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:5px;padding:9px 10px 10px;min-width:0;width:100%;}
+.builder-preview-copy small{font-size:7px!important;letter-spacing:.1em;font-weight:800;color:#77869A;line-height:1.3;}
+.builder-preview-copy strong{font-size:10px!important;line-height:1.35!important;font-weight:750!important;color:#17263A;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:27px;}
+.builder-preview-copy em{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;margin-top:auto;font-size:8px;font-style:normal;font-weight:750;color:#526985;}
+.builder-preview-copy em b{font-size:13px;color:#245FC8;}
+.builder-preview-select.is-filled{border-color:#9DBCEB!important;background:#EFF5FF!important;}
+.builder-preview-select.is-filled .builder-preview-copy em{color:#1C6B49;}
+.builder-preview-select.is-filled .builder-preview-copy em b{color:#1C8A5D;}
+.builder-preview-foot{padding:12px 20px!important;font-size:9px!important;}
+.builder-slots{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;}
+.builder-slot{min-height:0!important;border-radius:14px!important;}
+.builder-slot-media{height:142px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:#E8EEF5!important;}
+.builder-slot-media img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center 46%!important;padding:0!important;transform:none!important;}
+.builder-slot p{min-height:0!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:9px!important;}
+.builder-slot .form-label{margin-top:8px!important;margin-bottom:5px!important;}
+.builder-slot select{font-size:11px!important;min-height:42px!important;}
+.builder-export-panel{padding:15px 20px!important;gap:16px!important;margin-top:18px!important;}
+.builder-export-heading .eyebrow{margin-bottom:4px!important;}
+.builder-export-heading h3{font-size:19px!important;margin-bottom:4px!important;}
+.builder-export-heading p{font-size:10px!important;}
+.builder-export-actions{gap:8px!important;}
+.builder-export-actions .button{min-height:40px!important;padding-inline:15px!important;font-size:10px!important;}
+.builder-export-actions .button-soft{border:1px solid #C7D3E2!important;}
+
+/* Image delivery: slow is temporary; a late successful image clears its state. */
+img.image-error{opacity:0!important;}
+img.image-slow{opacity:.18!important;}
+.category-card-media,.category-detail-media,.product-card-media,.digital-cat-visual,.builder-slot-media,.builder-preview-image,.destination-photo,.department-photo,.performance-visual-image{position:relative;overflow:hidden;}
+.category-card-media img,.category-detail-media img,.product-card-media img{width:100%;height:100%;object-fit:cover;object-position:center 46%;}
+.digital-category-image{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
+.category-card-media.has-image-error::after,.category-detail-media.has-image-error::after,.product-card-media.has-image-error::after,.digital-cat-visual.has-image-error::after,.builder-slot-media.has-image-error::after,.builder-preview-image.has-image-error::after,.destination-photo.has-image-error::after,.department-photo.has-image-error::after,.performance-visual-image.has-image-error::after{
+ content:"Image unavailable";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:#75849A;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(135deg,#E8EEF5,#DDE6F0);
+}
+.category-card-media.has-image-slow::after,.category-detail-media.has-image-slow::after,.product-card-media.has-image-slow::after,.digital-cat-visual.has-image-slow::after,.builder-slot-media.has-image-slow::after,.builder-preview-image.has-image-slow::after,.destination-photo.has-image-slow::after,.department-photo.has-image-slow::after,.performance-visual-image.has-image-slow::after{
+ content:"Loading image…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#75849A;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(232,238,245,.78);
+}
+
+/* Digital Library: category cards are buttons and reveal option profiles. */
+.digital-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;}
+.digital-category-card{appearance:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%;min-width:0;min-height:250px!important;padding:14px!important;text-align:left!important;border:1px solid #DCE5F0!important;border-radius:14px!important;background:#FFFFFF!important;color:#17263A!important;cursor:pointer!important;box-shadow:0 8px 22px rgba(16,33,58,.045)!important;transition:border-color .18s,transform .18s,box-shadow .18s!important;}
+.digital-category-card:hover{transform:translateY(-2px)!important;border-color:#AFC8F5!important;box-shadow:0 13px 25px rgba(16,33,58,.08)!important;}
+.digital-category-card.is-selected{border-color:#477FD0!important;box-shadow:0 0 0 2px rgba(71,127,208,.14)!important;}
+.digital-category-card .digital-cat-visual{min-height:132px!important;height:132px!important;margin-bottom:11px!important;border-radius:10px!important;}
+.digital-category-card .digital-cat-visual img{width:100%;height:100%;object-fit:cover;display:block;}
+.digital-category-card>span:not(.digital-category-action){margin-top:6px;}
+.digital-category-card h3{font-family:var(--display,var(--sans))!important;font-size:17px!important;line-height:1.2!important;font-weight:650!important;margin:6px 0!important;}
+.digital-category-card p{font-size:10px!important;line-height:1.5!important;margin:0!important;min-height:0!important;}
+.digital-category-action{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:12px;color:#245FC8;font-size:10px;font-weight:800;}
+.digital-category-action b{font-size:15px;font-weight:500;}
+.digital-options-panel{margin:22px 0 0;padding:20px;border:1px solid #DCE5F0;border-radius:16px;background:#F7F9FC;}
+.digital-options-panel[hidden]{display:none!important;}
+.digital-options-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;}
+.digital-options-kicker{font-size:8px;letter-spacing:.13em;font-weight:800;color:#3972BB;}
+.digital-options-heading h3{margin:5px 0 0;font-size:21px;line-height:1.2;color:#17263A;}
+.digital-options-count{flex:none;padding:7px 10px;border-radius:99px;background:#E8EFF8;color:#405B7C;font-size:9px;font-weight:800;}
+.digital-option-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.digital-option-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;min-height:145px;padding:13px;border:1px solid #DCE5F0;border-radius:11px;background:#FFFFFF;color:#17263A;text-align:left;cursor:pointer;transition:border-color .18s,background .18s;}
+.digital-option-card:hover,.digital-option-card.is-selected{border-color:#6F9BDD;background:#F0F6FF;}
+.digital-option-tag{font-size:7px;letter-spacing:.12em;font-weight:850;color:#6D7E95;}
+.digital-option-card strong{font-size:12px;line-height:1.3;}
+.digital-option-card>span:not(.digital-option-tag){font-size:9px;line-height:1.5;color:#687990;}
+.digital-option-card em{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:7px;border-top:1px solid #E8EDF4;color:#245FC8;font-style:normal;font-size:9px;font-weight:800;}
+.digital-option-card em b{font-size:13px;}
+.digital-option-card.is-selected em{color:#18744F;}
+.digital-selection-note{margin:13px 0 0;color:#40536D;font-size:10px;line-height:1.5;font-weight:700;}
+.digital-options-disclaimer{display:block;margin-top:7px;color:#7B899B;font-size:8px;line-height:1.4;}
+
+/* Performance Lab: reduce prose and make the priority map easier to scan. */
+.performance-layout{grid-template-columns:minmax(270px,320px) minmax(0,1fr)!important;gap:18px!important;padding-top:26px!important;padding-bottom:58px!important;}
+.performance-controls{padding:21px!important;border-radius:14px!important;}
+.performance-controls h2{font-size:29px!important;margin-bottom:15px!important;}
+.performance-controls .form-label{margin-top:11px!important;}
+.performance-controls input,.performance-controls select{min-height:40px!important;font-size:10px!important;}
+.performance-controls .button{margin-top:16px!important;}
+.performance-result{min-height:0!important;padding:23px 25px!important;gap:11px!important;border-radius:14px!important;}
+.performance-result h2{font-size:35px!important;margin:12px 0 5px!important;}
+#performance-result-summary{font-size:10px!important;line-height:1.5!important;margin:0!important;max-width:620px;}
+.priority-list{gap:7px!important;}
+.priority-item{grid-template-columns:30px minmax(0,1fr)!important;gap:10px!important;padding:9px 0!important;min-height:0!important;border-bottom:1px solid rgba(220,230,244,.16)!important;}
+.priority-item>span{font-size:12px!important;}
+.priority-item h3{font-size:12px!important;margin:0 0 3px!important;}
+.priority-item p{font-size:9px!important;line-height:1.45!important;margin:0!important;}
+.priority-focus{font-size:7px!important;letter-spacing:.08em!important;}
+.performance-visual-grid{gap:12px!important;}
+.performance-visual-image{min-height:230px!important;}
+.performance-visual-image>img{max-height:310px!important;}
+.performance-direction-row{padding:7px!important;gap:8px!important;}
+.performance-direction-row img{width:46px!important;height:46px!important;}
+.performance-direction-row small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:8px!important;line-height:1.4!important;}
+.result-caution{padding:9px 11px!important;margin:0!important;}
+.result-caution p{font-size:9px!important;line-height:1.4!important;margin:3px 0 0!important;}
+.performance-actions{gap:7px!important;flex-wrap:wrap!important;}
+.performance-actions .button{min-height:37px!important;padding:0 12px!important;font-size:9px!important;}
+.performance-result>.button[data-route="builders"]{display:none!important;}
+
+/* Our Approach: compact lead and four short principles, no redundant banner. */
+.about-layout{padding-top:32px!important;padding-bottom:55px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:48px!important;row-gap:28px!important;}
+.about-lead{max-width:520px!important;}
+.about-lead h2{font-size:clamp(29px,3vw,39px)!important;line-height:1.08!important;margin-bottom:13px!important;}
+.about-lead>p:last-child{font-size:11px!important;line-height:1.6!important;max-width:440px;}
+.about-principles article{padding:13px 0!important;grid-template-columns:28px minmax(0,1fr)!important;gap:10px!important;}
+.about-principles h3{font-size:13px!important;margin-bottom:3px!important;}
+.about-principles p{font-size:9px!important;line-height:1.45!important;}
+
+/* Shared theme surfaces. */
+html[data-theme="cotton"]{color-scheme:light;}
+html[data-theme="dark"]{color-scheme:dark;}
+html[data-theme="dark"] .builder-slot,html[data-theme="dark"] .digital-category-card,html[data-theme="dark"] .digital-option-card,html[data-theme="dark"] .digital-options-panel{background:#121F32!important;border-color:#30435B!important;color:#EDF3FB!important;}
+html[data-theme="dark"] .builder-slot h3,html[data-theme="dark"] .builder-preview-copy strong,html[data-theme="dark"] .digital-category-card h3,html[data-theme="dark"] .digital-options-heading h3,html[data-theme="dark"] .digital-option-card strong{color:#F1F6FC!important;}
+html[data-theme="dark"] .builder-slot p,html[data-theme="dark"] .digital-category-card p,html[data-theme="dark"] .digital-option-card>span:not(.digital-option-tag),html[data-theme="dark"] .digital-selection-note{color:#B7C6D9!important;}
+html[data-theme="dark"] .builder-preview-select,html[data-theme="dark"] .digital-option-card{background:#16263B!important;border-color:#344B67!important;color:#EDF3FB!important;}
+html[data-theme="dark"] .builder-preview-image,html[data-theme="dark"] .builder-slot-media,html[data-theme="dark"] .digital-category-card .digital-cat-visual{background:#1A2A40!important;border-color:#30435B!important;}
+html[data-theme="dark"] .builder-preview-copy small,html[data-theme="dark"] .builder-preview-copy em,html[data-theme="dark"] .digital-option-tag{color:#AFC0D5!important;}
+html[data-theme="dark"] .builder-preview-select.is-filled,html[data-theme="dark"] .digital-option-card.is-selected{background:#1C3450!important;border-color:#6D93C5!important;}
+html[data-theme="dark"] .builder-export-panel{background:#121F32!important;border-color:#30435B!important;}
+html[data-theme="dark"] .builder-export-heading h3{color:#F1F6FC!important;}
+html[data-theme="dark"] .builder-export-heading p{color:#B5C4D7!important;}
+html[data-theme="dark"] .builder-export-actions .button-soft{background:#1A2B42!important;border-color:#455D7A!important;color:#F1F6FC!important;}
+html[data-theme="dark"] .digital-options-count{background:#233A56!important;color:#DDE8F5!important;}
+html[data-theme="dark"] .digital-category-action,html[data-theme="dark"] .digital-option-card em{color:#9DBDFF!important;}
+html[data-theme="dark"] .digital-option-card em{border-color:#30435B!important;}
+html[data-theme="dark"] .category-card-media.has-image-error:after,html[data-theme="dark"] .category-detail-media.has-image-error:after,html[data-theme="dark"] .product-card-media.has-image-error:after,html[data-theme="dark"] .digital-cat-visual.has-image-error:after,html[data-theme="dark"] .builder-slot-media.has-image-error:after,html[data-theme="dark"] .builder-preview-image.has-image-error:after,html[data-theme="dark"] .destination-photo.has-image-error:after,html[data-theme="dark"] .department-photo.has-image-error:after,html[data-theme="dark"] .performance-visual-image.has-image-error:after{background:linear-gradient(135deg,#1A2A40,#122035);color:#AFC0D5;}
+html[data-theme="dark"] .category-card-media.has-image-slow:after,html[data-theme="dark"] .category-detail-media.has-image-slow:after,html[data-theme="dark"] .product-card-media.has-image-slow:after,html[data-theme="dark"] .digital-cat-visual.has-image-slow:after,html[data-theme="dark"] .builder-slot-media.has-image-slow:after,html[data-theme="dark"] .builder-preview-image.has-image-slow:after,html[data-theme="dark"] .destination-photo.has-image-slow:after,html[data-theme="dark"] .department-photo.has-image-slow:after,html[data-theme="dark"] .performance-visual-image.has-image-slow:after{background:rgba(26,42,64,.82);color:#AFC0D5;}
+@media(max-width:900px){
+ .builder-preview-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+ .digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ .digital-option-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .performance-layout{grid-template-columns:1fr!important;}
+ .about-layout{column-gap:28px!important;}
+}
+@media(max-width:600px){
+ .builder-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 12px 12px;}
+ .builder-preview-select{min-height:140px;}
+ .builder-preview-image{height:72px;}
+ .builder-visualizer-head{padding:15px 13px 12px!important;}
+ .builder-slots{grid-template-columns:1fr!important;}
+ .builder-slot-media{height:158px!important;}
+ .builder-export-panel{align-items:flex-start!important;padding:14px!important;}
+ .builder-export-actions{width:100%;justify-content:stretch!important;}
+ .builder-export-actions .button{flex:1 1 130px!important;}
+ .digital-category-grid,.digital-option-grid{grid-template-columns:1fr!important;}
+ .digital-category-card{min-height:0!important;}
+ .digital-category-card .digital-cat-visual{height:150px!important;}
+ .digital-options-panel{padding:14px!important;}
+ .performance-result{padding:19px 16px!important;}
+ .performance-result h2{font-size:30px!important;}
+ .performance-actions{flex-direction:column!important;align-items:stretch!important;}
+ .about-layout{grid-template-columns:1fr!important;row-gap:22px!important;}
+ .about-lead h2{font-size:31px!important;}
+}
+</style>
+
+
+<style id="gamezone-image-wrapper-coverage">
+.category-media,.photo-stage,.build-feature-visual{position:relative;overflow:hidden;}
+.category-media img,.photo-stage img,.build-feature-visual img{width:100%;height:100%;object-fit:cover;object-position:center;}
+.category-media.has-image-error:after,.photo-stage.has-image-error:after,.build-feature-visual.has-image-error:after{
+ content:"Image unavailable";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;
+ background:linear-gradient(135deg,#E8EEF5,#DDE6F0);color:#75849A;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.category-media.has-image-slow:after,.photo-stage.has-image-slow:after,.build-feature-visual.has-image-slow:after{
+ content:"Loading image…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ background:rgba(232,238,245,.78);color:#75849A;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.performance-visual-overlay p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:9px!important;line-height:1.45!important;}
+html[data-theme="dark"] .category-media.has-image-error:after,html[data-theme="dark"] .photo-stage.has-image-error:after,html[data-theme="dark"] .build-feature-visual.has-image-error:after{background:linear-gradient(135deg,#1A2A40,#122035);color:#AFC0D5;}
+html[data-theme="dark"] .category-media.has-image-slow:after,html[data-theme="dark"] .photo-stage.has-image-slow:after,html[data-theme="dark"] .build-feature-visual.has-image-slow:after{background:rgba(26,42,64,.82);color:#AFC0D5;}
+</style>
+
+
+<style id="gamezone-builder-image-fit">
+/* Keep tall component photos intact without a wide empty image banner. */
+.builder-slot{display:grid!important;grid-template-columns:176px minmax(0,1fr)!important;align-items:stretch!important;}
+.builder-slot-media{width:176px!important;height:100%!important;min-height:100%!important;align-self:stretch!important;background:#E8EEF5!important;}
+.builder-slot-media img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:8px!important;}
+.builder-slot-body{min-width:0!important;padding:17px 17px 18px!important;}
+.builder-preview-image{height:102px!important;}
+.builder-preview-image img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:7px!important;}
+html[data-theme="dark"] .builder-slot-media,html[data-theme="dark"] .builder-preview-image{background:#1A2A40!important;}
+@media(max-width:600px){
+ .builder-slot{grid-template-columns:116px minmax(0,1fr)!important;}
+ .builder-slot-media{width:116px!important;}
+ .builder-slot-body{padding:13px!important;}
+ .builder-slot h3{font-size:14px!important;}
+ .builder-slot p{font-size:9px!important;}
+ .builder-slot select{font-size:10px!important;}
+ .builder-preview-image{height:80px!important;}
+}
+</style>
+
+<style id="gamezone-digital-keyboard-focus">.digital-category-card:focus-visible{outline:3px solid #6A9DF4!important;outline-offset:3px!important;}</style>
 </body>
 </html>
