@@ -853,7 +853,7 @@ button,input,select,textarea{font-family:var(--body)}
 <div><label class="form-label" for="pc-preference">Space and acoustic preference</label><select id="pc-preference"><option value="balanced">Balanced desktop setup</option><option value="airflow">Airflow-first tower</option><option value="quiet">Quiet / low-noise priority</option><option value="compact-matx">Compact micro-ATX</option><option value="compact-itx">Small-form-factor / Mini-ITX</option><option value="upgrade">Upgrade-friendly layout</option><option value="custom">Custom build preference</option></select></div>
 </div></section>
 <div class="builder-form-grid"><div class="builder-main-column"><section class="builder-visualizer" id="pc-build-visual" aria-live="polite" aria-label="Custom PC concept preview"></section><div class="builder-slots" id="pc-slots"></div></div></div>
-<section class="builder-export-panel" aria-labelledby="pc-export-title"><div class="builder-export-heading"><p class="eyebrow">YOUR BUILD SUMMARY</p><h3 id="pc-export-title">Take your build with you.</h3><p>A clean visual PDF with your preferences and selected components.</p></div><div class="builder-export-actions"><button class="button button-red" type="button" data-action="download-pc">Download Brief</button><button class="text-button" type="button" data-action="reset-pc">Reset PC Planner</button></div></section>
+<section class="builder-export-panel" aria-labelledby="pc-export-title"><div class="builder-export-heading"><p class="eyebrow">YOUR BUILD SUMMARY</p><h3 id="pc-export-title">Build summary</h3><p>Your selected components, ready to export.</p></div><div class="builder-export-actions"><button class="button button-red" type="button" data-action="download-pc">Download Brief</button><button class="button button-soft" type="button" data-action="reset-pc">Reset PC Planner</button></div></section>
 </section>
 <section class="builder-panel" id="panel-server" role="tabpanel" aria-labelledby="tab-server" hidden>
 <div class="builder-intro-row"><div><p class="eyebrow">02 / SERVER & NAS</p><h2>Plan for the <em>workload.</em></h2></div><div class="builder-progress"><span id="server-progress-count">0 / 4 slots selected</span><div class="progress-track"><i id="server-progress-bar"></i></div></div></div>
@@ -2071,6 +2071,8 @@ function renderSlots(targetId, slots, prefix) {
   if (!host) return;
   host.innerHTML = slots.map((slot, index) => {
     const media = CATEGORY_MEDIA[slot.mediaKey] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
+    const pcSelectNames = {CPU:'processor',Motherboard:'motherboard',GPU:'graphics card',RAM:'RAM',Storage:'storage',PSU:'power supply',Cooling:'cooler',Case:'case'};
+    const selectName = prefix === 'pc' ? (pcSelectNames[slot.key] || slot.title.toLowerCase()) : slot.title.toLowerCase();
     const src = escapeHTML(media?.src || '');
     const alt = escapeHTML(media?.purpose || `${slot.title} visual`);
     return `<article class="builder-slot" id="${prefix}-card-${index}">
@@ -2079,9 +2081,9 @@ function renderSlots(targetId, slots, prefix) {
         <div class="slot-head"><span>0${index + 1} / ${prefix === 'pc' ? 'PC COMPONENT' : 'INFRASTRUCTURE'}</span><span class="slot-state" id="${prefix}-state-${index}">Not selected</span></div>
         <h3>${escapeHTML(slot.title)}</h3>
         <p>${escapeHTML(slot.purpose)}</p>
-        <label class="form-label" for="${prefix}-slot-${index}">Choose a component</label>
+        <label class="form-label" for="${prefix}-slot-${index}">Select a ${selectName}</label>
         <select id="${prefix}-slot-${index}" data-build-slot="${escapeHTML(slot.key)}">
-          <option value="">Choose an option…</option>${renderSelectOptions(slot.options, true)}
+          <option value="">Select a ${selectName}…</option>${renderSelectOptions(slot.options, true)}
         </select>
         <label class="form-label" for="${prefix}-detail-${index}">${escapeHTML(slot.detailLabel || 'Key details')}</label>
         <select id="${prefix}-detail-${index}" data-build-detail="${escapeHTML(slot.key)}">
@@ -2171,23 +2173,45 @@ function renderBuildPreview(type, values) {
   const slots = isPc ? pcSlots : serverSlots;
   const filled = values.filter(item => item.value);
   const purpose = document.getElementById(isPc ? 'pc-purpose' : 'server-purpose')?.value || '';
-  const hero = isPc
-    ? 'https://images.pexels.com/photos/13260076/pexels-photo-13260076.jpeg?auto=compress&cs=tinysrgb&w=1500'
-    : 'https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1500';
-  const heroAlt = isPc ? 'Assembled desktop PC with chassis, graphics card and cooling' : 'Server rack and infrastructure installation';
+
+  if (isPc) {
+    const previewCards = slots.map((slot, index) => {
+      const item = values[index] || {};
+      const media = CATEGORY_MEDIA[slot.mediaKey] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
+      const shortName = ({CPU:'Processor',Motherboard:'Motherboard',GPU:'Graphics card',RAM:'RAM',Storage:'Storage',PSU:'Power supply',Cooling:'Cooler',Case:'Case'})[slot.key] || slot.title;
+      const status = item.choice ? 'Selected' : 'Choose component';
+      const selectedValue = item.value || `Select ${shortName.toLowerCase()}`;
+      return `
+        <button type="button" class="builder-preview-part builder-preview-select${item.choice ? ' is-filled' : ''}" data-focus-build-slot="pc-slot-${index}" aria-label="${item.choice ? 'Edit' : 'Select'} ${escapeHTML(shortName)}">
+          <span class="builder-preview-image"><img src="${escapeHTML(media?.src || '')}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+          <span class="builder-preview-copy">
+            <small>0${index + 1} / ${escapeHTML(shortName.toUpperCase())}</small>
+            <strong>${escapeHTML(selectedValue)}</strong>
+            <em>${status} <b aria-hidden="true">${item.choice ? '✓' : '＋'}</b></em>
+          </span>
+        </button>`;
+    }).join('');
+    host.innerHTML = `
+      <div class="builder-visualizer-head">
+        <div><p>BUILD STARTS HERE</p><h3>Choose your components</h3></div>
+        <span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span>
+      </div>
+      <div class="builder-preview-grid">${previewCards}</div>
+      <div class="builder-preview-foot"><span>LIVE BUILD SUMMARY</span><strong>${escapeHTML(purpose)}</strong></div>`;
+    return;
+  }
+
+  const hero = 'https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1500';
   const cards = filled.map(item => {
     const media = CATEGORY_MEDIA[item.mediaKey] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
     return `<article class="builder-preview-part"><img src="${escapeHTML(media?.src || hero)}" alt="${escapeHTML(media?.purpose || item.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div><small>${escapeHTML(item.title)}</small><strong>${escapeHTML(item.value)}</strong>${item.detail ? `<span>${escapeHTML(item.detail)}</span>` : ''}</div></article>`;
   }).join('');
-  const empty = isPc
-    ? 'Choose a component to add it to your build.'
-    : 'Choose a server, NAS or network component to begin.';
-  host.innerHTML = `<div class="builder-visualizer-head"><div><p>${isPc ? 'YOUR PC BUILD' : 'YOUR SERVER & NAS SETUP'}</p><h3>${isPc ? 'Your PC build' : 'Your server and NAS setup'}</h3></div><span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span></div>
-    <div class="builder-visualizer-main"><div class="builder-visualizer-hero"><img src="${hero}" alt="${heroAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
-    <div class="builder-visualizer-list">${cards || `<div class="builder-visualizer-empty"><strong>Your build starts here.</strong>${escapeHTML(empty)}</div>`}</div></div>
+  const empty = 'Choose a server, NAS or network component to begin.';
+  host.innerHTML = `<div class="builder-visualizer-head"><div><p>YOUR SERVER & NAS SETUP</p><h3>Your infrastructure plan</h3></div><span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span></div>
+    <div class="builder-visualizer-main"><div class="builder-visualizer-hero"><img src="${hero}" alt="Server rack and infrastructure installation" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+    <div class="builder-visualizer-list">${cards || `<div class="builder-visualizer-empty"><strong>Start with your first component.</strong>${escapeHTML(empty)}</div>`}</div></div>
     <div class="builder-preview-foot"><span>Build focus</span><strong>${escapeHTML(purpose)}</strong></div>`;
 }
-
 function collectBuildBriefData(type) {
   const isPc = type === 'pc';
   const prefix = isPc ? 'pc' : 'server';
