@@ -4350,5 +4350,26 @@ html[data-theme="dark"] .category-media.has-image-error:after,html[data-theme="d
 html[data-theme="dark"] .category-media.has-image-slow:after,html[data-theme="dark"] .photo-stage.has-image-slow:after,html[data-theme="dark"] .build-feature-visual.has-image-slow:after{background:rgba(26,42,64,.82);color:#AFC0D5;}
 </style>
 
+
+<style id="gamezone-builder-image-fit">
+/* Keep tall component photos intact without a wide empty image banner. */
+.builder-slot{display:grid!important;grid-template-columns:176px minmax(0,1fr)!important;align-items:stretch!important;}
+.builder-slot-media{width:176px!important;height:100%!important;min-height:100%!important;align-self:stretch!important;background:#E8EEF5!important;}
+.builder-slot-media img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:8px!important;}
+.builder-slot-body{min-width:0!important;padding:17px 17px 18px!important;}
+.builder-preview-image{height:102px!important;}
+.builder-preview-image img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:7px!important;}
+html[data-theme="dark"] .builder-slot-media,html[data-theme="dark"] .builder-preview-image{background:#1A2A40!important;}
+@media(max-width:600px){
+ .builder-slot{grid-template-columns:116px minmax(0,1fr)!important;}
+ .builder-slot-media{width:116px!important;}
+ .builder-slot-body{padding:13px!important;}
+ .builder-slot h3{font-size:14px!important;}
+ .builder-slot p{font-size:9px!important;}
+ .builder-slot select{font-size:10px!important;}
+ .builder-preview-image{height:80px!important;}
+}
+</style>
+
 </body>
 </html>
