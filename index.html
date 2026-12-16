@@ -1996,7 +1996,7 @@ host.innerHTML = digitalItems.map((item, index) => {
     : digitalCategoryGlyphMarkup(item.name);
   const selected = selectedDigitalCategory === item.name;
   return `
-<article class="digital-category-card" role="button" tabindex="0" data-digital-category=${selected ? ' is-selected' : ''}" data-digital-category="${escapeHTML(item.name)}" aria-pressed="${selected}">
+<article class="digital-category-card${selected ? ' is-selected' : ''}" role="button" tabindex="0" data-digital-category="${escapeHTML(item.name)}" aria-pressed="${selected}">
   <div class="digital-cat-visual">${visual}</div>
   <div class="digital-reference-block">
     <small class="digital-reference-title">PLATFORM OPTIONS</small>
