@@ -105,3 +105,37 @@ The Pexels photographs are currently loaded from the Pexels CDN, not vendored as
 - The full Stage 3 Chromium regression suite was rerun after consolidation with the same results: 40 images loaded, 3 pending-media placeholders, 5 digital pictograms, 0 failed image requests, 0 empty category-image alt attributes, 0 page errors, all five routes, builder selection, Performance Lab generation, theme persistence and no horizontal overflow at the six tested viewport widths.
 
 This is a token-source cleanup, not a visual redesign. The existing final light and dark appearance is retained.
+
+
+## Final whole-page and category-detail verification — 22 December 2026
+
+A second, broader Chromium/Playwright pass was run after inspecting the full page and opening every category's product detail. This found additional expired Adobe short URLs in destination cards, department cards and product-profile records that were not exercised by the earlier first-view smoke pass.
+
+### Corrections included in the final source
+- Replaced the remaining eight customer-facing Adobe short-link references in destination and department photography with already registered, category-accurate Pexels images.
+- Removed 28 stale Adobe Stock product-profile image references. Product option cards and details now use the verified category-level media for that category, rather than an unlicensed/expired per-profile image.
+- Removed all remaining Adobe short URLs from the HTML source.
+- Replaced empty NAS and UPS builder image URLs with designed category-specific pending-media treatments. No unrelated product image is substituted.
+
+### Final whole-page regression results
+| Check | Result |
+|---|---|
+| Responsive widths | 320, 375, 390, 768, 1024, 1440 and 1728px; no horizontal overflow |
+| Duplicate IDs | 0 |
+| Main views | All five non-home routes navigated |
+| Category cards | 48 |
+| Product detail open/back | Passed for all 48 categories |
+| PC Builder | 8 slots; CPU selection worked |
+| Server/NAS Builder | 4 slots; server selection worked |
+| Performance Lab | Generated the target brief; action controls visible |
+| Digital Library | 5 categories; 4 options in first category; option selection worked |
+| Theme | Toggle changed to dark and persisted after reload |
+| Images | 74/74 loaded after forcing all lazy images to load |
+| Failed image requests | 0 |
+| Empty alt on category/department/destination/product-card images | 0 |
+| Empty alt elsewhere | 8 hidden decorative builder-preview images |
+| Browser page errors | 0 |
+
+The eight empty-alt images are hidden decorative builder-preview artwork, not category or content images. The result above supersedes the narrower earlier media-pass count. The Pexels images remain CDN-hosted and the source/creator/license records remain in the asset register.
+
+The final local regression passed. The Vercel preview is protected by SSO; the production deployment must still be verified after the merged commit is promoted.
