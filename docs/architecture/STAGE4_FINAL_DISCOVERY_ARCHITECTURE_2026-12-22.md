@@ -154,6 +154,6 @@ The final implementation now follows these clarified interaction contracts:
 - Editing the PC target updates the build purpose and component-priority guidance. The planner does not silently replace a user's selected parts; hardware selection remains explicit.
 - Builder tab surfaces are consistent across light/dark themes, with visible slot counts and no status pills.
 - Platform marks and Digital Library pictograms render with sufficient contrast in both themes.
-- Media fallbacks are category-specific. Capture Cards, NAS and UPS now use local reference imagery; source and usage status is recorded in the Stage 4 media register.
+- Media fallbacks are category-specific. Capture Cards, NAS and UPS now use embedded reference imagery; source and usage status is recorded in the Stage 4 media register.
 
 Implementation and regression evidence: docs/implementation/STAGE4_REFINEMENT_CHANGELOG_2026-12-22.md. This is a Stage 4 closure refinement, not a Stage 5 feature expansion.
