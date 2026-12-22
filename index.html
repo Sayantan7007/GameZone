@@ -2974,6 +2974,22 @@ document.addEventListener('keydown', event => {
   }
 });
 document.getElementById('catalogue-search')?.addEventListener('input', () => renderCatalogue());
+document.addEventListener('change', event => {
+  const input=event.target.closest('[data-profile-compare]');
+  if(!input)return;
+  const index=Number(input.dataset.productIndex);
+  if(input.checked){
+    if(selectedProfileCompareIndices.length>=3){input.checked=false;return;}
+    if(!selectedProfileCompareIndices.includes(index))selectedProfileCompareIndices.push(index);
+  }else selectedProfileCompareIndices=selectedProfileCompareIndices.filter(value=>value!==index);
+  renderProfileComparison();
+});
+document.addEventListener('click', event => {
+  if(!event.target.closest('[data-clear-profile-comparison]'))return;
+  selectedProfileCompareIndices=[];
+  document.querySelectorAll('[data-profile-compare]').forEach(input=>{input.checked=false;input.disabled=false;});
+  renderProfileComparison();
+});
 document.getElementById('catalogue-type-filter')?.addEventListener('change', () => renderCatalogue());
 document.getElementById('catalogue-sort')?.addEventListener('change', () => renderCatalogue());
 document.getElementById('catalogue-clear-filters')?.addEventListener('click', () => { const search=document.getElementById('catalogue-search'); const type=document.getElementById('catalogue-type-filter'); const sort=document.getElementById('catalogue-sort'); if(search)search.value=''; if(type)type.value='all'; if(sort)sort.value='recommended'; currentDepartment='All departments'; selectedCategory=null; renderCatalogue(); });
