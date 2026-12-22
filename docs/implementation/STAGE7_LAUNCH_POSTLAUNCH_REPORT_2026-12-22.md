@@ -3,7 +3,8 @@
 **Date:** 22 December 2026  
 **Stage:** 7 — Launch and post-launch  
 **Repository:** https://github.com/Sayantan7007/GameZone  
-**Main commit:** `839598457af07b25c8f122d57ab536f5390617ea`  
+**Stage 6 application merge commit:** `839598457af07b25c8f122d57ab536f5390617ea`
+**Current main head:** `8a76540eb75d7eaab051ea77248ae8795bd68a78` (includes the Stage 7 report and tracker links)  
 **Stage 5 PR:** https://github.com/Sayantan7007/GameZone/pull/7 — merged  
 **Stage 6 PR:** https://github.com/Sayantan7007/GameZone/pull/9 — merged  
 **Production domain:** https://gamezone-gilt-one.vercel.app
@@ -42,7 +43,7 @@ Vercel's latest production deployment record still points to the older main comm
 - Deployment: `dpl_EG5LcEVkCWaJBFRrF8wXmxT4LRPD`
 - Deployment state: READY
 - Git commit: `a6de8ba97b7daaa0264d52caa5405335fa5f0178`
-- The production domain therefore remains on that older deployed build until Vercel accepts a new production deployment.
+- The production domain therefore remains on that older deployed build until Vercel accepts a new production deployment. A production smoke test of the currently deployed (older) build returned HTTP 200; all five non-home views navigated; the catalogue showed 48 categories; PC Builder exposed eight selectors; Server/NAS Builder exposed four selectors; Digital Library showed five categories; and no browser or failed-request errors were observed. This confirms the existing site is reachable, not that the new Stage 5/6 commit is live.
 
 The repository itself is updated and the final code is merged. The live production site has **not** received the new code yet. Do not describe the current production URL as updated until the deployment is READY and the live smoke test passes.
 
