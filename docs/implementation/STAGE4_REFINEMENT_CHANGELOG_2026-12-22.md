@@ -43,3 +43,16 @@
 ## Release gate
 
 The changes are on a dedicated refinement branch. They are not production until the preview deployment is READY, the production release is merged, and the public production alias is checked. Stage 5 and Stage 6 remain future work and are not included in this refinement pass.
+
+
+## Production release verification — 22 December 2026
+
+- PR #6 was merged into main. Production commit: b3e3a1bde34fd561846d4c06a1fdd2790c0c98b5.
+- Vercel deployment dpl_B9zyUrsRRjrXXzEAFURP4mdra5QG reached READY and is assigned to the production alias gamezone-gilt-one.vercel.app.
+- Production alias returned HTTP 200 and served the 594,475-byte HTML document.
+- Chromium/Playwright regression was run against the public production URL. All builder, manual target/budget, Performance Lab handoff, theme, Digital Library and 48 category detail checks passed.
+- Production images: 90/90 loaded after lazy loading was forced; zero failed image requests; all six platform logos loaded.
+- Production responsive checks: 320, 375, 390, 768, 1024, 1440 and 1728px — no document-level horizontal overflow.
+- Zero browser page errors.
+
+The preview deployment was READY but protected by Vercel SSO. Final interaction and media verification was therefore performed against the public production alias after merge.
