@@ -2,7 +2,7 @@
 
 **Checkpoint:** 22 December 2026  
 **Stage:** 6 — QA and pre-launch  
-**Status:** Final Stage 6 regression passed: 328/328 browser checks and 3/3 static checks. Stage 5 is merged into `main`; Stage 6 PR #9 is ready for merge and Stage 7 production deployment.  
+**Status:** Stage 6 merged into `main`; final regression passed 328/328 browser checks and 3/3 static checks. Stage 7 production deployment was attempted but Vercel returned a 24-hour free-tier deployment rate limit.  
 **Repository:** https://github.com/Sayantan7007/GameZone  
 **Stage 5 merge:** PR #7 merged into `main` at `721d6d055aeeda0c0c38c4d3f55992721ad43af1`  
 **Stage 5 PR:** https://github.com/Sayantan7007/GameZone/pull/7  
@@ -125,7 +125,7 @@ The final Stage 6 code was fully tested in local Chromium after the contrast, me
 - Seven responsive widths tested. Document width exactly matched the viewport at every width; body width differed by at most one pixel at 320px due to layout rounding, within the test's one-pixel tolerance.
 - Static checks 3/3 passed.
 
-The final main-based Stage 6 branch was created after Stage 5 merged. A fresh Vercel preview for the final branch could not be requested during the earlier free-tier daily deployment limit. Stage 7 includes a production deployment and live smoke test, which supersede the earlier preview evidence.
+The final main-based Stage 6 branch was created after Stage 5 merged. A fresh Vercel preview for the final branch could not be requested during the earlier free-tier daily deployment limit. Stage 7 production deployment was attempted after PR #9 merged, but Vercel rejected the deployment with HTTP 402 `api-deployments-free-per-day` (more than 100 deployments; retry after 86,400 seconds). The production domain therefore still serves the previous production commit. The Stage 7 report records this external blocker and the required retry.
 
 ## 6. Findings remediated
 
@@ -179,4 +179,4 @@ The initial QA findings were remediated rather than waived:
 - Third-party platform logo image embeds were removed; platform names remain as plain-text references.
 - The narrow 320px header overflow was corrected with a dedicated responsive lockup adjustment and viewport containment.
 
-The final full regression is being executed on the main-based Stage 6 branch. Stage 7 covers the final merge, production deployment, production smoke tests and post-deploy verification.
+The final full regression passed 328/328 browser checks and 3/3 static checks. Stage 5 and Stage 6 are merged into main. Stage 7's production deployment was blocked by Vercel's free-tier daily deployment cap; no deployment was created and production remains on the previous commit. See `docs/implementation/STAGE7_LAUNCH_POSTLAUNCH_REPORT_2026-12-22.md`.
