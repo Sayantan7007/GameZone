@@ -6,7 +6,8 @@
 **Repository:** https://github.com/Sayantan7007/GameZone  
 **Stage 5 merge:** PR #7 merged into `main` at `721d6d055aeeda0c0c38c4d3f55992721ad43af1`  
 **Stage 5 PR:** https://github.com/Sayantan7007/GameZone/pull/7  
-**Stage 6 branch:** `codex/gamezone-stage6-qa-prelaunch-2026-12-22`
+**Stage 6 final branch:** `codex/gamezone-stage6-final-2026-12-22`
+**Stage 6 PR:** https://github.com/Sayantan7007/GameZone/pull/9 (merged)
 
 ## 1. Scope authority
 
