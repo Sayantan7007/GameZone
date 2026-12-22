@@ -29,6 +29,8 @@ The current website is a static HTML, CSS and vanilla JavaScript application dep
 - Stage 3 Pexels media register: docs/research/STAGE3_PEXELS_MEDIA_ASSET_REGISTER_2026-12-22.csv
 - Final brand/interface system: docs/brand/FINAL_BRAND_AND_INTERFACE_SYSTEM_2026-12-22.md
 - Final Stage 4 architecture: docs/architecture/STAGE4_FINAL_DISCOVERY_ARCHITECTURE_2026-12-22.md
+- Stage 4 refinement changelog: docs/implementation/STAGE4_REFINEMENT_CHANGELOG_2026-12-22.md
+- Stage 4 media register: docs/research/STAGE4_MEDIA_ASSET_REGISTER_2026-12-22.csv
 - Project stage tracker: docs/PROJECT_STAGE_TRACKER_2026-12-22.md
 
 ## Development and release

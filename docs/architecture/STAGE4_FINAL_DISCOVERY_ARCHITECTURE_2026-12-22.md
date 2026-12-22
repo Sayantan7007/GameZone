@@ -143,3 +143,17 @@ A release is acceptable only when:
 ## 11. Stage 4 exit statement
 
 Stage 4 is complete for the approved discovery scope. The product boundary, information architecture, data boundaries, state contracts, security/privacy posture, runtime, deployment model, maintainability direction and release gates are now explicit. Any future scope expansion requires a new decision and a revised architecture record.
+
+
+## Stage 4 refinement addendum — 22 December 2026
+
+The final implementation now follows these clarified interaction contracts:
+
+- Each PC or Server/NAS component has one primary selection control. Secondary optional detail selectors are removed; CPU/platform, motherboard/memory and case/form-factor compatibility checks remain active.
+- Display resolution and budget are free-entry planning inputs. Performance Lab resolution and refresh/frame-rate targets are also free-entry inputs.
+- Editing the PC target updates the build purpose and component-priority guidance. The planner does not silently replace a user's selected parts; hardware selection remains explicit.
+- Builder tab surfaces are consistent across light/dark themes, with visible slot counts and no status pills.
+- Platform marks and Digital Library pictograms render with sufficient contrast in both themes.
+- Media fallbacks are category-specific. Capture Cards, NAS and UPS now use embedded reference imagery; source and usage status is recorded in the Stage 4 media register.
+
+Implementation and regression evidence: docs/implementation/STAGE4_REFINEMENT_CHANGELOG_2026-12-22.md. This is a Stage 4 closure refinement, not a Stage 5 feature expansion.
