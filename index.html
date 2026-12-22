@@ -672,7 +672,12 @@ button,input,select,textarea{font-family:var(--body)}
 html[data-theme="dark"] .category-card-media.digital-category-card-media,html[data-theme="dark"] .category-detail-media.digital-category-detail-media{background:linear-gradient(135deg,#1A2A40,#233852);}
 html[data-theme="dark"] .digital-category-card-media .digital-glyph-wrap,html[data-theme="dark"] .digital-category-detail-media .digital-glyph-wrap{background:#F4F7FC;border-color:#536987;}
 </style>
-</head>
+<style id="stage3-digital-product-detail">
+.digital-product-detail-visual{display:grid;place-items:center;width:100%;height:100%;min-height:240px;background:linear-gradient(135deg,#F2F5F9,#E4EBF4);}
+.digital-product-detail-visual .digital-glyph-wrap{width:100px;height:100px;border-radius:20px;background:#fff;}
+.digital-product-detail-visual .digital-category-glyph{width:56px;height:56px;}
+html[data-theme="dark"] .digital-product-detail-visual{background:linear-gradient(135deg,#1A2A40,#233852);}
+</style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="announcement-bar">
@@ -1808,7 +1813,7 @@ function productDeckMarkup(item) {
   return `<section class="product-deck" aria-label="${escapeHTML(item.name)} options">
     <div class="product-deck-head"><h3>Browse options</h3><p>Choose an option to see its details.</p></div>
     <div class="product-grid">${profiles.map((profile,index) => `<button type="button" class="product-card product-card-select" data-product-open data-product-index="${index}" aria-controls="product-detail-view" aria-expanded="false" aria-label="View details for ${escapeHTML(profile.title)}">
-      <div class="product-card-media"><div class="product-media-fallback" aria-hidden="true">${iconFor(item.name)}<span>${escapeHTML(profile.title)}</span></div>${profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</div>
+      <div class="product-card-media"><div class="product-media-fallback" aria-hidden="true">${iconFor(item.name)}<span>${escapeHTML(profile.title)}</span></div>${item.type !== 'digital' && profile.image ? `<img src="${escapeHTML(profile.image.src)}" alt="${escapeHTML(profile.image.alt || profile.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</div>
       <div class="product-card-body"><small class="product-card-kicker">${escapeHTML(profile.tier || item.name)}</small><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(productCardSummary(profile))}</p><span class="product-card-open">View details <b aria-hidden="true">↗</b></span></div>
     </button>`).join('')}</div>
     <div class="product-detail-view" id="product-detail-view" data-product-detail-view hidden aria-live="polite"></div>
@@ -1895,8 +1900,10 @@ function productDetailMarkup(item, profile) {
   const facts = productDetailFactsFor(item, profile);
   const isTechnicalProduct = Array.isArray(profile.specs) && profile.specs.length;
   const summary = productCardSummary(profile);
-  const media = profile.image || CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'];
-  const image = media?.src ? `<img src="${escapeHTML(media.src)}" alt="${escapeHTML(media.alt || profile.title)}" loading="eager" decoding="async" referrerpolicy="no-referrer">` : '';
+  const media = item.type === 'digital' ? null : (profile.image || CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs']);
+  const image = item.type === 'digital'
+    ? `<div class="digital-product-detail-visual">${digitalCategoryGlyphMarkup(item.name)}</div>`
+    : media?.src ? `<img src="${escapeHTML(media.src)}" alt="${escapeHTML(media.alt || profile.title)}" loading="eager" decoding="async" referrerpolicy="no-referrer">` : '';
   return `<section class="product-detail-page" aria-label="${escapeHTML(profile.title)} details">
     <button type="button" class="product-detail-back" data-product-back><span aria-hidden="true">←</span> Back to ${escapeHTML(item.name)}</button>
     <div class="product-detail-layout">
