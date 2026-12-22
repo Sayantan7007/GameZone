@@ -1,0 +1,14 @@
+{
+  "name": "gamezone",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GameZone static discovery and planning website with a pre-launch QA suite.",
+  "scripts": {
+    "test": "npm run qa:stage6",
+    "qa:stage6": "node tests/stage6-prelaunch.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.66.1"
+  }
+}
