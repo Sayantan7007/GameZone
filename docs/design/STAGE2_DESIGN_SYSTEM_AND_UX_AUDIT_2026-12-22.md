@@ -132,4 +132,4 @@ Stage 2 can be considered complete when:
 
 ## 9. Image preview review update
 
-A 32-row preview-level visual review is now recorded in the candidate register. Eighteen candidates were retained for further review, six were conditional, and seven were rejected for their proposed categories; one additional row is a second reviewed camera candidate. The full decisions and reasons are recorded in the Stage 2 image research document and the candidate register. This is not user approval or a licence check.
+A 32-row preview-level visual review is now recorded in the candidate register. Nineteen candidates were retained for further review, six were conditional, and seven were rejected for their proposed categories. The full decisions and reasons are recorded in the Stage 2 image research document and the candidate register. This is not user approval or a licence check.
