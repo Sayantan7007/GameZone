@@ -137,6 +137,15 @@ The original smoke test above was against the exact Stage 5 application SHA. The
 - 90/90 rendered images loaded; no browser/console errors or failed requests; no horizontal overflow at all seven tested widths.
 - The deployed generated Performance Lab state reproduced the same single serious axe-core color-contrast violation on #perf-refresh-help (3.95:1 vs 4.5:1).
 
+The latest available READY Stage 6 branch deployment was also smoke-tested after the above:
+- Deployment: dpl_8j5TAWVJ3M8BwmUAYcyCdD4ebBLy — READY.
+- URL: https://gamezone-f3m4mmgr3-sayantan721139-3018.vercel.app
+- Git source: Stage 6 branch at 5b1593bf6bd9e49f3642782c6755cfb18264bda6.
+- HTTP 200; all five non-home views navigated; 48 catalogue categories; category modal opened with six reference profiles; eight PC Builder selectors; four Server/NAS selectors; five Digital Library categories; zero browser errors and zero failed requests.
+- This smoke test did not re-run every 151 profile detail. The full 48/151 regression evidence remains the local Chromium suite documented above.
+
+The GitHub branch has subsequently advanced through 1b81d20d4f99ae98a0b769704efc3326d6148471 with report, handover and tracker documentation commits only; application HTML/CSS/JavaScript and the automated test source were not changed after the completed test run. Vercel's deployment API rejected a new deployment request because the team's free-tier daily limit of 100 deployments had been reached, so no separate READY deployment exists for the final documentation-only head. The latest available branch deployment above is the one smoke-tested.
+
 The Stage 6 branch adds test infrastructure/documentation only; the site runtime is unchanged from the verified Stage 5 application source.
 
 ## 6. Release findings and post-stage bug register
