@@ -150,3 +150,20 @@ The search did not return enough exact laptop-model photography to replace manuf
 | 575140634 | SSD disk, solid state drive | 2940 × 2495 |
 
 These results expand the research pool but do not close the image register. Asset 541717145 appears in two search grids; it must be deduplicated and cannot be assigned to unrelated categories merely because it contains several objects.
+
+
+## 8. Digital Library image audit
+
+The five Digital Library category images were separately probed. All five current Adobe short URLs returned HTTP 404:
+
+| Digital category | Probe |
+|---|---|
+| Digital Games & Editions | HTTP 404 |
+| Game Currency & Top-Ups | HTTP 404 |
+| Passes & Subscriptions | HTTP 404 |
+| Gift Cards & Wallets | HTTP 404 |
+| GameZone Bundles | HTTP 404 |
+
+The full 48-category media status register is in `docs/research/CATEGORY_MEDIA_AUDIT_2026-12-22.csv`. Across the 43 physical categories and five Digital Library categories, nine physical images are local, 39 mappings are external, 36 external URLs failed and three returned HTTP 200.
+
+Digital imagery must remain clearly illustrative. Do not show generic game currency or gift-card art in a way that implies a particular game, platform, denomination, region or official partnership. Exact platform/game marks require appropriate source and usage-right checks.
