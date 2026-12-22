@@ -9,7 +9,7 @@
 
 The current public website is a compact, static single-page application. It is not yet the complete GameZone Harbour experience described in the earlier project handovers. The current production build includes the eight-slot Custom PC Builder, a separate Server/NAS builder, category browsing, Digital Library and Performance Lab work, but the full 404-family research inventory is not integrated into the site.
 
-The most urgent confirmed defect is category imagery: 43 hardware category-media entries exist, but only nine use local assets. A live HTTP probe of the remaining 34 external URLs returned 31 failures (19 HTTP 404 and 12 HTTP 403); only the Monitors & Displays, Keyboards and Mice URLs returned HTTP 200. This is a concrete explanation for the missing category photographs reported by the user.
+The most urgent confirmed defect is category imagery: 43 physical category-media entries and five Digital Library category-media entries exist. Nine physical categories use local assets; the other 34 physical URLs were probed. Of those 34, 31 failed (19 HTTP 404 and 12 HTTP 403), while Monitors & Displays, Keyboards and Mice returned HTTP 200. A further probe of all five Digital Library image URLs returned HTTP 404. Across all 48 category images, 36 external URLs failed and only three external URLs returned HTTP 200. This is a concrete explanation for the missing category photographs reported by the user.
 
 The static audit also found one duplicate HTML ID, `category-modal-title`, used twice in the category-modal fallback markup. Inline JavaScript passes Node syntax validation. A full visual/browser interaction audit has not yet been completed.
 
@@ -40,7 +40,7 @@ The pinned source archive was downloaded from the production commit before the a
 | Button elements | 43 | Static count only; does not prove every action works |
 | Image elements | 21 | All 21 include an `alt` attribute |
 | Inline JavaScript | 194,100 bytes | `node --check` passed |
-| Hardware category media | 43 entries | 9 local / 34 external |
+| Physical category media | 43 entries | 9 local / 34 external |\n| Digital Library category media | 5 entries | 0 local / 5 external; all five returned HTTP 404 |\n| All category media | 48 entries | 9 local / 39 external; 36 external failures / 3 HTTP 200 |
 | Local PC component files | 9 | All have valid RIFF/WEBP file signatures |
 | Full browser QA | Not completed | No claim of end-to-end browser sign-off |
 
@@ -57,11 +57,11 @@ The 34 external URLs in `CATEGORY_MEDIA` were tested with a normal browser user-
 | HTTP 200 | 3 |
 | HTTP 404 | 19 |
 | HTTP 403 | 12 |
-| Total external category images | 34 |
+| Total external physical category images | 34 |
 
 The three successful category URLs were Monitors & Displays, Keyboards and Mice. The other 31 failed in this audit environment. Most failures were Adobe short URLs; both 403 and 404 responses were observed. These results are sufficient to treat the current external image map as unreliable. They do not establish that every Adobe asset is permanently unavailable in every browser/network.
 
-The nine local PC component WebP files are structurally valid. Their file signatures were checked. Their small file sizes and visual suitability still need visual inspection at the actual rendered card dimensions.
+All five Digital Library image URLs also returned HTTP 404. The complete 48-row audit is recorded in `docs/research/CATEGORY_MEDIA_AUDIT_2026-12-22.csv`. The nine local PC component WebP files are structurally valid. Their file signatures were checked. Their small file sizes and visual suitability still need visual inspection at the actual rendered card dimensions.
 
 **Required correction:** replace the broken external category images with real, relevant photographs from verified sources. Preserve image source, creator/brand, source URL, licence/usage terms, capture date, dimensions, crop, local filename and the categories that use each asset. Do not use AI-generated fake product packshots or reuse one generic image across unrelated categories. Adobe Stock assets must not be licensed without explicit user approval of the exact asset IDs and cost/credit quote.
 
@@ -107,7 +107,7 @@ Never claim real stock, current prices, delivery, warranty, authorised-seller st
 
 | ID | Severity | Finding | Required resolution |
 |---|---|---|---|
-| GZ-001 | Critical | 31/34 external category image URLs failed the live probe | Replace with verified, locally hosted real photographs and provenance/licence records |
+| GZ-001 | Critical | 36/39 external category image URLs failed the live probe | Replace with verified, locally hosted real photographs and provenance/licence records |
 | GZ-002 | High | Duplicate `category-modal-title` ID | Correct modal heading and ARIA association; add duplicate-ID regression check |
 | GZ-003 | High | Full browser regression has not been run on current production source | Test navigation, modals, builders, Digital Library, Performance Lab, theme, export and reset in real browser |
 | GZ-004 | High | 404-family research inventory is not integrated into the current site | Reconcile candidate records and product release gates before any customer-facing product integration |
