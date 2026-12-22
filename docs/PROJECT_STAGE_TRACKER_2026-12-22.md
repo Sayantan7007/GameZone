@@ -17,7 +17,7 @@ This is the current project status record. Where an earlier planning document de
 | 4 — Technical architecture | Complete for discovery scope | docs/architecture/STAGE4_FINAL_DISCOVERY_ARCHITECTURE_2026-12-22.md |
 | 5 — Catalogue intelligence | Complete and merged into main (PR #7) | docs/implementation/STAGE5_COMPLETION_REPORT_2026-12-22.md |
 | 6 — QA and pre-launch | Complete and merged into main (PR #9); final regression 328/328 browser checks and 3/3 static checks passed | docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md |
-| 7 — Launch and post-launch | Repository release complete; production deployment blocked by Vercel's 24-hour free-tier deployment cap | docs/implementation/STAGE7_LAUNCH_POSTLAUNCH_REPORT_2026-12-22.md |
+| 7 — Launch and post-launch | Complete; Vercel production deployment READY and live smoke test passed | docs/implementation/STAGE7_LAUNCH_POSTLAUNCH_REPORT_2026-12-22.md |
 
 ## Stage 2 — Research and definition
 
@@ -149,6 +149,6 @@ Detailed report: `docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md`.
 - Production deployment was attempted for main commit `839598457af07b25c8f122d57ab536f5390617ea`.
 - Vercel rejected the deployment with HTTP 402 `api-deployments-free-per-day`: more than 100 deployments; retry after 86,400 seconds.
 - No new production deployment was created. The live domain remains on the previous production commit `a6de8ba97b7daaa0264d52caa5405335fa5f0178`.
-- The repository release is complete, but Stage 7 is not fully live until the Vercel quota resets (or the team plan provides additional deployment capacity), a new production deployment reaches READY and the live smoke test passes.
+- Vercel Git integration subsequently deployed the merged main application to production (deployment dpl_4PMjpb6qFGFcJrZiWoFsZrzC526a, READY). The live production domain passed smoke tests for all five views, 48 categories, both builders, Performance Lab, Digital Library, 84/84 images and seven responsive widths with no browser/network errors. Stage 7 is complete.
 
 Detailed report: `docs/implementation/STAGE7_LAUNCH_POSTLAUNCH_REPORT_2026-12-22.md`.
