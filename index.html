@@ -2144,7 +2144,7 @@ function renderSlots(targetId, slots, prefix) {
       '<label class="form-label" for="' + prefix + '-slot-' + index + '">Select ' + selectName + '</label>' +
       '<select id="' + prefix + '-slot-' + index + '" data-build-slot="' + escapeHTML(slot.key) + '">' +
       '<option value="">Select ' + selectName + '…</option>' + renderSelectOptions(slot.options, true) + '</select></div></article>';
-  }).join('') + (prefix === 'pc' ? '<div class="builder-compatibility-status" id="pc-compatibility-status" role="status" aria-live="polite">Select a processor first. Matching motherboard, memory and case options will be filtered automatically.</div>' : '');
+  }).join('') + (prefix === 'pc' ? '<div class="builder-compatibility-status" id="pc-compatibility-status" role="status" aria-live="polite">Select a processor first. Matching motherboard, memory and case options will be filtered automatically.</div>' : prefix === 'server' ? '<div class="builder-compatibility-status server-guidance-status" id="server-compatibility-status" role="status" aria-live="polite">Select server and infrastructure options to see planning checks for storage, networking and backup power.</div>' : '');
 }
 function slotValues(slots, prefix) {
   return slots.map((slot, index) => {
@@ -2197,6 +2197,18 @@ function refreshPCBuilderDependencies() {
     status.textContent=messages.join(' ');status.classList.toggle('has-warning',notices.length>0);status.dataset.state=notices.length?'warning':'guidance';
   }
 }
+function refreshServerBuilderGuidance(values) {
+  const status=document.getElementById('server-compatibility-status');
+  if(!status)return;
+  const chosen=key=>values.find(item=>item.key===key)?.value || '';
+  const notes=[];
+  if(chosen('Server'))notes.push('Server: confirm processor generation, ECC memory support, drive bays, redundancy, remote management and cooling for the chosen chassis.');
+  if(chosen('NAS'))notes.push('NAS: distinguish raw from usable capacity, verify drive compatibility and redundancy, and maintain an independent backup. RAID alone is not a backup.');
+  if(chosen('Network equipment'))notes.push('Network: end-to-end throughput depends on the server/NAS interface, switch or router, cabling and client devices all supporting the intended speed.');
+  if(chosen('UPS'))notes.push('UPS: size against measured watt load and required runtime. Check actual watt output, runtime curves and shutdown support rather than relying on VA rating alone.');
+  status.textContent=notes.length?notes.join(' '):'Select server and infrastructure options to see planning checks for storage, networking and backup power.';
+  status.dataset.state=notes.length?'guidance':'empty';
+}
 function updateSlotState(prefix, slots) {
   const values = slotValues(slots, prefix);
   const filled = values.filter(item => item.choice).length;
@@ -2213,6 +2225,7 @@ function updateSlotState(prefix, slots) {
     if (state) { state.textContent = item.choice ? 'Selected' : 'Choose'; state.classList.toggle('is-filled', Boolean(item.choice)); }
     if (card) card.classList.toggle('is-filled', Boolean(item.choice));
   });
+  if (prefix === 'server') refreshServerBuilderGuidance(values);
   renderBuildPreview(prefix, values);
 }
 
