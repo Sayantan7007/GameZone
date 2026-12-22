@@ -2,7 +2,7 @@
 
 **Date:** 22 December 2026  
 **Stage:** 6 — QA and pre-launch  
-**Status:** Stage 6 QA complete and passing; PR #9 open for merge; Stage 7 production deployment is next.  
+**Status:** Stage 6 QA complete and passing; PR #9 merged; Stage 7 production deployment READY and live smoke test passed.  
 **Repository:** https://github.com/Sayantan7007/GameZone  
 **Production:** https://gamezone-gilt-one.vercel.app  
 **Stage 5 PR:** https://github.com/Sayantan7007/GameZone/pull/7  
@@ -67,7 +67,7 @@ No unresolved accessibility or manufacturer-image rights gate remains in the Sta
 
 ## 6. Stage 7 and next steps
 
-Stage 5 PR #7 is merged. Stage 6 PR #9 is ready for merge after the final suite has passed. Stage 7 is production deployment and post-launch verification: merge PR #9, verify the Vercel production deployment and commit, smoke-test the live domain, inspect runtime/build logs, and record the release evidence. The user explicitly authorised completion through Stage 7 and the live-site update.
+Stage 5 PR #7 and Stage 6 PR #9 are merged. Stage 7 production deployment is READY (deployment `dpl_4PMjpb6qFGFcJrZiWoFsZrzC526a`) and the live domain `https://gamezone-gilt-one.vercel.app` passed the production smoke test. The production test verified all five non-home views, 48 catalogue categories, eight PC Builder selectors, four Server/NAS selectors, five Digital Library categories, 84/84 images, seven responsive widths and zero browser/network errors. The generated Performance Lab result also passed axe-core with zero violations. Full evidence is in the Stage 7 report.
 
 ## 7. Review references
 
