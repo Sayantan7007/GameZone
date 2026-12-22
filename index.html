@@ -1028,13 +1028,8 @@ const DIGITAL_OPTION_PROFILES = {
 };
 const BRAND_LABELS = {steam:"Steam",epicgames:"Epic Games",playstation:"PlayStation",xbox:"Xbox",nintendo:"Nintendo",ubisoft:"Ubisoft","publisher-issued":"Publisher / game issuer",gamezone:"GameZone"};
 const BRAND_ICON_URLS = {
-  gamezone:"assets/gamezone-approved-circular.svg",
-  steam:"https://cdn.simpleicons.org/steam/FFFFFF",
-  epicgames:"https://cdn.simpleicons.org/epicgames/FFFFFF",
-  playstation:"https://cdn.simpleicons.org/playstation/FFFFFF",
-  xbox:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Xbox_Logo.svg",
-  nintendo:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Nintendo_logo.svg",
-  ubisoft:"https://cdn.simpleicons.org/ubisoft/FFFFFF"
+  // Only the original GameZone mark is embedded. Third-party platform names remain plain-text references.
+  gamezone:"assets/gamezone-approved-circular.svg"
 };
 function imageMarkup(media, className, loading="lazy") {
   if (!media) return `<span class="${className} media-fallback" aria-label="Image unavailable"></span>`;
