@@ -27,6 +27,11 @@
 - Shows positive CPU/platform, motherboard/memory and case/form-factor matches when available.
 - Existing option filtering remains in place.
 
+### Side-by-side reference comparison
+- Added a compare control to each reference profile, with a maximum of three profiles selected at once.
+- Comparison aligns available specification rows and displays **Not specified** rather than guessing when a value is absent.
+- Added clear-comparison behaviour, selection-limit feedback and a horizontally scrollable table for narrow screens.
+
 ## Local regression evidence
 
 Chromium / Playwright checks against the development branch:
@@ -35,7 +40,8 @@ Chromium / Playwright checks against the development branch:
 - A–Z and Z–A sorting returned correctly ordered results.
 - Clear filters restored all 48 categories.
 - All 48 category detail views opened and showed comparison checklists.
-- All 48 product-profile panels rendered; one profile detail opened in each category.
+- All 151 reference profile detail views opened successfully.
+- Side-by-side comparison: three selections rendered a specification table; a fourth selection was disabled; deselecting re-enabled selection; Clear comparison removed the table.
 - Intel LGA1700 + DDR4 motherboard + DDR4 RAM produced matching guidance.
 - DDR4 RAM was disabled for a DDR5 motherboard; changing board type cleared the old RAM and explained why.
 - Changing Intel LGA1700 to AMD AM5 cleared an incompatible motherboard with an explanation.
@@ -47,7 +53,6 @@ Chromium / Playwright checks against the development branch:
 
 1. Audit profile records for completeness and remove duplicate or vague entries.
 2. Expand model-neutral specification fields where verified from primary manufacturer documentation.
-3. Add side-by-side comparison for selected reference profiles, showing unknown/not-applicable values clearly.
 4. Improve Server/NAS compatibility guidance and complete builder dependency tests.
 5. Complete accessibility and keyboard checks for the new controls.
 6. Finish preview and production regression before release.
