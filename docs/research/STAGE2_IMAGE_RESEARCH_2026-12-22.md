@@ -283,3 +283,49 @@ The remaining searches targeted categories that were underrepresented in the fir
 ### Updated stage-two conclusion
 
 The candidate pool now covers most physical category families, but the quality of fit varies. A broad scene can be useful for a parent department landing page; it is not automatically acceptable for a child category that names a specific device. The next step is to visually inspect candidate thumbnails, reject weak category matches, and only then create a production-ready local image pack. No asset has been licensed or added to the repository.
+
+
+## 11. Preview-level visual review — 22 December 2026
+
+A subset of 22 candidate previews was opened and inspected at reduced preview size. This is an internal visual suitability review, not a user approval or a full-resolution art-direction review. No asset was licensed.
+
+### Stronger candidates retained for further review
+
+| Asset ID | Category | Visual assessment |
+|---|---|---|
+| 341792557 | Gaming Chairs | Two clear product views, front and rear; clean silhouette and no person. |
+| 243396964 | Controllers | Two controllers are clearly visible; suitable for Controllers, not the console category. |
+| 388353524 | Speakers & Soundbars | Clear isolated soundbar; white background must be consistent with the category's art direction. |
+| 455711789 | Webcams | Webcam is clearly visible mounted on a monitor. |
+| 935912759 | Mirrorless Cameras | Camera body and lens are clear on a neutral background. |
+| 366410594 | Microphones | Microphone and shock mount are visible in a recording environment. |
+| 409605575 | UPS & Power Backup | Isolated UPS tower is clearly visible. |
+| 682393991 | Racing & Flight Controls | Racing wheel is clearly visible in a simulator context. |
+| 1370773742 | Gaming Headsets | Isolated headset with boom microphone; clear category fit. |
+| 521682196 | Servers | Clear front view of server units in a rack. |
+| 204940197 | Drawing Tablets | Drawing tablet and stylus are clearly visible in use; a hand is present, no face. |
+
+### Conditional candidates
+
+| Asset ID | Category | Limitation |
+|---|---|---|
+| 329353766 | Tablets | Clean isolated lineup, but multiple devices look older; assess whether a generic tablet family is acceptable. |
+| 398615744 | Creator / Custom PCs | Strong PC interior detail, better for build inspiration than a desktop product-category hero. |
+| 1332060076 | NAS | Shows a drive being inserted into a NAS bay, but not the full enclosure cleanly. |
+| 277103338 | Keyboards | Attractive illuminated close-up, but does not show a complete keyboard. |
+| 1006130549 | Audio Interfaces | Mixer controls are visible, but the image does not establish a compact USB audio interface. |
+
+### Rejected for their proposed category
+
+| Asset ID | Proposed category | Reason |
+|---|---|---|
+| 334183913 | Gaming / Creator Laptops | Laptop is very small and lost in a nearly black frame. |
+| 243445041 | Consoles & Handhelds | Preview is a close-up controller, not a console. |
+| 362945158 | Networking | Shallow-focus port panel; insufficiently clear as a network switch product image. |
+| 541717145 | Gaming / Creator Laptops | Mixed creator desk with camera and laptop; not laptop-specific. |
+| 311340599 | Mousepads | Only the illuminated edge is prominent; the product surface and shape are not shown. |
+| 101475156 | Stream Deck / Control Surfaces | Macro view of control pads without a clear full device. |
+
+### Visual-review decision
+
+The candidate register now records visual review status and notes for these 22 assets. The remaining candidates are marked not visually reviewed. This narrows the pool, but it does not close image selection: categories such as capture cards, audio interfaces, stream decks, KVM, and digital products still need exact category-specific imagery. The current preview review also does not verify copyright licence terms, full-resolution quality, crop performance on the website, or suitability for commercial use.
