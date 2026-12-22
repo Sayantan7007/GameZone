@@ -247,7 +247,7 @@ try {
   const responsive = [];
   for (const width of [320,375,390,768,1024,1440,1728]) {
     await page.setViewportSize({ width, height:900 });
-    const measure = await page.evaluate(()=>({width:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+    const measure = await page.evaluate(()=>({width:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth,overflowing:[...document.querySelectorAll('body *')].map(el=>({tag:el.tagName,id:el.id,className:typeof el.className==='string'?el.className:'',left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right),width:Math.round(el.getBoundingClientRect().width)})).filter(el=>el.right>innerWidth+1||el.left< -1).sort((a,b)=>b.right-a.right).slice(0,8)}));
     responsive.push(measure);
     check(`No horizontal overflow at ${width}px`, measure.document <= width+1 && measure.body <= width+1, `document=${measure.document}; body=${measure.body}`);
   }
