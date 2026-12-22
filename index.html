@@ -850,8 +850,8 @@ html[data-theme="dark"] .category-media-pending,html[data-theme="dark"] .product
 <div class="category-results" id="category-results" aria-live="polite"></div>
 <div class="category-modal" id="category-modal" hidden>
 <div class="category-modal-backdrop" data-close-category aria-hidden="true"></div>
-<section class="category-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="category-modal-title" tabindex="-1">
-<div class="category-modal-toolbar">
+<section class="category-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="category-modal-label" tabindex="-1">
+<div class="category-modal-toolbar">\n<span id="category-modal-label" class="visually-hidden">GameZone category explorer</span>
 <div><span class="category-modal-kicker">GAMEZONE / CATEGORY EXPLORER</span><span class="category-modal-subtitle">Browse products and compare the options</span></div>
 <button class="category-modal-close" id="category-modal-close" type="button" data-close-category aria-label="Close category explorer"><span aria-hidden="true">×</span> Close</button>
 </div>
@@ -1974,6 +1974,7 @@ function closeCategoryModal(restoreFocus = true) {
     modal.classList.remove('is-open');
     modal.setAttribute('hidden', '');
     modal.setAttribute('aria-hidden', 'true');
+    modal.querySelector('.category-modal-dialog')?.setAttribute('aria-labelledby','category-modal-label');
     delete modal.dataset.categoryName;
   }
   if (host) {
@@ -2047,6 +2048,7 @@ ${productDeckMarkup(item)}
   host.hidden = false;
   modal.removeAttribute('hidden');
   modal.setAttribute('aria-hidden', 'false');
+  modal.querySelector('.category-modal-dialog')?.setAttribute('aria-labelledby','category-modal-title');
   modal.classList.add('is-open');
   modal.dataset.categoryName = item.name;
   document.body.dataset.activeCategory = item.name;
