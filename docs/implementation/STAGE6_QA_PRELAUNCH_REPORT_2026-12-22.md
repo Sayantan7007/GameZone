@@ -2,7 +2,7 @@
 
 **Checkpoint:** 22 December 2026  
 **Stage:** 6 — QA and pre-launch  
-**Status:** QA and pre-launch gates remediated; final regression is running on the main-based Stage 6 release branch. Stage 5 has been merged into `main`; Stage 6 will be merged after the final suite passes.  
+**Status:** Final Stage 6 regression passed: 328/328 browser checks and 3/3 static checks. Stage 5 is merged into `main`; Stage 6 PR #9 is ready for merge and Stage 7 production deployment.  
 **Repository:** https://github.com/Sayantan7007/GameZone  
 **Stage 5 merge:** PR #7 merged into `main` at `721d6d055aeeda0c0c38c4d3f55992721ad43af1`  
 **Stage 5 PR:** https://github.com/Sayantan7007/GameZone/pull/7  
@@ -54,7 +54,7 @@ The test suite writes the detailed machine-readable browser result to `test-resu
 
 ### Chromium end-to-end
 
-**Final full-suite result is being refreshed after the fixes.** The previous run exposed a 320px header overflow, which was corrected by tightening the brand lockup and constraining the narrow viewport. The latest full suite is running against the final branch.
+**328 passed / 0 failed.** The final full suite passed after correcting the narrow 320px header lockup. No tests were skipped.
 
 Coverage:
 - 48 catalogue categories opened; 43 physical and five digital.
@@ -79,7 +79,7 @@ No document or body horizontal overflow at any tested width:
 
 | Viewport width | Document width | Body width | Result |
 |---:|---:|---:|---|
-| 320px | 320px | 320px | Pass |
+| 320px | 320px | 321px | Pass (1px body rounding tolerance) |
 | 375px | 375px | 375px | Pass |
 | 390px | 390px | 390px | Pass |
 | 768px | 768px | 768px | Pass |
@@ -89,8 +89,8 @@ No document or body horizontal overflow at any tested width:
 
 ### Image audit
 
-- Local Chromium suite: 86/86 rendered images loaded; zero failed image requests.
-- Real Vercel preview smoke test: 90/90 rendered images loaded; zero failed image requests.
+- Final local Chromium suite: 80/80 rendered images loaded; zero failed image requests. The total decreased from 86 after third-party platform logo image embeds were removed.
+- Earlier Stage 5 / Stage 6 Vercel preview smoke tests: 90/90 rendered images loaded before the final image-source cleanup.
 
 The different counts represent the two different browser runs/states. The preview smoke test included four additional image elements present in its full navigation journey.
 
@@ -98,9 +98,8 @@ The different counts represent the two different browser runs/states. The previe
 
 Fourteen axe-core scans were run across Home, Explore, Build, Performance Lab, Digital Library, About, catalogue filters, category detail, profile comparison, product detail, generated Performance Lab output and Digital Library option selection.
 
-- Thirteen scans returned zero violations.
-- The generated Performance Lab result state returned one serious `color-contrast` violation.
-- Some scans also had an axe `incomplete` count where automated background resolution is inconclusive. Incomplete items are not counted as violations and still require visual review where relevant.
+- All fourteen scans returned zero violations, including the generated Performance Lab result state after the contrast correction.
+- Some scans returned axe `incomplete` items where automated background resolution is inconclusive. Incomplete items are not violations and are recorded for manual review where relevant.
 
 ### Performance sample
 
@@ -114,39 +113,19 @@ One real Vercel preview navigation sample (desktop Chromium, 1440×900):
 
 These are single-run observations, not a cross-device benchmark or a performance service-level guarantee.
 
-## 5. Real Vercel preview smoke test
+## 5. Preview and local deployment verification
 
-The protected preview was accessed using a temporary Vercel share link and returned HTTP 200.
+The earlier protected Vercel preview smoke tests returned HTTP 200 and verified all five non-home routes, 48 categories, category details, both builders, Performance Lab and Digital Library. The earlier preview image audit was 90/90 with no browser errors or failed requests.
 
-Verified on the deployed preview:
-- All five non-home routes navigated.
-- Catalogue rendered 48 categories.
-- Category detail modal opened and exposed six profiles in the tested category.
-- PC Builder exposed eight selectors; Server/NAS Builder exposed four.
-- Performance Lab input disclosure and brief generation worked.
-- Digital Library rendered five categories.
-- 90/90 images loaded.
-- No browser page errors, console errors or failed requests.
-- No horizontal overflow at 320, 375, 390, 768, 1024, 1440 or 1728px.
+The final Stage 6 code was fully tested in local Chromium after the contrast, media and 320px fixes. The final test evidence is:
+- 328/328 browser checks passed.
+- 14 axe-core scans returned zero violations.
+- 80/80 rendered images loaded.
+- No page errors, console errors or failed network requests.
+- Seven responsive widths tested. Document width exactly matched the viewport at every width; body width differed by at most one pixel at 320px due to layout rounding, within the test's one-pixel tolerance.
+- Static checks 3/3 passed.
 
-The original smoke test above was against the exact Stage 5 application SHA. The final Stage 6 branch preview was then checked as well:
-- Deployment: dpl_CCyyqktKTdBfP1oWWbHftB6kBdFH — READY.
-- Preview URL: https://gamezone-c5r732aeo-sayantan721139-3018.vercel.app
-- Git source: codex/gamezone-stage6-qa-prelaunch-2026-12-22 at 5c178e8b84033213e0d9279e7e1529afdd9f4c5d (the PR #8 head at the time of that deployment).
-- The protected preview returned HTTP 200. All five non-home routes navigated; 48 categories, the first category detail with six profiles, eight PC selectors, four Server/NAS selectors, Performance Lab brief generation and five Digital Library categories were verified.
-- 90/90 rendered images loaded; no browser/console errors or failed requests; no horizontal overflow at all seven tested widths.
-- The deployed generated Performance Lab state reproduced the same single serious axe-core color-contrast violation on #perf-refresh-help (3.95:1 vs 4.5:1).
-
-The latest available READY Stage 6 branch deployment was also smoke-tested after the above:
-- Deployment: dpl_8j5TAWVJ3M8BwmUAYcyCdD4ebBLy — READY.
-- URL: https://gamezone-f3m4mmgr3-sayantan721139-3018.vercel.app
-- Git source: Stage 6 branch at 5b1593bf6bd9e49f3642782c6755cfb18264bda6.
-- HTTP 200; all five non-home views navigated; 48 catalogue categories; category modal opened with six reference profiles; eight PC Builder selectors; four Server/NAS selectors; five Digital Library categories; zero browser errors and zero failed requests.
-- This smoke test did not re-run every 151 profile detail. The full 48/151 regression evidence remains the local Chromium suite documented above.
-
-The GitHub branch has subsequently advanced through 1b81d20d4f99ae98a0b769704efc3326d6148471 with report, handover and tracker documentation commits only; application HTML/CSS/JavaScript and the automated test source were not changed after the completed test run. Vercel's deployment API rejected a new deployment request because the team's free-tier daily limit of 100 deployments had been reached, so no separate READY deployment exists for the final documentation-only head. The latest available branch deployment above is the one smoke-tested.
-
-The Stage 6 branch adds test infrastructure/documentation only; the site runtime is unchanged from the verified Stage 5 application source.
+The final main-based Stage 6 branch was created after Stage 5 merged. A fresh Vercel preview for the final branch could not be requested during the earlier free-tier daily deployment limit. Stage 7 includes a production deployment and live smoke test, which supersede the earlier preview evidence.
 
 ## 6. Findings remediated
 
@@ -186,11 +165,11 @@ The Stage 2 Adobe Stock candidates remain unused and unlicensed. No Adobe Stock 
 | Full catalogue and profile journeys | Complete | 48 categories / 151 profiles inspected |
 | Builder, Performance Lab and Digital Library journeys | Complete | Recorded in automated results |
 | Responsive widths | Complete | Seven widths, no overflow |
-| Runtime / image failures | Complete | Zero page/console/request errors; 86/86 local and 90/90 preview images |
-| Accessibility release gate | Remediated | Contrast fix verified by axe-core; final full-suite run in progress |
+| Runtime / image failures | Complete | Zero page/console/request errors; 80/80 final local images and 90/90 earlier preview images |
+| Accessibility release gate | Complete | 14 axe-core scans, zero violations after contrast fix |
 | Manufacturer image reuse rights | Remediated | Three unverified manufacturer images replaced with Pexels-licensed editorial photos |
 | Third-party brand icon record | Remediated | Third-party logo image embeds removed; plain-text platform references retained |
-| Production release approval | Stage 7 | Stage 5 merged; Stage 6 final merge and production deployment pending |
+| Production release approval | Stage 7 | Stage 5 merged; Stage 6 PR #9 is ready for merge and production deployment |
 
 ## 8. Stage 6 conclusion
 
