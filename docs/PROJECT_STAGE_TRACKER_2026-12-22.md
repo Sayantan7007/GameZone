@@ -1,0 +1,80 @@
+# GameZone — Project Stage Tracker and Closure Record
+
+**Date:** 22 December 2026  
+**Approved product scope:** Discovery and planning platform  
+**Production project:** https://gamezone-gilt-one.vercel.app  
+**Repository:** https://github.com/Sayantan7007/GameZone
+
+This is the current project status record. Where an earlier planning document describes work as pending, this closure record and the latest implementation/QA report supersede it.
+
+## Stage status
+
+| Stage | Final status | Evidence / deliverable |
+|---|---|---|
+| 1 — Discovery audit | Complete | docs/audits/STAGE1_DISCOVERY_AUDIT_2026-12-22.md |
+| 2 — Research and definition | Complete for discovery scope | Media audit, 48-category mapping, Stock candidate register, UX audit and final media decisions |
+| 3 — Design and implementation | Implemented and regression-tested in preview branch | Responsive header, heading spacing, Performance Lab disclosure, image reliability, modal correction and token consolidation |
+| 4 — Technical architecture | Complete for discovery scope | docs/architecture/STAGE4_FINAL_DISCOVERY_ARCHITECTURE_2026-12-22.md |
+
+## Stage 2 — Research and definition
+
+### Completed evidence
+- 48 category entries audited: 43 physical and five digital.
+- Nine local PC-component WebP files verified.
+- The first pass found 36 failed external image mappings and only three responding external mappings in the original category media set.
+- Adobe Stock candidate register: 54 records in total — nine local asset records, 41 Stock candidate records and four unresolved digital-category searches.
+- All 41 Stock candidates received preview-level decisions: 23 shortlisted, nine conditional and nine rejected.
+- Adobe Stock candidates were not licensed or downloaded. Their preview decisions remain research evidence only.
+- Five Digital Library categories use the site's original local SVG/pictogram artwork. No generic card mockup or platform artwork is used to imply a real offer.
+- Final production category media: 40 physical-category photographs load successfully; three physical categories use deliberate, category-specific pending-media treatments: Capture Cards, NAS, and UPS & Power Backup.
+- The media source register retains creator, source page, direct image URL, usage terms and verification status for Pexels assets.
+- Stage 2 UX findings were carried into Stage 3: mobile header overflow, Performance Lab progressive disclosure, category media reliability and CSS token conflicts.
+
+### Final decision
+The three categories without a suitable cleared image are not filled with unrelated photography. Their deliberate pictogram/pending-media treatment is the correct discovery-platform fallback until a category-accurate source is available. Stage 2 is closed; no customer-facing image is knowingly left as a broken Adobe short URL.
+
+## Stage 3 — Design and implementation
+
+### Implemented
+- Fixed narrow-screen header overflow and verified 320, 375, 390, 768, 1024, 1440 and 1728px widths.
+- Corrected forced heading line-break spacing.
+- Added accessible progressive disclosure to Performance Lab while retaining the four input dimensions and original brief-generation behaviour.
+- Replaced failed category image mappings with verified Pexels imagery and retained nine local PC component WebP files.
+- Removed broken Digital Library external image requests and used the original five category pictograms.
+- Corrected category-modal event handling so product detail cards and Back navigation work.
+- Consolidated competing light-theme root token declarations while preserving the final computed appearance; dark theme overrides remain.
+- Replaced all remaining Adobe short URLs in the page source with verified Pexels media or deliberate category fallbacks.
+- Removed stale per-profile Adobe image references. Product option cards/details use the verified category image or the approved pending-media/pictogram treatment.
+- Replaced empty NAS and UPS builder image URLs with designed pending-media treatments.
+
+### Final local Chromium regression
+- All five non-home views navigated.
+- 48 category cards rendered.
+- Product detail opened and returned correctly for all 48 categories.
+- PC Builder exposed eight slots and accepted a component selection.
+- Server/NAS Builder exposed four slots and accepted a server selection.
+- Performance Lab generated its target brief and displayed follow-up actions.
+- Digital Library exposed five category cards; option selection worked.
+- Theme changed and persisted after reload.
+- No duplicate IDs.
+- No browser page errors.
+- No failed image requests after all images were forced to load: 74 of 74 loaded.
+- No empty alt attributes on category, department, destination or product-card imagery. Eight empty-alt images belong to hidden decorative builder-preview artwork.
+- No document-level horizontal overflow at all seven tested viewport widths.
+
+The test was run locally against the final branch source. The Vercel preview is protected by SSO, so the final public preview/production deployment still needs deployment-state verification after the branch is promoted.
+
+### Brand decision
+The existing approved GameZone circular mark and light/dark wordmarks remain the production identity. The Harbour logo concepts are archived exploration, not a selected rebrand. The final brand/interface rules are in docs/brand/FINAL_BRAND_AND_INTERFACE_SYSTEM_2026-12-22.md.
+
+## Stage 4 — Final architecture
+
+Approved architecture is static HTML/CSS/vanilla JavaScript on Vercel, connected to GitHub, with no backend or database. The product remains a discovery and planning experience. Checkout, payments, user accounts, live inventory, current prices, fulfilment and guaranteed benchmark claims are explicitly out of scope.
+
+The final architecture specifies the information architecture, data boundaries, state contracts, privacy/security rules, maintainability direction and release gates.
+
+## Release status and next gate
+
+The work is prepared on the Stage 3 branch and is not production until the final PR is merged and the resulting Vercel deployment is verified. Production must not be reported as updated before the production alias returns HTTP 200 and the deployment is confirmed READY.
+
+After deployment, verify the public URL, core navigation and responsive layout once more. Any new feature outside the discovery scope requires a separate scope and architecture decision.
