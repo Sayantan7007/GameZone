@@ -49,16 +49,49 @@ Additional checks:
 ## Stage 3 media reliability pass
 
 ### Changes
-- Replaced 18 failed category-image mappings with direct Pexels CDN photographs after verifying each URL returned HTTP 200 and an image/jpeg content type.
+- Replaced 29 failed category-image mappings with direct Pexels CDN photographs after verifying each URL returned HTTP 200 and an image/jpeg content type. Two previously working Pexels photographs were retained.
 - Kept the verified local PC case WebP asset rather than replacing it with stock imagery.
 - Retained the three previously working Pexels mappings for keyboards, mice and monitors where appropriate; the monitor mapping now uses the selected category-specific photo.
 - Removed the five broken Digital Library stock-image requests. The five cards now use the original category-specific SVG pictograms already authored in the site, avoiding invented publisher or platform artwork.
 - Added `docs/research/STAGE3_PEXELS_MEDIA_ASSET_REGISTER_2026-12-22.csv` with photo IDs, creators, source pages, direct image URLs, alt text and verification status.
 
 ### Remaining physical-category image gaps
-The following 14 physical categories still need a verified, category-accurate photo before their Adobe short-link sources can be replaced: Racing & Flight Controls; Action & Pocket Cameras; Stream Deck & Control Surfaces; Capture Cards; Audio Interfaces; NAS; Networking; UPS & Power Backup; Docking Stations; Drawing Tablets; Memory Cards & Flash; Studio Accessories; Cables & Adapters; Rack & KVM Accessories.
+The following three physical categories still need a verified, category-accurate photo: Capture Cards; NAS; UPS & Power Backup. Their broken Adobe short-link requests have been removed from the customer-facing catalogue. Each now displays a designed category-specific pending-media placeholder rather than a broken image icon.
 
-No unrelated image is reused to fill those gaps. The remaining candidates stay explicitly unresolved until a suitable free/cleared source is found and checked.
+No unrelated image is reused to fill those gaps. The remaining categories stay explicitly unresolved until a suitable free/cleared source is found and checked.
 
 ### Image source policy
 Pexels image pages identify the creator and state that the photographs are free to use under the Pexels License. Source and creator metadata is retained in the asset register; no source credit text is shown on customer-facing cards. This does not imply manufacturer endorsement or platform affiliation.
+
+## Final Stage 3 regression results — media pass
+
+**Local Chromium / Playwright verification against commit `f378fdae4154cce6a270e81a8332b6b82c202b00`:**
+
+| Check | Result |
+|---|---|
+| Catalogue cards | 48 |
+| Physical-category photographs | 40 loaded successfully |
+| Pending physical-category assets | 3 designed placeholders |
+| Digital Store catalogue cards | 5 original SVG pictograms |
+| Digital Library cards | 5 original SVG pictograms; no external category images |
+| Category image alt text | 0 empty alt attributes |
+| Failed image/network requests | 0 |
+| Browser page errors | 0 |
+| Main views | All five non-home routes navigated |
+| PC builder | 8 slots; CPU selection returned SELECTED |
+| Server/NAS builder | 4 slots; server selection returned SELECTED |
+| Performance Lab | Generated the existing 1440P / 144HZ target brief |
+| Theme persistence | Dark mode remained selected after reload |
+| Responsive widths | 320, 375, 390, 768, 1024 and 1440px; no document-level horizontal overflow |
+
+### Additional functional correction
+The category modal's broad `[data-category-name]` click selector intercepted clicks on product cards inside the modal. It is now scoped to `.category-card[data-category-name]`, allowing product-detail open/back actions to work. Digital product details use the original category glyph instead of an unrelated PC-case image.
+
+### Current media totals
+- 29 new Pexels assets are registered with photo IDs, creator names, source pages, direct CDN URLs and alt text.
+- 2 previously working Pexels images remain in use.
+- 9 local PC-component WebP assets remain in use.
+- 3 categories use explicit pending-media placeholders.
+- 5 digital categories use original category-specific SVG pictograms in both catalogue and Digital Library views.
+
+The Pexels photographs are currently loaded from the Pexels CDN, not vendored as local files. The asset register records the exact source and creator. A CDN outage or hotlink policy change could still affect availability; local vendoring is a separate follow-up if the project needs to eliminate that external dependency.
