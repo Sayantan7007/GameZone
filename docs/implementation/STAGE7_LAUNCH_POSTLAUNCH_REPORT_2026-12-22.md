@@ -62,7 +62,7 @@ The production domain and the unique deployment URL both returned the updated ap
 
 ## 6. Stage 7 status
 
-<badge color="success">Production live and verified</badge>
+**Production live and verified.**
 
 Stage 7 is complete. PR #7 and PR #9 are merged, the final application is deployed to Vercel production, and the live domain passed the production smoke test. The initial direct deployment API rate limit did not prevent the Git-integrated production deployment from completing.
 
