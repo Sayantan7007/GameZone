@@ -105,6 +105,19 @@ try {
     await page.locator('.category-card').nth(ci).click();
     const modal = page.locator('#category-modal');
     await modal.waitFor({ state:'visible' });
+    if (ci === 0) {
+      const focusables = await modal.locator('.category-modal-dialog').evaluate(dialog => [...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el => el.offsetWidth || el.offsetHeight || el === document.activeElement).length);
+      await modal.locator('.category-modal-dialog').evaluate(dialog => {
+        const items = [...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el => el.offsetWidth || el.offsetHeight);
+        items[0]?.focus();
+      });
+      const firstFocused = await page.evaluate(() => document.activeElement?.id === 'category-modal-close');
+      await page.keyboard.press('Shift+Tab');
+      const shiftWraps = await modal.locator('[data-profile-compare]').last().evaluate(el => el === document.activeElement);
+      await page.keyboard.press('Tab');
+      const tabWraps = await page.evaluate(() => document.activeElement?.id === 'category-modal-close');
+      check('Modal keyboard focus wraps first/last in both directions', focusables > 1 && firstFocused && shiftWraps && tabWraps, `${focusables} focusable controls`);
+    }
     const heading = await modal.locator('#category-modal-title').innerText();
     const guide = await count(modal.locator('.category-comparison-guide'));
     if (ci === 0) await scanAxe('Category detail');
@@ -208,7 +221,11 @@ try {
   check('Digital option panel opens with four tested options', await count(page.locator('#digital-options-panel [data-digital-option]')) === 4);
   await scanAxe('Digital Library options');
   await page.locator('#digital-options-panel [data-digital-option]').first().click();
-  check('Digital option selection is keyboard/pointer actionable', await page.locator('#digital-options-panel [data-digital-option][aria-pressed="true"]').count() === 1 || (await page.locator('#digital-selection-note').innerText()).toLowerCase().includes('selected'));
+  check('Digital option selection works by pointer', await page.locator('#digital-options-panel [data-digital-option][aria-pressed="true"]').count() === 1 || (await page.locator('#digital-selection-note').innerText()).toLowerCase().includes('selected'));
+  const keyboardOption = page.locator('#digital-options-panel [data-digital-option]').nth(1);
+  await keyboardOption.focus();
+  await page.keyboard.press('Enter');
+  check('Digital option selection works by keyboard', await keyboardOption.getAttribute('aria-pressed') === 'true');
   await scanAxe('Digital Library');
 
   const theme = page.locator('#theme-toggle');
