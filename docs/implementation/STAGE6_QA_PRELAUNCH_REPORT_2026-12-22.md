@@ -153,27 +153,35 @@ The Stage 6 branch adds test infrastructure/documentation only; the site runtime
 
 ### GZ-QA-002 — Elgato Capture Cards embedded product image
 
-The Stage 4 media register identifies an Elgato Game Capture 4K X manufacturer image embedded in `index.html`, with reuse terms not independently confirmed. Corsair's published website terms state that site content (including photographs and graphics) is protected and that reproduction/display or other exploitation requires prior written consent unless expressly permitted. The existing register does not contain a licence or permission for this specific embedded image.
+The Stage 4 media register identifies an Elgato Game Capture 4K X manufacturer image embedded in `index.html`, with reuse terms not independently confirmed. Corsair's published terms of use say that content includes photographs/graphics and that reproduction, display or other exploitation requires prior written consent unless expressly permitted. This is a relevant rights signal for an Elgato-origin asset, but the repository does not contain asset-specific permission or a licence for this exact embedded file.
 
-**Required:** Obtain written permission or evidence of a suitable licence from the actual rights holder, or replace it with an approved asset during the post-stage media-rights cleanup.
+Official terms reviewed on 22 December 2026: https://www.corsair.com/us/en/s/terms-of-use
+
+**Required:** Confirm the actual asset owner and obtain written permission or evidence of a suitable licence, or replace the image with a cleared asset during the post-stage media-rights cleanup.
 
 ### GZ-QA-003 — QNAP / Sahjanand NAS embedded product image
 
-The Stage 4 media register identifies the embedded NAS image as QNAP / Sahjanand and records that reuse terms were not independently confirmed. The source URL points to Sahjanand; the repository does not establish who owns the photograph or what licence was granted. QNAP's website terms reserve rights over its pictures/multimedia and require a prior licence or written agreement to republish its content commercially.
+The Stage 4 media register identifies the embedded NAS image as QNAP / Sahjanand and records that reuse terms were not independently confirmed. Its recorded source URL points to Sahjanand, not a QNAP asset page; the repository does not establish who took or owns the photograph or what licence Sahjanand granted. QNAP's own website terms say that QNAP-origin images and other multimedia require a prior licence or written agreement for commercial republication. Those terms do **not** establish the rights in the Sahjanand-hosted image; the image's own origin and licence still need confirmation.
 
-**Required:** Confirm the source image's actual copyright owner and written reuse permission, or replace it with an approved asset during the post-stage media-rights cleanup.
+Official QNAP terms reviewed on 22 December 2026: https://www.qnap.com/en-in/legal/qnap-website-terms-of-use
+
+**Required:** Confirm the photograph's actual copyright owner and obtain written reuse permission or evidence of a suitable licence, or replace it with an approved asset during the post-stage media-rights cleanup.
 
 ### GZ-QA-004 — Dell UPS embedded product image
 
-The Stage 4 media register identifies a Dell UPS product image embedded in `index.html` and records reuse terms as unconfirmed. Dell India's published copyright terms state that site materials cannot be reproduced/displayed without prior written permission, with the stated general permission limited to personal, non-commercial use.
+The Stage 4 media register identifies a Dell UPS product image embedded in `index.html` and records reuse terms as unconfirmed. Dell India's site copyright terms say site images are copyrighted, that republication/display generally needs prior written permission, and that the general permission to display/copy is limited to personal, non-commercial use. The recorded image URL is a Dell Malaysia product page, so the India terms page is a rights signal rather than proof of the exact terms or licence for this individual file. No image-specific commercial reuse permission is in the repository.
 
-**Required:** Obtain written permission / an applicable content licence for this specific image, or replace it with an approved asset during the post-stage media-rights cleanup.
+Official Dell India copyright page reviewed on 22 December 2026: https://www.dell.com/en-in/legal/lp/site-terms-of-use-copyright
+
+**Required:** Confirm the actual asset owner and obtain written permission or evidence of a suitable licence, or replace it with an approved asset during the post-stage media-rights cleanup.
 
 ### GZ-QA-005 — Brand icon usage record
 
-The Stage 4 register lists Steam, Epic Games, PlayStation and Ubisoft icons from Simple Icons, plus Xbox and Nintendo SVGs from Wikimedia Commons. The Simple Icons project is CC0 as a repository, but its disclaimer explicitly says that individual icon licences can differ and should be checked. The Commons licensing guidance explains that simple-text/geometric logos may be below the copyright threshold, while trademark rights may still apply.
+The Stage 4 register lists Steam, Epic Games, PlayStation and Ubisoft icons from Simple Icons, plus Xbox and Nintendo SVGs from Wikimedia Commons. The Simple Icons project disclaimer says the repository is CC0 but explicitly warns that this does not mean every icon is CC0; the individual icon licence and brand guidance must be checked. Wikimedia Commons also notes that the copyright status of simple logos does not eliminate trademark considerations.
 
-**Required:** Keep the brand marks clearly informational, do not imply endorsement or affiliation, and record/check each individual icon's current licence and applicable brand guidance before final launch sign-off.
+Official records reviewed on 22 December 2026: https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md?plain=1 and https://commons.wikimedia.org/wiki/Commons:Licensing
+
+**Required:** Keep brand marks clearly informational, do not imply endorsement or affiliation, and record/check each individual icon's current licence and applicable brand guidance before final launch sign-off.
 
 ### Adobe Stock candidates
 
