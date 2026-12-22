@@ -110,10 +110,19 @@ PR #6 is merged into main. Production commit: b3e3a1bde34fd561846d4c06a1fdd2790c
 Production Chromium regression passed: 48/48 category details, 90/90 rendered images, all six platform logos, builder selection/reset and manual target/budget flows, Performance Lab handoff, both themes, no browser errors, and no horizontal overflow at 320–1728px. Stage 4 is complete with these screenshot-driven refinements included. Stage 5 has not started.
 
 
-## Stage 5 — Catalogue intelligence (in progress)
+## Stage 5 — Catalogue intelligence (complete checkpoint)
 
-Stage 5 has started on the separate branch `codex/gamezone-stage5-catalogue-2026-12-22`. The first implementation slice adds physical/digital filters, A–Z/Z–A sorting, clear-all behaviour, structured category comparison checklists, side-by-side comparison of up to three reference profiles, explicit reference-profile disclaimers, live PC compatibility explanations for CPU/motherboard platform, motherboard/RAM type and motherboard/case form factor, plus Server/NAS planning checks for ECC, storage/backup, networking and UPS sizing.
+Stage 5 implementation is complete on the separate development branch `codex/gamezone-stage5-catalogue-2026-12-22`. PR #7 is the review/release vehicle: https://github.com/Sayantan7007/GameZone/pull/7. It remains unmerged and production is unchanged until the user explicitly approves a release.
 
-Local Chromium regression passed: 48 categories; 43 physical and five digital; all 48 category detail views and comparison checklists; 151 reference profiles; 151 profile-detail views; 86/86 rendered images; zero failed requests or browser errors; no overflow across seven viewport widths. Compatibility mismatch and recovery scenarios were exercised. The new controls also passed keyboard operation checks at mobile width.
+Delivered: physical/digital catalogue filters; A–Z/Z–A sorting and clear-all; 48 category comparison checklists; reference-profile disclaimers; comparison of up to three profiles; profile-level verification criteria for all 151 profiles; sourced manufacturer specifications for six monitor models; removal of 123 unused third-party profile image fields; PC Builder compatibility explanations; Server/NAS planning guidance; and accessibility fixes for modal semantics, focus handling, digital-category controls, semantic groups, heading hierarchy and text contrast.
 
-Remaining Stage 5 work includes a completeness audit of profile records, verified model-neutral specification expansion, a full accessibility review and final release regression. No production change has been made for Stage 5.
+Final local Chromium/Playwright regression: 48 categories (43 physical, five digital); 151 profiles and 151 profile detail views; 151 verification checklists; six official monitor-source links; all comparison and compatibility flows passed; 86/86 rendered images loaded; zero failed image requests or browser errors; no horizontal overflow at 320, 375, 390, 768, 1024, 1440 and 1728px. Performance Lab, Digital Library, theme persistence and all five non-home routes passed.
+
+axe-core 4.10.3 stable scan covered ten interface states and returned zero WCAG 2.1 A/AA or best-practice violations. A few contrast checks remain marked incomplete where pseudo-element backgrounds or decorative overlapping image layers prevent automated background calculation; they are not reported violations.
+
+Detailed records:
+- Completion report: `docs/implementation/STAGE5_COMPLETION_REPORT_2026-12-22.md`
+- Checkpoint handover and new-chat prompt: `docs/handovers/GAMEZONE_STAGE5_CHECKPOINT_HANDOVER_2026-12-22.md`
+- Initial implementation notes: `docs/implementation/STAGE5_CATALOGUE_INTELLIGENCE_SLICE_1_2026-12-22.md`
+
+Stages 1–4 remain complete and live in production. Stage 5 is complete in the development branch but has not been merged/deployed. Next: user review/approval of PR #7; then define Stage 6 scope without assuming unapproved features. The user has deferred general remaining bug/issue cleanup until the planned stages are complete; preserve that as a post-stage bug-sweep item unless an issue blocks the current stage.
