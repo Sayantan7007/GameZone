@@ -17,8 +17,8 @@
 
 ## Images and brand marks
 
-- Replaced the pending Capture Cards, NAS and UPS & Power Backup media with local, category-specific reference images.
-- Added local platform marks for Steam, Epic Games, PlayStation, Xbox, Nintendo and Ubisoft. Removed the empty CSS-generated logo squares.
+- Replaced the pending Capture Cards, NAS and UPS & Power Backup media with embedded, category-specific reference images.
+- Added platform marks for Steam, Epic Games, PlayStation, Xbox, Nintendo and Ubisoft. Removed the empty CSS-generated logo squares.
 - Increased Digital Library glyph contrast and removed the pale-on-white icon appearance.
 - Added a real graphics-card image to the initial Performance Lab preview instead of an empty placeholder.
 - All new media is recorded in docs/research/STAGE4_MEDIA_ASSET_REGISTER_2026-12-22.csv. The three manufacturer/trading-partner product images have source pages recorded, but their reuse terms were not independently confirmed; they are marked as product reference imagery rather than cleared stock photography.
