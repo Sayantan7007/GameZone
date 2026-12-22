@@ -19,6 +19,7 @@
 - Clarifies that exact specifications depend on the exact model and must be checked with its manufacturer.
 - Renamed the options section to **Reference option profiles** and clarified that these are illustrative product types, not exact listings, stock or live offers.
 - No prices, SKUs, benchmark numbers, availability or unverified model claims were added.
+- Removed 123 unused per-profile third-party image fields, including the remaining Adobe short URLs and stale external image references. Profile details continue to use the category's shared verified media, avoiding redundant and unused remote image URLs.
 
 ### PC Builder compatibility
 - Added an accessible live compatibility status below the PC component selectors.
