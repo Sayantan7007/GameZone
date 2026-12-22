@@ -95,3 +95,13 @@ The category modal's broad `[data-category-name]` click selector intercepted cli
 - 5 digital categories use original category-specific SVG pictograms in both catalogue and Digital Library views.
 
 The Pexels photographs are currently loaded from the Pexels CDN, not vendored as local files. The asset register records the exact source and creator. A CDN outage or hotlink policy change could still affect availability; local vendoring is a separate follow-up if the project needs to eliminate that external dependency.
+
+## Stage 3 design-token consolidation
+
+- Consolidated four competing `:root` blocks into one canonical light-theme token definition.
+- The canonical values were taken from the site's previously computed final cascade, not from the first or oldest declaration.
+- Preserved the existing dark-theme override block and all component-specific styling.
+- Before/after browser reads of the 34 key custom properties matched exactly, including surface colours, typography stacks, spacing width, radii and shadows.
+- The full Stage 3 Chromium regression suite was rerun after consolidation with the same results: 40 images loaded, 3 pending-media placeholders, 5 digital pictograms, 0 failed image requests, 0 empty category-image alt attributes, 0 page errors, all five routes, builder selection, Performance Lab generation, theme persistence and no horizontal overflow at the six tested viewport widths.
+
+This is a token-source cleanup, not a visual redesign. The existing final light and dark appearance is retained.
