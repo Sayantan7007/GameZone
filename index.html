@@ -1749,7 +1749,7 @@ function productProfilesFor(item) {
   if (item.name === 'Digital Games & Editions') return [
     {tier:'FULL GAME EDITION',title:'Full game digital edition',detail:'Explore full digital game editions and the content included with each supported platform.',footLeft:'Digital edition',footRight:'Title / platform to verify'},
     {tier:'EXPANSION / DLC',title:'Expansion and add-on content',detail:'A category for additional game content and expansions. Check the base-game requirement, supported platform, edition compatibility and included content.',footLeft:'Additional content',footRight:'Base game / platform to verify'},
-    {tier:'INDIE DIGITAL EDITION',title:'Independent game edition',detail:'Discover independent games from smaller studios for supported PC platforms.',footLeft:'Digital title',footRight:'Store / OS to verify'}
+    {tier:'INDIE DIGITAL EDITION',title:'Independent game edition',detail:'An independent game edition represents a digitally delivered title from a smaller studio. Before purchase, confirm the exact game and edition, supported operating system, storefront or launcher, DRM/account requirements, region restrictions, language, included DLC and whether the base game is required.',footLeft:'Digital title',footRight:'Store / OS to verify'}
   ];
   if (item.name === 'Game Currency & Top-Ups') return [
     {tier:'VIRTUAL CURRENCY',title:'Digital token bundle',detail:'Digital currency packs add in-game credits or tokens to a supported game account.',footLeft:'Top-up category',footRight:'Game / quantity to verify'},
@@ -1767,7 +1767,7 @@ function productProfilesFor(item) {
     {tier:'VOUCHER COLLECTION',title:'Digital voucher card set',detail:'Digital vouchers come in different formats for games, subscriptions and wallet top-ups.',footLeft:'Voucher format',footRight:'Issuer / terms to verify'}
   ];
   if (item.name === 'GameZone Bundles') return [
-    {tier:'GAMING ESSENTIALS',title:'Gaming essentials bundle',detail:'A coordinated set of core gaming accessories for a clean, ready-to-use setup.',footLeft:'Bundle direction',footRight:'Contents / compatibility to verify'},
+    {tier:'GAMING ESSENTIALS',title:'Gaming essentials bundle',detail:'A gaming-focused bundle concept that groups complementary accessories into one planned setup. The final bundle must identify every included item, exact model or product class, platform compatibility, required cables or software, warranty coverage and whether any items are optional or sold separately.',footLeft:'Bundle direction',footRight:'Contents / compatibility to verify'},
     {tier:'CREATOR STARTER',title:'Creator starter bundle',detail:'A creator-oriented kit concept combining capture and lighting essentials. Verify host connections, software support and the final component list.',footLeft:'Creator kit',footRight:'Connections / contents to verify'},
     {tier:'WORKSTATION UPGRADE',title:'Workstation upgrade bundle',detail:'A storage and connectivity upgrade concept. Confirm host ports, supported storage interfaces, memory compatibility and the included components.',footLeft:'Upgrade kit',footRight:'Platform / fit to verify'}
   ];
@@ -1775,26 +1775,30 @@ function productProfilesFor(item) {
     {
       tier: 'Value tier',
       title: 'Compact mATX / DDR5',
-      detail: 'Space-efficient platform with the essentials for a balanced build.',
-
+      detail: 'A compact micro-ATX board concept for a space-conscious desktop. Check the exact CPU socket and chipset, DDR5 memory support, M.2 and SATA storage slots, rear I/O, expansion clearance and case fit before selecting a model.',
+      footLeft: 'Micro-ATX layout',
+      footRight: 'Socket / chipset / memory to verify'
     },
     {
       tier: 'Balanced tier',
       title: 'ATX / DDR5 gaming board',
-      detail: 'A full-size ATX platform with more room for expansion cards, storage and additional connectivity.',
-
+      detail: 'A full-size ATX platform concept for a gaming desktop with room for graphics, storage and connectivity expansion. Compare CPU socket, chipset, memory generation and capacity, PCIe slot layout, M.2 count, networking and rear I/O.',
+      footLeft: 'ATX layout',
+      footRight: 'Expansion / I/O to verify'
     },
     {
       tier: 'Performance tier',
       title: 'High-I/O ATX platform',
-      detail: 'More connectivity and expansion headroom for demanding builds.',
-
+      detail: 'An ATX platform concept for builds that need more expansion and high-speed connectivity. Check lane sharing, PCIe generation and slot wiring, M.2 configuration, USB and network controllers, VRM cooling and firmware support for the exact processor.',
+      footLeft: 'High-expansion ATX',
+      footRight: 'Lane sharing / I/O / VRM to verify'
     },
     {
       tier: 'Creator tier',
       title: 'Workstation-oriented board',
-      detail: 'Prioritises memory capacity, storage lanes and reliable connectivity.',
-
+      detail: 'A workstation motherboard concept focused on memory capacity, storage connectivity and stable peripheral support. Verify CPU support, ECC capability and memory type, PCIe slot wiring, storage lanes, network options, remote-management needs and operating-system support.',
+      footLeft: 'Workstation platform',
+      footRight: 'ECC / storage / expansion to verify'
     }
   ];
   return [
@@ -1893,6 +1897,17 @@ function cleanProductFeature(value) {
     .replace(/\s*\/\s*/g,' and ')
     .trim();
 }
+function productSpecsSourceFor(profile) {
+  const sources = {
+    'ASUS VA24EHF': {label:'ASUS official technical specifications',url:'https://www.asus.com/in/displays-desktops/monitors/eye-care/va24ehf/techspec/'},
+    'ASUS TUF Gaming VG27AQ3A': {label:'ASUS official technical specifications',url:'https://www.asus.com/in/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg27aq3a/techspec/'},
+    'LG UltraGear 34GP63A-B': {label:'LG India official product specifications',url:'https://www.lg.com/in/monitors/gaming/34gp63a-b/'},
+    'ASUS ProArt Display PA279CRV': {label:'ASUS official technical specifications',url:'https://www.asus.com/in/displays-desktops/monitors/proart/proart-display-pa279crv/techspec/'},
+    'Samsung ViewFinity S7 S70H': {label:'Samsung India official product specifications',url:'https://www.samsung.com/in/monitors/high-resolution/viewfinity-s7-s70h-32-inch-4k-uhd-hdr10-ls32h700eawxxl/'},
+    'Samsung Odyssey OLED G9 G95SC': {label:'Samsung official G95SC launch specifications',url:'https://news.samsung.com/in/samsung-introduces-a-new-era-of-gaming-with-the-launch-of-odyssey-oled-g9-gaming-monitors'}
+  };
+  return sources[profile.title] || null;
+}
 function productDetailFactsFor(item, profile) {
   if (Array.isArray(profile.specs) && profile.specs.length) {
     return profile.specs.map(fact => ({...fact,meaning:productAttributeMeaning(fact.label)}));
@@ -1905,13 +1920,20 @@ function productDetailFactsFor(item, profile) {
     facts.push({label:'Product type',value:item.name});
     facts.push({label:'Option',value:profile.title});
   }
-  return facts.map(fact => ({...fact,meaning:fact.meaning || productAttributeMeaning(fact.label)}));
+  return facts.map(fact => {
+    let meaning=fact.meaning || productAttributeMeaning(fact.label);
+    if(item.type==='digital' && fact.label==='Format') meaning='This identifies the digital entitlement or delivery type. Confirm storefront, platform, account region and redemption requirements.';
+    if(item.type==='digital' && fact.label==='Key feature') meaning='This highlights the edition, validity, platform or redemption detail that must be confirmed with the provider.';
+    if(item.name==='GameZone Bundles' && fact.label==='Format') meaning='This identifies the intended bundle use. Check the complete itemised contents and exact models before treating it as an offer.';
+    return {...fact,meaning};
+  });
 }
 function productDetailMarkup(item, profile) {
   const brands = Array.isArray(item.brands) ? item.brands : String(item.brands || '').split(/[,;|]/);
   const brandNames = brands.map(x => String(x).trim()).filter(Boolean).slice(0,8);
   const facts = productDetailFactsFor(item, profile);
   const isTechnicalProduct = Array.isArray(profile.specs) && profile.specs.length;
+  const specSource = productSpecsSourceFor(profile);
   const summary = productCardSummary(profile);
   const media = item.type === 'digital' || MEDIA_PENDING_CATEGORIES.has(item.name) ? null : (CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs']);
   const image = item.type === 'digital'
@@ -1929,6 +1951,7 @@ function productDetailMarkup(item, profile) {
         <p class="product-detail-summary">${escapeHTML(summary)}</p>
         <h4>${isTechnicalProduct ? 'Typical specifications' : 'At a glance'}</h4>
         <div class="product-detail-facts">${facts.map(fact => `<div class="product-detail-fact"><span>${escapeHTML(fact.label)}</span><strong>${escapeHTML(fact.value)}</strong>${fact.meaning ? `<p>${escapeHTML(fact.meaning)}</p>` : ''}</div>`).join('')}</div>
+        ${specSource ? `<p class="product-spec-source">Specifications checked against <a href="${escapeHTML(specSource.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(specSource.label)}</a>. Regional variants and revisions can differ; confirm the exact model code before purchase.</p>` : ''}
         ${brandNames.length ? `<div class="product-detail-brands"><h4>Popular brands</h4><div>${brandNames.map(name => `<span>${escapeHTML(name)}</span>`).join('')}</div></div>` : ''}
       </div>
     </div>
