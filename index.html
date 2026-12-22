@@ -1022,12 +1022,12 @@ const DIGITAL_OPTION_PROFILES = {
 const BRAND_LABELS = {steam:"Steam",epicgames:"Epic Games",playstation:"PlayStation",xbox:"Xbox",nintendo:"Nintendo",ubisoft:"Ubisoft","publisher-issued":"Publisher / game issuer",gamezone:"GameZone"};
 const BRAND_ICON_URLS = {
   gamezone:"assets/gamezone-approved-circular.svg",
-  steam:"assets/platform-logos/steam.svg",
-  epicgames:"assets/platform-logos/epicgames.svg",
-  playstation:"assets/platform-logos/playstation.svg",
-  xbox:"assets/platform-logos/xbox.svg",
-  nintendo:"assets/platform-logos/nintendo.svg",
-  ubisoft:"assets/platform-logos/ubisoft.svg"
+  steam:"https://cdn.simpleicons.org/steam/FFFFFF",
+  epicgames:"https://cdn.simpleicons.org/epicgames/FFFFFF",
+  playstation:"https://cdn.simpleicons.org/playstation/FFFFFF",
+  xbox:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Xbox_Logo.svg",
+  nintendo:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Nintendo_logo.svg",
+  ubisoft:"https://cdn.simpleicons.org/ubisoft/FFFFFF"
 };
 function imageMarkup(media, className, loading="lazy") {
   if (!media) return `<span class="${className} media-fallback" aria-label="Image unavailable"></span>`;
@@ -4465,7 +4465,7 @@ html[data-theme="dark"] .builder-visualizer-count{color:#EAF2FC!important;}
 .builder-settings-grid input:focus,.performance-fields input:focus{outline:2px solid #246BFD;outline-offset:2px;border-color:#246BFD;}
 html[data-theme="dark"] .builder-settings-grid input,html[data-theme="dark"] .performance-fields input{border-color:#405671;background:#101D2F;color:#F1F6FC;}
 .field-hint{display:block;margin-top:5px;color:#71819A;font-size:9px;line-height:1.45;}html[data-theme="dark"] .field-hint{color:#A8B9CE;}
-.category-card-media img[src*="/assets/category-images/"],.category-detail-media img[src*="/assets/category-images/"],.builder-slot-media img[src*="/assets/category-images/"]{object-fit:contain!important;padding:12px!important;background:transparent!important;}
+.category-card-media img[src^="data:image/webp;base64,"],.category-detail-media img[src*="/assets/category-images/"],.builder-slot-media img[src*="/assets/category-images/"]{object-fit:contain!important;padding:12px!important;background:transparent!important;}
 .builder-slot-media{background:#172A43!important;}html[data-theme="cotton"] .builder-slot-media{background:#EAF0F7!important;}html[data-theme="dark"] .builder-slot-media{background:#172A43!important;}
 .digital-cat-visual{background:#EDF2F8!important;border:1px solid #D8E2EF!important;}
 .digital-cat-visual .digital-glyph-wrap{width:68px!important;height:68px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#1D5798!important;}
