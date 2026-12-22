@@ -2840,7 +2840,7 @@ const dept = event.target.closest('[data-department]');
 if (dept) { setDepartment(dept.dataset.department); return; }
 const filter = event.target.closest('[data-filter-department]');
 if (filter) { currentDepartment = filter.dataset.filterDepartment; selectedCategory = null; renderCatalogue(); return; }
-const category = event.target.closest('[data-category-name]');
+const category = event.target.closest('.category-card[data-category-name]');
 if (category) {
 const item = categories.find(entry => entry.name === category.dataset.categoryName) || null;
 if (!item) return;
