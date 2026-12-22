@@ -54,7 +54,7 @@ try {
     check(`axe-core scan: ${label}`, scan.violations.length === 0, `${scan.violations.length} violations; ${scan.incomplete} incomplete`);
   }
   async function go(route) {
-    await page.locator(`#site-header .desktop-nav [data-route="${route}"]`).click();
+    await page.locator(route === "home" ? "#site-header .brand[data-route=\"home\"]" : `#site-header .desktop-nav [data-route="${route}"]`).click();
     await page.locator(`#view-${route}`).waitFor({ state:'visible' });
   }
   async function duplicateIds(label) {
