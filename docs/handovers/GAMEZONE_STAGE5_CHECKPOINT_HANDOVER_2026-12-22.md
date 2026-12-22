@@ -18,8 +18,8 @@ GameZone is a technology discovery and planning website for gaming, creator and 
 - Production alias: `https://gamezone-gilt-one.vercel.app`
 - Stage 5 branch: `codex/gamezone-stage5-catalogue-2026-12-22`
 - Stage 5 pull request: https://github.com/Sayantan7007/GameZone/pull/7 — OPEN, READY FOR REVIEW, mergeable; not merged.
-- Latest Stage 5 branch head at handover: `0b4af001e4291bf2992795395efe485eaf60f46f`.
-- Latest preview deployment: `dpl_FywVmdLKDU1XbXgGbSFKZvw8AnKV` — READY, from that exact Stage 5 head. Preview host: `https://gamezone-70f57ph26-sayantan721139-3018.vercel.app`. It is protected by Vercel authentication; a temporary share link may be generated when needed.
+- The latest PR head SHA is the source of truth. Fetch PR #7 before resuming; do not rely on an older SHA copied from a previous chat.
+- Latest preview deployment: `dpl_FywVmdLKDU1XbXgGbSFKZvw8AnKV` — READY, from that exact Stage 5 head. Preview host: `https://gamezone-70f57ph26-sayantan721139-3018.vercel.app`. It is protected by Vercel authentication; a temporary share link may be generated when needed. Preview deployments can refresh when documentation commits are pushed, so check the latest READY deployment for the branch before relying on a preview URL.
 - Stage 5 is implemented and regression-tested on the development branch. It has not been merged into `main` and has not changed production.
 
 **Release boundary:** Do not merge PR #7 or promote Stage 5 to production unless the user explicitly approves. Do not confuse a READY preview deployment with a production release.
