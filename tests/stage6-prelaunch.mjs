@@ -244,6 +244,8 @@ try {
   results.totals.images = imageAudit;
   check('All rendered images load', imageAudit.failed.length === 0, `${imageAudit.loaded}/${imageAudit.total}; failures=${imageAudit.failed.length}`);
 
+  // Let the post-theme page transition and responsive header layout settle before measuring overflow.
+  await page.waitForTimeout(350);
   const responsive = [];
   for (const width of [320,375,390,768,1024,1440,1728]) {
     await page.setViewportSize({ width, height:900 });
