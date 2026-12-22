@@ -1,2 +1,36 @@
 # GameZone
-GamersStop
+
+GameZone is a technology discovery and planning platform for gaming, creator and computing hardware.
+
+## What the site does
+
+- Explore hardware and creator-tech categories.
+- Build illustrative PC configurations across eight component groups.
+- Plan server and Network Attached Storage (NAS) configurations.
+- Generate a directional performance target brief.
+- Explore digital-product categories for reference.
+
+## Product boundary
+
+GameZone is a discovery and planning experience, not an online store. It does not provide checkout, payments, accounts, live inventory, current prices, order fulfilment or guaranteed benchmark results. Product profiles are illustrative reference information and should not be treated as stock or purchase offers.
+
+## Runtime
+
+The current website is a static HTML, CSS and vanilla JavaScript application deployed on Vercel from GitHub. No backend or database is required for the approved scope. The theme preference is stored in browser localStorage.
+
+## Project documentation
+
+- Stage 1 discovery audit: docs/audits/STAGE1_DISCOVERY_AUDIT_2026-12-22.md
+- Stage 2 image research: docs/research/STAGE2_IMAGE_RESEARCH_2026-12-22.md
+- Stage 2 category media audit: docs/research/CATEGORY_MEDIA_AUDIT_2026-12-22.csv
+- Stage 2 candidate register: docs/research/STAGE2_IMAGE_CANDIDATE_REGISTER_2026-12-22.csv
+- Stage 2 design/UX audit: docs/design/STAGE2_DESIGN_SYSTEM_AND_UX_AUDIT_2026-12-22.md
+- Stage 3 implementation and QA: docs/implementation/STAGE3_IMPLEMENTATION_SLICE_1_2026-12-22.md
+- Stage 3 Pexels media register: docs/research/STAGE3_PEXELS_MEDIA_ASSET_REGISTER_2026-12-22.csv
+- Final brand/interface system: docs/brand/FINAL_BRAND_AND_INTERFACE_SYSTEM_2026-12-22.md
+- Final Stage 4 architecture: docs/architecture/STAGE4_FINAL_DISCOVERY_ARCHITECTURE_2026-12-22.md
+- Project stage tracker: docs/PROJECT_STAGE_TRACKER_2026-12-22.md
+
+## Development and release
+
+Keep changes on a dedicated branch, test in a preview deployment, run the responsive and interaction checks, and only then promote to production. See the Stage 4 architecture document for release gates.
