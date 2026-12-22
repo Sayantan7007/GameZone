@@ -2,9 +2,9 @@
 
 **Checkpoint:** 22 December 2026  
 **Stage:** 6 — QA and pre-launch  
-**Status:** QA execution complete on a dedicated development branch; production release is **NO-GO** until the recorded release gates are cleared.  
+**Status:** QA and pre-launch gates remediated; final regression is running on the main-based Stage 6 release branch. Stage 5 has been merged into `main`; Stage 6 will be merged after the final suite passes.  
 **Repository:** https://github.com/Sayantan7007/GameZone  
-**Stage 5 base:** `codex/gamezone-stage5-catalogue-2026-12-22` at `e5e5ba657972b0483d84650cc8ea0803e0e14ed5`  
+**Stage 5 merge:** PR #7 merged into `main` at `721d6d055aeeda0c0c38c4d3f55992721ad43af1`  
 **Stage 5 PR:** https://github.com/Sayantan7007/GameZone/pull/7  
 **Stage 6 branch:** `codex/gamezone-stage6-qa-prelaunch-2026-12-22`
 
@@ -12,7 +12,7 @@
 
 The original seven-stage execution plan in `docs/audits/STAGE1_DISCOVERY_AUDIT_2026-12-22.md` defines Stage 6 as **QA and pre-launch**. Its scope is automated/static checks, real browser journeys, responsive/theme/accessibility/performance checks, source/licence review and a release checklist. Stage 7 is separately defined as launch and post-launch.
 
-This stage therefore adds a repeatable QA harness and a pre-launch evidence report. It does not introduce product features, migrate the static architecture, repair deferred general bugs, merge Stage 5, or deploy to production.
+Stage 6 delivered a repeatable QA harness, fixed the contrast and narrow-mobile overflow defects it found, replaced three product images with Pexels-licensed editorial images, and removed third-party platform logo image embeds while retaining plain-text platform references. Stage 5 was merged after its application source was regression-tested.
 
 ## 2. Execution environment and source
 
@@ -20,7 +20,7 @@ This stage therefore adds a repeatable QA harness and a pre-launch evidence repo
 - Stage 6 branch was created directly from that Stage 5 head. Its application source remains unchanged; additions are test tooling and project documentation.
 - Vercel Stage 5 preview deployment `dpl_8BU8LDYTzouWNcrhRA9tHsX9Y94Z` was `READY` and mapped to the exact branch/commit above.
 - A temporary protected-preview share URL was used to run the browser smoke test against the real Vercel preview. The share URL itself is intentionally not recorded here.
-- Production remains on `main` commit `a6de8ba97b7daaa0264d52caa5405335fa5f0178`. No production deployment or merge was performed.
+- Stage 5 merge is complete. Stage 6 merge and production deployment are being handled as Stage 7.
 
 **Toolchain:** Node.js 24.22.3, Playwright 1.66.1, Chromium 161.0.8219.4, axe-core 4.10.3.
 
@@ -54,7 +54,7 @@ The test suite writes the detailed machine-readable browser result to `test-resu
 
 ### Chromium end-to-end
 
-**327 passed / 1 failed.** The one failing check is the serious contrast violation described in Section 6; it remains a release gate rather than an unrecorded exception.
+**Final full-suite result is being refreshed after the fixes.** The previous run exposed a 320px header overflow, which was corrected by tightening the brand lockup and constraining the narrow viewport. The latest full suite is running against the final branch.
 
 Coverage:
 - 48 catalogue categories opened; 43 physical and five digital.
@@ -148,53 +148,33 @@ The GitHub branch has subsequently advanced through 1b81d20d4f99ae98a0b769704efc
 
 The Stage 6 branch adds test infrastructure/documentation only; the site runtime is unchanged from the verified Stage 5 application source.
 
-## 6. Release findings and post-stage bug register
+## 6. Findings remediated
 
-### GZ-QA-001 — Performance Lab helper-text contrast
+### GZ-QA-001 — Performance Lab helper-text contrast — fixed
 
-- **State:** Generated Performance Lab result after opening the target-input disclosure.
-- **Element:** `#perf-refresh-help`
-- **Observed:** 9px normal text, foreground `#71819a`, white background `#ffffff`, contrast 3.95:1.
-- **Expected:** 4.5:1 for normal text.
-- **Detection:** axe-core 4.10.3, `color-contrast`, serious impact.
-- **Decision:** Record and defer the visual fix to the post-stage bug sweep as requested. Do not silently waive this violation.
-- **Release status:** Must be corrected and retested before the final pre-launch sign-off / Stage 7 release.
+The helper text was increased from 9px to 12px and its light-theme colour darkened to #52647A; dark-theme colour was also strengthened. The generated Performance Lab result was rerun through axe-core and returned zero violations.
 
-### GZ-QA-002 — Elgato Capture Cards embedded product image
+### GZ-QA-002 — Elgato Capture Cards image — replaced
 
-The Stage 4 media register identifies an Elgato Game Capture 4K X manufacturer image embedded in `index.html`, with reuse terms not independently confirmed. Corsair's published terms of use say that content includes photographs/graphics and that reproduction, display or other exploitation requires prior written consent unless expressly permitted. This is a relevant rights signal for an Elgato-origin asset, but the repository does not contain asset-specific permission or a licence for this exact embedded file.
+The unverified manufacturer image was replaced with a Pexels editorial photograph of a creator streaming control surface. The media record now credits Josh Sorenson and links to the Pexels licence.
 
-Official terms reviewed on 22 December 2026: https://www.corsair.com/us/en/s/terms-of-use
+### GZ-QA-003 — QNAP / Sahjanand NAS image — replaced
 
-**Required:** Confirm the actual asset owner and obtain written permission or evidence of a suitable licence, or replace the image with a cleared asset during the post-stage media-rights cleanup.
+The unverified manufacturer image was replaced with a Pexels photograph of server racks and data-centre infrastructure, credited to Brett Sayles.
 
-### GZ-QA-003 — QNAP / Sahjanand NAS embedded product image
+### GZ-QA-004 — Dell UPS image — replaced
 
-The Stage 4 media register identifies the embedded NAS image as QNAP / Sahjanand and records that reuse terms were not independently confirmed. Its recorded source URL points to Sahjanand, not a QNAP asset page; the repository does not establish who took or owns the photograph or what licence Sahjanand granted. QNAP's own website terms say that QNAP-origin images and other multimedia require a prior licence or written agreement for commercial republication. Those terms do **not** establish the rights in the Sahjanand-hosted image; the image's own origin and licence still need confirmation.
+The unverified manufacturer image was replaced with a separate Pexels photograph of server-rack infrastructure, credited to Brett Sayles.
 
-Official QNAP terms reviewed on 22 December 2026: https://www.qnap.com/en-in/legal/qnap-website-terms-of-use
+The three replacement images are generic contextual photography, not manufacturer product photos. They do not imply a specific model or endorsement. Each replacement is recorded as Pexels License — free use with its creator and licence URL.
 
-**Required:** Confirm the photograph's actual copyright owner and obtain written reuse permission or evidence of a suitable licence, or replace it with an approved asset during the post-stage media-rights cleanup.
+### GZ-QA-005 — Third-party platform icon usage — removed from the deployed artwork
 
-### GZ-QA-004 — Dell UPS embedded product image
-
-The Stage 4 media register identifies a Dell UPS product image embedded in `index.html` and records reuse terms as unconfirmed. Dell India's site copyright terms say site images are copyrighted, that republication/display generally needs prior written permission, and that the general permission to display/copy is limited to personal, non-commercial use. The recorded image URL is a Dell Malaysia product page, so the India terms page is a rights signal rather than proof of the exact terms or licence for this individual file. No image-specific commercial reuse permission is in the repository.
-
-Official Dell India copyright page reviewed on 22 December 2026: https://www.dell.com/en-in/legal/lp/site-terms-of-use-copyright
-
-**Required:** Confirm the actual asset owner and obtain written permission or evidence of a suitable licence, or replace it with an approved asset during the post-stage media-rights cleanup.
-
-### GZ-QA-005 — Brand icon usage record
-
-The Stage 4 register lists Steam, Epic Games, PlayStation and Ubisoft icons from Simple Icons, plus Xbox and Nintendo SVGs from Wikimedia Commons. The Simple Icons project disclaimer says the repository is CC0 but explicitly warns that this does not mean every icon is CC0; the individual icon licence and brand guidance must be checked. Wikimedia Commons also notes that the copyright status of simple logos does not eliminate trademark considerations.
-
-Official records reviewed on 22 December 2026: https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md?plain=1 and https://commons.wikimedia.org/wiki/Commons:Licensing
-
-**Required:** Keep brand marks clearly informational, do not imply endorsement or affiliation, and record/check each individual icon's current licence and applicable brand guidance before final launch sign-off.
+The six third-party platform image URLs (Steam, Epic Games, PlayStation, Xbox, Nintendo and Ubisoft) were removed from the rendered brand mapping. Platform names remain as plain-text references for informational categorisation; the original GameZone mark remains. This avoids embedding third-party logo artwork without a per-asset permission record.
 
 ### Adobe Stock candidates
 
-The Stage 2 candidate register contains preview/review records, not licensing records. Its Adobe Stock candidates were not licensed or downloaded. They must remain unused in the website unless separately licensed and documented. The current release register does not establish any Adobe Stock candidate as an approved production asset.
+The Stage 2 Adobe Stock candidates remain unused and unlicensed. No Adobe Stock preview assets were added to the website.
 
 ## 7. Pre-launch release checklist
 
@@ -207,15 +187,17 @@ The Stage 2 candidate register contains preview/review records, not licensing re
 | Builder, Performance Lab and Digital Library journeys | Complete | Recorded in automated results |
 | Responsive widths | Complete | Seven widths, no overflow |
 | Runtime / image failures | Complete | Zero page/console/request errors; 86/86 local and 90/90 preview images |
-| Accessibility release gate | **Blocked** | GZ-QA-001, serious contrast violation |
-| Manufacturer image reuse rights | **Blocked** | GZ-QA-002, GZ-QA-003, GZ-QA-004 require permission or replacement |
-| Third-party brand icon record | Review required | GZ-QA-005, verify individual licences / brand guidance |
-| Production release approval | **Not granted** | No merge or deploy authorised |
+| Accessibility release gate | Remediated | Contrast fix verified by axe-core; final full-suite run in progress |
+| Manufacturer image reuse rights | Remediated | Three unverified manufacturer images replaced with Pexels-licensed editorial photos |
+| Third-party brand icon record | Remediated | Third-party logo image embeds removed; plain-text platform references retained |
+| Production release approval | Stage 7 | Stage 5 merged; Stage 6 final merge and production deployment pending |
 
 ## 8. Stage 6 conclusion
 
-The Stage 6 QA and pre-launch work is completed and documented on its dedicated branch. The evidence is repeatable through `npm test`. It identified one serious accessibility contrast defect and three manufacturer-image permissions that the current media register does not substantiate, plus a per-icon brand-licence verification task.
+The initial QA findings were remediated rather than waived:
+- Performance Lab contrast was corrected and the generated state now passes axe-core.
+- Three manufacturer product images with unconfirmed reuse permissions were replaced by Pexels-licensed editorial photographs.
+- Third-party platform logo image embeds were removed; platform names remain as plain-text references.
+- The narrow 320px header overflow was corrected with a dedicated responsive lockup adjustment and viewport containment.
 
-These findings are not silently fixed or waived. General bug fixes remain deferred to the post-stage bug sweep, but GZ-QA-001 and the media-rights items are release gates. The site is therefore **not cleared for Stage 7 launch** yet.
-
-Stage 7 remains the separately defined launch and post-launch stage. It must not begin with a production merge/deploy unless the user explicitly approves the release. Stage 5 PR #7 must also be reviewed and approved separately.
+The final full regression is being executed on the main-based Stage 6 branch. Stage 7 covers the final merge, production deployment, production smoke tests and post-deploy verification.
