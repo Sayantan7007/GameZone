@@ -157,3 +157,8 @@ The final implementation now follows these clarified interaction contracts:
 - Media fallbacks are category-specific. Capture Cards, NAS and UPS now use embedded reference imagery; source and usage status is recorded in the Stage 4 media register.
 
 Implementation and regression evidence: docs/implementation/STAGE4_REFINEMENT_CHANGELOG_2026-12-22.md. This is a Stage 4 closure refinement, not a Stage 5 feature expansion.
+
+
+## Stage 4 refinement release status
+
+The screenshot-driven refinement addendum is merged and live in production. PR #6 production commit: b3e3a1bde34fd561846d4c06a1fdd2790c0c98b5. Production Vercel deployment dpl_B9zyUrsRRjrXXzEAFURP4mdra5QG is READY; public alias gamezone-gilt-one.vercel.app returned HTTP 200. The final production regression results are documented in docs/implementation/STAGE4_REFINEMENT_CHANGELOG_2026-12-22.md. Stage 5 and Stage 6 remain future planning only.
