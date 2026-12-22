@@ -1824,7 +1824,7 @@ function productDeckMarkup(item) {
   const profiles = productProfilesFor(item);
   const categoryMedia = item.type !== 'digital' && !MEDIA_PENDING_CATEGORIES.has(item.name) ? CATEGORY_MEDIA[item.name] : null;
   return `<section class="product-deck" aria-label="${escapeHTML(item.name)} options">
-    <div class="product-deck-head"><h3>Browse options</h3><p>Choose an option to see its details.</p></div>
+    <div class="product-deck-head"><h3>Reference option profiles</h3><p>Illustrative product types for planning — not exact listings, stock or live offers.</p></div>
     <div class="product-grid">${profiles.map((profile,index) => `<button type="button" class="product-card product-card-select" data-product-open data-product-index="${index}" aria-controls="product-detail-view" aria-expanded="false" aria-label="View details for ${escapeHTML(profile.title)}">
       <div class="product-card-media"><div class="product-media-fallback" aria-hidden="true">${iconFor(item.name)}<span>${escapeHTML(profile.title)}</span></div>${categoryMedia?.src ? `<img src="${escapeHTML(categoryMedia.src)}" alt="${escapeHTML(categoryMedia.alt || item.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</div>
       <div class="product-card-body"><small class="product-card-kicker">${escapeHTML(profile.tier || item.name)}</small><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(productCardSummary(profile))}</p><span class="product-card-open">View details <b aria-hidden="true">↗</b></span></div>
@@ -1977,6 +1977,12 @@ function categoryMediaMarkup(item, className) {
   if (media?.src) return imageMarkup(media, className);
   return `<span class="${className} category-media-pending">${iconFor(item.name)}<small>Image pending review</small></span>`;
 }
+function categoryComparisonMarkup(item) {
+  const values=[item.compareBy,item.detailFields].flatMap(value=>String(value||'').split(/[;,]/)).map(value=>value.trim().replace(/[.;]$/,'')).filter(Boolean);
+  const unique=[...new Set(values)].slice(0,12);
+  if(!unique.length)return '';
+  return '<section class="category-comparison-guide" aria-labelledby="category-comparison-title"><div><span class="comparison-guide-kicker">DECISION CHECKLIST</span><h3 id="category-comparison-title">What to compare</h3><p>Use these points to compare options. Exact specifications depend on the model and should be checked with its manufacturer.</p></div><ul>'+unique.map(value=>'<li>'+escapeHTML(value)+'</li>').join('')+'</ul></section>';
+}
 function renderCategoryDetail(item) {
   const host = document.getElementById('category-detail');
   const modal = document.getElementById('category-modal');
@@ -1991,6 +1997,7 @@ function renderCategoryDetail(item) {
 ${detailVisual}
 <h2 id="category-modal-title">${escapeHTML(item.name)}</h2>
 <p>${escapeHTML(item.scope)}</p>
+${categoryComparisonMarkup(item)}
 ${productDeckMarkup(item)}
 
 </div>`;
