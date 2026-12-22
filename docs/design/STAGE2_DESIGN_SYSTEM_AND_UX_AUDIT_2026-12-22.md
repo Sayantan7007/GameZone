@@ -132,4 +132,4 @@ Stage 2 can be considered complete when:
 
 ## 9. Image preview review update
 
-A 32-row preview-level visual review is now recorded in the candidate register. Nineteen candidates were retained for further review, six were conditional, and seven were rejected for their proposed categories. The full decisions and reasons are recorded in the Stage 2 image research document and the candidate register. This is not user approval or a licence check.
+All 41 Adobe Stock candidate records have now received a preview-level visual decision: 23 shortlisted, nine conditional and nine rejected for their proposed categories. The nine existing local PC component assets have verified WebP signatures but still need visual review. The full decisions and reasons are recorded in the Stage 2 image research document and the candidate register. This is not user approval or a licence check.
