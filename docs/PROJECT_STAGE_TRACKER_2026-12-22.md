@@ -73,8 +73,14 @@ Approved architecture is static HTML/CSS/vanilla JavaScript on Vercel, connected
 
 The final architecture specifies the information architecture, data boundaries, state contracts, privacy/security rules, maintainability direction and release gates.
 
-## Release status and next gate
+## Release status — production verified
 
-The work is prepared on the Stage 3 branch and is not production until the final PR is merged and the resulting Vercel deployment is verified. Production must not be reported as updated before the production alias returns HTTP 200 and the deployment is confirmed READY.
+PR #5 was merged into main. Production commit: 6b270a15cfc94f79b97aa255dcaf47a9bc7331db.
 
-After deployment, verify the public URL, core navigation and responsive layout once more. Any new feature outside the discovery scope requires a separate scope and architecture decision.
+- Vercel deployment: dpl_64A3c41MUamgzFrJP6iBzMuCZTMD — READY.
+- Production alias: https://gamezone-gilt-one.vercel.app — HTTP 200.
+- Production Chromium smoke test: all five non-home views, all 48 category detail flows, both builders, Performance Lab, Digital Library and theme persistence passed.
+- Production image audit: 74/74 rendered images loaded, zero failed image requests, zero category/department/destination/product-card images with empty alt text, zero page errors.
+- Production responsive audit: 320, 375, 390, 768, 1024, 1440 and 1728px — no document-level horizontal overflow.
+
+Stages 2, 3 and 4 are complete for the approved discovery scope and are live in production. Any feature outside that scope requires a separate scope and architecture decision.
