@@ -1966,6 +1966,21 @@ function productDetailMarkup(item, profile) {
     </div>
   </section>`;
 }
+function setCategoryModalBackgroundInert(modal, inert) {
+  Array.from(document.body.children).forEach(element => {
+    if (element === modal) return;
+    if (inert) {
+      if (element.dataset.categoryModalInert === 'true') return;
+      element.dataset.categoryModalInert = 'true';
+      element.setAttribute('inert', '');
+      element.setAttribute('aria-hidden', 'true');
+    } else if (element.dataset.categoryModalInert === 'true') {
+      element.removeAttribute('inert');
+      element.removeAttribute('aria-hidden');
+      delete element.dataset.categoryModalInert;
+    }
+  });
+}
 function closeCategoryModal(restoreFocus = true) {
   const modal = document.getElementById('category-modal');
   const host = document.getElementById('category-detail');
@@ -1975,6 +1990,7 @@ function closeCategoryModal(restoreFocus = true) {
     modal.setAttribute('hidden', '');
     modal.setAttribute('aria-hidden', 'true');
     modal.querySelector('.category-modal-dialog')?.setAttribute('aria-labelledby','category-modal-label');
+    setCategoryModalBackgroundInert(modal, false);
     delete modal.dataset.categoryName;
   }
   if (host) {
@@ -2049,6 +2065,7 @@ ${productDeckMarkup(item)}
   modal.removeAttribute('hidden');
   modal.setAttribute('aria-hidden', 'false');
   modal.querySelector('.category-modal-dialog')?.setAttribute('aria-labelledby','category-modal-title');
+  setCategoryModalBackgroundInert(modal, true);
   modal.classList.add('is-open');
   modal.dataset.categoryName = item.name;
   document.body.dataset.activeCategory = item.name;
@@ -4632,5 +4649,15 @@ html[data-theme="dark"] .product-detail-verification li{background:#1B2D45;borde
 </style><style id="stage5-digital-category-button">
 button.digital-category-action{appearance:none;border:0;background:transparent;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;}
 button.digital-category-action:focus-visible{outline:2px solid var(--accent,#315F98);outline-offset:4px;border-radius:3px;}
+</style><style id="stage5-accessibility-contrast">
+/* Keep the existing dark sections dark in the computed colour tree used by assistive tools. */
+.section-dark,.build-feature,.digital-teaser{background-color:#10213A!important;}
+.section-spacious .section-heading .eyebrow,.section-tint .section-heading .eyebrow{color:#1D5BBF!important;}
+#destination-title em,#departments-title em{color:#315F98!important;}
+.section-dark .eyebrow,.build-feature .eyebrow,.digital-teaser .eyebrow,.section-heading-dark .eyebrow-light{color:#A8C6FF!important;}
+.section-dark .feature-checks span,.build-feature .feature-checks span{color:#DCE6F2!important;}
+.section-dark .feature-checks b,.build-feature .feature-checks b{color:#A8C6FF!important;}
+.digital-teaser p:not(.eyebrow){color:#DCE6F2!important;}
+.product-deck-head>p{color:#4B5B70!important;}
 </style></body>
 </html>
