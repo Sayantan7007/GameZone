@@ -662,7 +662,17 @@ button,input,select,textarea{font-family:var(--body)}
 .performance-config[open] summary span{transform:rotate(45deg)}
 .performance-fields{padding:15px}.performance-fields .form-label:first-child{margin-top:0}.performance-fields .button{margin-top:16px}
 @media(prefers-reduced-motion:reduce){.performance-config summary span{transition:none}}
-</style></head>
+</style><style id="stage3-digital-catalogue-glyphs">
+.category-card-media.digital-category-card-media{display:grid;place-items:center;background:linear-gradient(135deg,#F2F5F9,#E4EBF4);}
+.digital-category-card-media .digital-glyph-wrap{width:64px;height:64px;border-radius:12px;background:#fff;}
+.digital-category-card-media .digital-category-glyph{width:38px;height:38px;}
+.category-detail-media.digital-category-detail-media{display:grid;place-items:center;background:linear-gradient(135deg,#F2F5F9,#E4EBF4);}
+.digital-category-detail-media .digital-glyph-wrap{width:84px;height:84px;border-radius:16px;background:#fff;}
+.digital-category-detail-media .digital-category-glyph{width:48px;height:48px;}
+html[data-theme="dark"] .category-card-media.digital-category-card-media,html[data-theme="dark"] .category-detail-media.digital-category-detail-media{background:linear-gradient(135deg,#1A2A40,#233852);}
+html[data-theme="dark"] .digital-category-card-media .digital-glyph-wrap,html[data-theme="dark"] .digital-category-detail-media .digital-glyph-wrap{background:#F4F7FC;border-color:#536987;}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="announcement-bar">
@@ -1943,9 +1953,12 @@ function renderCategoryDetail(item) {
   let detailMarkup = '';
 
   try {
+    const detailVisual = item.type === 'digital'
+      ? `<div class="category-detail-media digital-category-detail-media">${digitalCategoryGlyphMarkup(item.name)}</div>`
+      : imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-detail-media');
     detailMarkup = `
 <div class="detail-content">
-${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-detail-media')}
+${detailVisual}
 <h2 id="category-modal-title">${escapeHTML(item.name)}</h2>
 <p>${escapeHTML(item.scope)}</p>
 ${productDeckMarkup(item)}
@@ -1987,8 +2000,11 @@ document.querySelector('.catalogue-results-grid')?.classList.toggle('has-detail'
 if (count) count.textContent = `${results.length} ${results.length === 1 ? 'category' : 'categories'}`;
 host.innerHTML = results.length ? results.map(item => {
 const isSelected = selectedCategory?.name === item.name;
+const categoryVisual = item.type === 'digital'
+  ? `<span class="category-card-media digital-category-card-media">${digitalCategoryGlyphMarkup(item.name)}</span>`
+  : imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-card-media');
 return `<button type="button" class="category-card${isSelected ? ' is-selected' : ''}" data-category-name="${escapeHTML(item.name)}" aria-pressed="${isSelected}">
-${imageMarkup(CATEGORY_MEDIA[item.name] || CATEGORY_MEDIA['Custom & Prebuilt PCs'], 'category-card-media')}
+${categoryVisual}
 <h3>${escapeHTML(item.name)}</h3>
 <p>${escapeHTML(item.scope)}</p>
 <span class="category-card-foot"><span>${escapeHTML(item.department === 'PC Components' ? 'Computer Components' : item.department)}</span><b>↗</b></span>
