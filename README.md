@@ -34,8 +34,28 @@ The current website is a static HTML, CSS and vanilla JavaScript application dep
 - Stage 5 catalogue intelligence, slice 1: docs/implementation/STAGE5_CATALOGUE_INTELLIGENCE_SLICE_1_2026-12-22.md
 - Stage 5 completion report: docs/implementation/STAGE5_COMPLETION_REPORT_2026-12-22.md
 - Stage 5 checkpoint handover and new-chat prompt: docs/handovers/GAMEZONE_STAGE5_CHECKPOINT_HANDOVER_2026-12-22.md
+- Stage 6 QA/pre-launch report: docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md
+- Stage 6 QA/pre-launch handover: docs/handovers/GAMEZONE_STAGE6_QA_PRELAUNCH_HANDOVER_2026-12-22.md
 - Project stage tracker: docs/PROJECT_STAGE_TRACKER_2026-12-22.md
 
 ## Development and release
 
 Keep changes on a dedicated branch, test in a preview deployment, run the responsive and interaction checks, and only then promote to production. See the Stage 4 architecture document for release gates.
+
+## Quality assurance
+
+Stage 6 pre-launch checks run locally against the same static source used for the protected Vercel preview. They do not deploy or alter production.
+
+Requirements: Node.js 20 or later. Install the pinned development dependencies and Playwright Chromium once:
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+- `npm run qa:static` compiles inline JavaScript, checks referenced local assets and verifies the nine PC-component WebP signatures.
+- `npm run qa:stage6` runs the Chromium interaction/responsive suite and axe-core scans, then writes a detailed JSON result to `test-results/stage6-prelaunch.json`.
+- Generated test output and installed dependencies are ignored by Git.
+
+The suite is a pre-launch gate. It does not approve production release, confer image rights, or replace the required authenticated Vercel preview review. See `docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md` for the execution evidence and outstanding release gates.
