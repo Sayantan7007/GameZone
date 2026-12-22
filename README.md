@@ -32,6 +32,8 @@ The current website is a static HTML, CSS and vanilla JavaScript application dep
 - Stage 4 refinement changelog: docs/implementation/STAGE4_REFINEMENT_CHANGELOG_2026-12-22.md
 - Stage 4 media register: docs/research/STAGE4_MEDIA_ASSET_REGISTER_2026-12-22.csv
 - Stage 5 catalogue intelligence, slice 1: docs/implementation/STAGE5_CATALOGUE_INTELLIGENCE_SLICE_1_2026-12-22.md
+- Stage 5 completion report: docs/implementation/STAGE5_COMPLETION_REPORT_2026-12-22.md
+- Stage 5 checkpoint handover and new-chat prompt: docs/handovers/GAMEZONE_STAGE5_CHECKPOINT_HANDOVER_2026-12-22.md
 - Project stage tracker: docs/PROJECT_STAGE_TRACKER_2026-12-22.md
 
 ## Development and release
