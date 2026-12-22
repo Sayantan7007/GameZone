@@ -39,3 +39,9 @@ Additional checks:
 2. Complete alt-text and image-ratio corrections across category cards and Digital Library.
 3. Inspect the full light/dark token cascade and consolidate only after screenshot comparison.
 4. Run full interaction and responsive regression checks on a Vercel preview before requesting production-release approval.
+## Preview deployment status
+
+- Vercel preview deployment: `https://gamezone-p1itst522-sayantan721139-3018.vercel.app`
+- Deployment ID: `dpl_2JXZAFbNzbCE5z499aFmerQsB1nJ`
+- Vercel reported the preview as **READY** for commit `23c7e9da4cecd84fadeeb3f013f8899dd4c58c06`.
+- The deployment is protected by Vercel SSO. An authenticated Vercel fetch returned HTTP 200 and the updated HTML; direct unauthenticated browser access redirected to SSO. Therefore, the rendered browser QA above was run locally against the same source, and authenticated preview-browser QA remains pending.
