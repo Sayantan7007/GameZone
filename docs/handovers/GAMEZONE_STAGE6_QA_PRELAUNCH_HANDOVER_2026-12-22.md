@@ -17,8 +17,8 @@ The Stage 6 branch was created directly from Stage 5 head `e5e5ba657972b0483d846
 ## 2. Current release boundary
 
 - PR #7 (Stage 5) is still open, unmerged and unapproved.
-- Stage 6 has its own branch and review PR. Its base is the Stage 5 branch, not `main`, so the Stage 6 review diff excludes the Stage 5 implementation.
-- The Stage 5 preview was verified READY on commit `e5e5ba657972b0483d84650cc8ea0803e0e14ed5`. The Stage 6 branch also creates a protected preview; always fetch the latest deployment for the branch and check its SHA/READY state rather than reusing an old preview URL.
+- Stage 6 PR #8 is open: https://github.com/Sayantan7007/GameZone/pull/8. Its base is the Stage 5 branch, not `main`, so the Stage 6 review diff excludes the Stage 5 implementation.
+- Stage 5 preview was verified READY on commit `e5e5ba657972b0483d84650cc8ea0803e0e14ed5`. The latest checked Stage 6 preview was deployment `dpl_CCyyqktKTdBfP1oWWbHftB6kBdFH` — READY — at `https://gamezone-c5r732aeo-sayantan721139-3018.vercel.app`, from Stage 6 head `5c178e8b84033213e0d9279e7e1529afdd9f4c5d`. Because every documentation commit can refresh the deployment, fetch the latest deployment for the branch and check its SHA/READY state rather than reusing an old preview URL.
 - Production remains on main SHA `a6de8ba97b7daaa0264d52caa5405335fa5f0178`.
 - Do not merge Stage 5 or Stage 6, promote a deployment, or change production without explicit user approval.
 
@@ -77,3 +77,10 @@ Stage 7 is the launch/post-launch stage from the original plan, not an unapprove
 5. After planned stages are complete, perform the dedicated post-stage bug sweep using the deferred issue list and fresh production regression.
 
 No merge or production deployment has been made.
+
+## 7. Review references
+
+- Stage 5 review: https://github.com/Sayantan7007/GameZone/pull/7
+- Stage 6 review: https://github.com/Sayantan7007/GameZone/pull/8
+- Stage 6 QA report and complete release-gate evidence: `docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md`
+- Current Stage 6 branch head must be refreshed from PR #8 before continuing. Do not assume the head SHA recorded by this handover is permanent.
