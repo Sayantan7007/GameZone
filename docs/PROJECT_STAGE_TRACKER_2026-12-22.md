@@ -112,8 +112,8 @@ Production Chromium regression passed: 48/48 category details, 90/90 rendered im
 
 ## Stage 5 — Catalogue intelligence (in progress)
 
-Stage 5 has started on the separate branch `codex/gamezone-stage5-catalogue-2026-12-22`. The first implementation slice adds physical/digital filters, A–Z/Z–A sorting, clear-all behaviour, structured category comparison checklists, side-by-side comparison of up to three reference profiles, explicit reference-profile disclaimers, and live PC compatibility explanations for CPU/motherboard platform, motherboard/RAM type and motherboard/case form factor.
+Stage 5 has started on the separate branch `codex/gamezone-stage5-catalogue-2026-12-22`. The first implementation slice adds physical/digital filters, A–Z/Z–A sorting, clear-all behaviour, structured category comparison checklists, side-by-side comparison of up to three reference profiles, explicit reference-profile disclaimers, live PC compatibility explanations for CPU/motherboard platform, motherboard/RAM type and motherboard/case form factor, plus Server/NAS planning checks for ECC, storage/backup, networking and UPS sizing.
 
 Local Chromium regression passed: 48 categories; 43 physical and five digital; all 48 category detail views and comparison checklists; 151 reference profiles; 151 profile-detail views; 86/86 rendered images; zero failed requests or browser errors; no overflow across seven viewport widths. Compatibility mismatch and recovery scenarios were exercised. The new controls also passed keyboard operation checks at mobile width.
 
-Remaining Stage 5 work includes a completeness audit of profile records, verified model-neutral specification expansion, Server/NAS dependency guidance and a full accessibility review. No production change has been made for Stage 5.
+Remaining Stage 5 work includes a completeness audit of profile records, verified model-neutral specification expansion, a full accessibility review and final release regression. No production change has been made for Stage 5.
