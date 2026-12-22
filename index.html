@@ -2144,7 +2144,7 @@ function renderSlots(targetId, slots, prefix) {
       '<label class="form-label" for="' + prefix + '-slot-' + index + '">Select ' + selectName + '</label>' +
       '<select id="' + prefix + '-slot-' + index + '" data-build-slot="' + escapeHTML(slot.key) + '">' +
       '<option value="">Select ' + selectName + '…</option>' + renderSelectOptions(slot.options, true) + '</select></div></article>';
-  }).join('');
+  }).join('') + (prefix === 'pc' ? '<div class="builder-compatibility-status" id="pc-compatibility-status" role="status" aria-live="polite">Select a processor first. Matching motherboard, memory and case options will be filtered automatically.</div>' : '');
 }
 function slotValues(slots, prefix) {
   return slots.map((slot, index) => {
@@ -2163,34 +2163,38 @@ function slotValues(slots, prefix) {
   });
 }
 function refreshPCBuilderDependencies() {
-  const cpu = document.querySelector('#pc-slot-0')?.selectedOptions?.[0];
-  const boardSelect = document.querySelector('#pc-slot-1');
-  const ramSelect = document.querySelector('#pc-slot-3');
-  const cpuPlatform = cpu?.dataset.platform || '';
-  if (boardSelect) {
-    Array.from(boardSelect.options).forEach(option => {
-      const optionPlatform = option.dataset.platform || '';
-      option.disabled = Boolean(cpuPlatform && optionPlatform && optionPlatform !== cpuPlatform);
-    });
-    if (boardSelect.selectedOptions[0]?.disabled) boardSelect.value = '';
+  const notices=[];
+  const cpu=document.querySelector('#pc-slot-0')?.selectedOptions?.[0];
+  const boardSelect=document.querySelector('#pc-slot-1');
+  const ramSelect=document.querySelector('#pc-slot-3');
+  const cpuPlatform=cpu?.dataset.platform || '';
+  if(boardSelect){
+    const previous=boardSelect.selectedOptions?.[0]?.textContent.trim() || '';
+    Array.from(boardSelect.options).forEach(option=>{const platform=option.dataset.platform || '';option.disabled=Boolean(cpuPlatform && platform && platform!==cpuPlatform);});
+    if(boardSelect.selectedOptions[0]?.disabled){boardSelect.value='';notices.push('Motherboard cleared: '+previous+' does not match the selected processor platform ('+cpuPlatform+').');}
   }
-  const board = boardSelect?.selectedOptions?.[0];
-  const boardMemory = board?.dataset.memory || '';
-  const boardFormFactor = board?.dataset.formFactor || '';
-  if (ramSelect) {
-    Array.from(ramSelect.options).forEach(option => {
-      const optionMemory = option.dataset.memory || '';
-      option.disabled = Boolean(boardMemory && optionMemory && optionMemory !== boardMemory);
-    });
-    if (ramSelect.selectedOptions[0]?.disabled) ramSelect.value = '';
+  const board=boardSelect?.selectedOptions?.[0];
+  const boardMemory=board?.dataset.memory || '';
+  const boardFormFactor=board?.dataset.formFactor || '';
+  if(ramSelect){
+    const previous=ramSelect.selectedOptions?.[0]?.textContent.trim() || '';
+    Array.from(ramSelect.options).forEach(option=>{const memory=option.dataset.memory || '';option.disabled=Boolean(boardMemory && memory && memory!==boardMemory);});
+    if(ramSelect.selectedOptions[0]?.disabled){ramSelect.value='';notices.push('Memory cleared: '+previous+' does not match the selected motherboard memory type ('+boardMemory+').');}
   }
-  const caseSelect = document.querySelector('#pc-slot-7');
-  if (caseSelect) {
-    Array.from(caseSelect.options).forEach(option => {
-      const supported = (option.dataset.supports || '').split(',').map(value => value.trim()).filter(Boolean);
-      option.disabled = Boolean(boardFormFactor && supported.length && !supported.includes(boardFormFactor));
-    });
-    if (caseSelect.selectedOptions[0]?.disabled) caseSelect.value = '';
+  const caseSelect=document.querySelector('#pc-slot-7');
+  if(caseSelect){
+    const previous=caseSelect.selectedOptions?.[0]?.textContent.trim() || '';
+    Array.from(caseSelect.options).forEach(option=>{const supported=(option.dataset.supports || '').split(',').map(value=>value.trim()).filter(Boolean);option.disabled=Boolean(boardFormFactor && supported.length && !supported.includes(boardFormFactor));});
+    if(caseSelect.selectedOptions[0]?.disabled){caseSelect.value='';notices.push('Case cleared: '+previous+' does not support the selected motherboard form factor ('+boardFormFactor+').');}
+  }
+  const status=document.getElementById('pc-compatibility-status');
+  if(status){
+    const messages=notices.slice();
+    if(!notices.length && cpuPlatform && board?.value)messages.push('Processor and motherboard platform match: '+cpuPlatform+'.');
+    if(!notices.length && boardMemory && ramSelect?.value)messages.push('Memory type matches the motherboard: '+boardMemory+'.');
+    if(!notices.length && boardFormFactor && caseSelect?.value)messages.push('Case supports the motherboard form factor: '+boardFormFactor+'.');
+    if(!messages.length)messages.push(cpuPlatform?'Choose a compatible motherboard. Incompatible platforms are disabled.':'Select a processor first. Matching motherboard, memory and case options will be filtered automatically.');
+    status.textContent=messages.join(' ');status.classList.toggle('has-warning',notices.length>0);status.dataset.state=notices.length?'warning':'guidance';
   }
 }
 function updateSlotState(prefix, slots) {
