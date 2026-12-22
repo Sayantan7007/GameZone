@@ -139,3 +139,12 @@ A second, broader Chromium/Playwright pass was run after inspecting the full pag
 The eight empty-alt images are hidden decorative builder-preview artwork, not category or content images. The result above supersedes the narrower earlier media-pass count. The Pexels images remain CDN-hosted and the source/creator/license records remain in the asset register.
 
 The final local regression passed. The Vercel preview is protected by SSO; the production deployment must still be verified after the merged commit is promoted.
+
+
+## Production release verification — 22 December 2026
+
+- Merged PR #5 into main. Production commit: 6b270a15cfc94f79b97aa255dcaf47a9bc7331db.
+- Vercel deployment dpl_64A3c41MUamgzFrJP6iBzMuCZTMD reached READY and is assigned to the production alias gamezone-gilt-one.vercel.app.
+- Production alias returned HTTP 200 and served the final 464,913-byte HTML document.
+- A final Chromium/Playwright regression was run against the public production alias, not only the local source. It passed the same navigation, 48 category detail, PC Builder, Server/NAS Builder, Performance Lab, Digital Library, theme persistence, 74/74 image-load and seven-viewport checks recorded above.
+- Production source contains zero Adobe short URLs. No failed image requests or browser page errors were observed.
