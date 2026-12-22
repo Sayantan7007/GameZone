@@ -1928,10 +1928,18 @@ function productDetailFactsFor(item, profile) {
     return {...fact,meaning};
   });
 }
+function productVerificationPointsFor(item, profile) {
+  const fields=[item.compareBy,item.detailFields]
+    .flatMap(value=>String(value||'').split(/[;,]/))
+    .map(value=>value.trim().replace(/[.]$/,''))
+    .filter(Boolean);
+  return [...new Set(fields)].slice(0,10);
+}
 function productDetailMarkup(item, profile) {
   const brands = Array.isArray(item.brands) ? item.brands : String(item.brands || '').split(/[,;|]/);
   const brandNames = brands.map(x => String(x).trim()).filter(Boolean).slice(0,8);
   const facts = productDetailFactsFor(item, profile);
+  const verificationPoints = productVerificationPointsFor(item, profile);
   const isTechnicalProduct = Array.isArray(profile.specs) && profile.specs.length;
   const specSource = productSpecsSourceFor(profile);
   const summary = productCardSummary(profile);
@@ -1951,7 +1959,8 @@ function productDetailMarkup(item, profile) {
         <p class="product-detail-summary">${escapeHTML(summary)}</p>
         <h4>${isTechnicalProduct ? 'Typical specifications' : 'At a glance'}</h4>
         <div class="product-detail-facts">${facts.map(fact => `<div class="product-detail-fact"><span>${escapeHTML(fact.label)}</span><strong>${escapeHTML(fact.value)}</strong>${fact.meaning ? `<p>${escapeHTML(fact.meaning)}</p>` : ''}</div>`).join('')}</div>
-        ${specSource ? `<p class="product-spec-source">Specifications checked against <a href="${escapeHTML(specSource.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(specSource.label)}</a>. Regional variants and revisions can differ; confirm the exact model code before purchase.</p>` : ''}
+        ${verificationPoints.length ? `<div class="product-detail-verification"><h4>Verify for the exact model</h4><ul>${verificationPoints.map(point=>`<li>${escapeHTML(point)}</li>`).join('')}</ul><p>These are comparison criteria, not confirmed specifications for this reference profile.</p></div>` : ''}
+        ${specSource ? `<p class="product-spec-source">Specifications checked against <a href="${escapeHTML(specSource.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(specSource.label)}</a> (checked 22 December 2026). Regional variants and revisions can differ; confirm the exact model code before purchase.</p>` : ''}
         ${brandNames.length ? `<div class="product-detail-brands"><h4>Popular brands</h4><div>${brandNames.map(name => `<span>${escapeHTML(name)}</span>`).join('')}</div></div>` : ''}
       </div>
     </div>
