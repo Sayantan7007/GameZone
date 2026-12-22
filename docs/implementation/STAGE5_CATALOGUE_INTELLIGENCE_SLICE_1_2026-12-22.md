@@ -1,3 +1,5 @@
+> **Completion note:** This file records the first implementation slice. Stage 5 is now complete; use `docs/implementation/STAGE5_COMPLETION_REPORT_2026-12-22.md` for the final implementation and QA state, and `docs/handovers/GAMEZONE_STAGE5_CHECKPOINT_HANDOVER_2026-12-22.md` to resume in a new chat.
+
 # GameZone Stage 5 — catalogue intelligence, slice 1
 
 **Date:** 22 December 2026  
