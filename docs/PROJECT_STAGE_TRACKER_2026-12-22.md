@@ -146,9 +146,10 @@ Detailed report: `docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md`.
 ## Stage 7 — Launch and post-launch
 
 - Stage 5 PR #7 and Stage 6 PR #9 are merged into main.
-- Production deployment was attempted for main commit `839598457af07b25c8f122d57ab536f5390617ea`.
-- Vercel rejected the deployment with HTTP 402 `api-deployments-free-per-day`: more than 100 deployments; retry after 86,400 seconds.
-- No new production deployment was created. The live domain remains on the previous production commit `a6de8ba97b7daaa0264d52caa5405335fa5f0178`.
-- Vercel Git integration subsequently deployed the merged main application to production (deployment dpl_4PMjpb6qFGFcJrZiWoFsZrzC526a, READY). The live production domain passed smoke tests for all five views, 48 categories, both builders, Performance Lab, Digital Library, 84/84 images and seven responsive widths with no browser/network errors. Stage 7 is complete.
+- The first direct Vercel deployment API request hit the 24-hour free-tier rate limit; the linked Git integration subsequently completed the production deployment.
+- Production deployment: `dpl_4PMjpb6qFGFcJrZiWoFsZrzC526a` — READY, main commit `989b6eb90ef0bb2b4468bb7dcbc6a5acbad1b19d`.
+- Live domain: https://gamezone-gilt-one.vercel.app.
+- Production smoke test passed: HTTP 200, all five views, 48 categories, both builders, Performance Lab, Digital Library, 84/84 images, seven responsive widths and zero browser/network errors. The generated Performance Lab result also passed axe-core with zero violations.
+- Stage 7 is complete.
 
 Detailed report: `docs/implementation/STAGE7_LAUNCH_POSTLAUNCH_REPORT_2026-12-22.md`.
