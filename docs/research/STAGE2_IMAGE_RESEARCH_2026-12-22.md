@@ -167,3 +167,81 @@ The five Digital Library category images were separately probed. All five curren
 The full 48-category media status register is in `docs/research/CATEGORY_MEDIA_AUDIT_2026-12-22.csv`. Across the 43 physical categories and five Digital Library categories, nine physical images are local, 39 mappings are external, 36 external URLs failed and three returned HTTP 200.
 
 Digital imagery must remain clearly illustrative. Do not show generic game currency or gift-card art in a way that implies a particular game, platform, denomination, region or official partnership. Exact platform/game marks require appropriate source and usage-right checks.
+
+
+## 9. Expanded free Stock candidate register — searches 1–20
+
+Searches 1–20 were run against Adobe Stock with `entityScope=StockAsset`, `contentType=Photo`, and `pricing=free`. The candidates below are selected from returned results, with their exact returned asset IDs and titles. They are **browse-only** and have not been licensed, downloaded, visually inspected by the model, or integrated into GameZone.
+
+| GameZone category / use | Adobe Stock asset ID | Exact returned title | Dimensions | AI flag |
+|---|---:|---|---:|---|
+| Gaming / Creator Laptops | 334183913 | laptop tilted in a dark environment | 6000 × 4000 | No |
+| Gaming / Creator Laptops | 541717145 | Workplace of photographer videographer with drone, camera, laptop, keyboard, computer, mouse. | 6769 × 4272 | No |
+| Gaming / Creator Laptops | 580774639 | Close up of laptop keyboard colorful neon illumination, backlit keyboard. | 5410 × 3405 | No |
+| Smartphones / Tablets | 108905497 | Stack of electronic device on wooden table | 5760 × 3840 | No |
+| Smartphones / Tablets | 177460499 | Concept of multi device technology mockup for responsive design presentation - digital tablet and smartphone in various orientation. | 6496 × 4252 | No |
+| Smartphones / Tablets | 519319858 | Stylish black office desk workspace top view, with smartphone and tablet mockup | 6048 × 4024 | No |
+| Consoles & Handhelds | 243445041 | Gaming console and controller | 5616 × 3744 | No |
+| Consoles & Handhelds | 858799767 | ポータブルゲーム機 | 3936 × 2624 | No |
+| Consoles & Handhelds | 243396964 | Gaming console and wireless controllers | 6016 × 4016 | No |
+| Keyboards / Controllers | 258908406 | gamer work space concept, top view a gaming gear, mouse, keyboard, joystick, headset, mobile joystick, in ear headphone and mouse pad on black table background. | 5184 × 3888 | No |
+| Keyboards / Controllers | 453800874 | Top down view of backlighted gaming accessories laying on dark desk. | 8525 × 5683 | No |
+| Keyboards / Controllers | 471670299 | Light weight gaming mouse on gaming mat with led light, close-up | 6016 × 4016 | No |
+| Mousepads | 311340599 | Close up of Computer RGB gaming mouse pad, Illuminated by colored LED | 6000 × 4000 | No |
+| Mousepads | 164456952 | Blank mat and wireless mouse on textured background | 5698 × 3799 | No |
+| Racing & Flight Controls | 682393991 | Online car drive simulation game with steering wheel controller | 5472 × 3648 | No |
+| Racing & Flight Controls | 277079646 | Steering wheel for driving game simulator, E-sport technology game entertainment | 5760 × 3840 | No |
+| Racing & Flight Controls | 215965702 | Racing simulator and monitor | 5700 × 3800 | No |
+| Gaming Chairs / Headsets | 684700146 | Close up of wireless headset on gaming chair in cybersports club lit by neon lights, copy space | 6720 × 4480 | No |
+| Gaming Chairs | 341792557 | Front view of sport racing design gaming orange and black chair with and without cushions | 8000 × 5663 | No |
+| Gaming Headsets | 1370773742 | Isolated Gaming Headset | 5632 × 3072 | No |
+| Speakers & Soundbars | 388353524 | Black wireless bluetooth sound bar speaker on isolated white background | 6000 × 3712 | No |
+| Speakers & Soundbars | 326675171 | hifi speakers system close-up | 5418 × 3612 | No |
+| Webcams | 455711789 | Close up camera webcam portable installed on the computer screen | 5624 × 3576 | No |
+| Webcams / Streaming | 387983019 | Streaming setup with video mixer, camera and screen | 4592 × 2584 | No |
+| Mirrorless Cameras | 557486397 | Professional mirrorless camera with premium lenses in dark background | 3596 × 5394 | No |
+| Mirrorless Cameras | 935912759 | Professional Mirror Less Camera with FE 28-70mm Lens | 4779 × 3190 | No |
+| Camera & Studio Accessories | 515801102 | Modern photographer's equipment on beige background, top view | 5520 × 2530 | No |
+| Camera & Studio Accessories | 125139000 | Set of DSLR lenses on a white table in stuidio, against the background of the DSLR camera to light and softbox. | 5002 × 3335 | No |
+| Action & Pocket Cameras | 532245870 | 360 degree action camera isolated | 7952 × 5304 | No |
+| Action & Pocket Cameras | 303248887 | Black action camera on an isolated background | 4752 × 3168 | No |
+| Stream Deck / Capture Cards | 478386843 | Podcasts and pc games transmission modern equipment | 5800 × 3590 | No |
+| Stream Deck / Capture Cards | 387983019 | Streaming setup with video mixer, camera and screen | 4592 × 2584 | No |
+| Microphones | 366410594 | Microphone -  professional condenser microphone in a home studio for podcast, music production, voice over, recording | 6000 × 4000 | No |
+| Microphones | 1012822754 | the image of a radio microphone in a modern studio | 7872 × 4416 | No |
+| Audio Interfaces / Studio | 127138880 | Recording Audio Equipment | 5000 × 3299 | No |
+| Servers / Networking | 588640139 | Closeup server room data center for cloud computing | 6048 × 4024 | No |
+| Servers / Networking | 521682196 | Panel of modern servers in the data center | 5776 × 3696 | No |
+| Servers / Networking | 330178080 | optical cables connected to the switch in data center | 5644 × 3768 | No |
+| NAS | 313206784 | Closeup, a man’s hand open one of drives arrays of personal NAS storage server and pull out hard disks to change in order to keep security, availability and accessibility of business data. | 5955 × 3970 | No |
+| NAS | 1332060076 | close up of someone's hand inserting a hard disk into a Network Attached Storage | 6000 × 3368 | No |
+| UPS / Power Backup | 504626017 | Uninterruptible power supply for data center, server room | 4576 × 4607 | No |
+| UPS / Power Backup | 409605575 | Isolated UPS Power Supply | 8192 × 5464 | No |
+| Docking Stations / Cables | 728887432 | usb-hub adapter cable for computer | 4208 × 2656 | No |
+| Docking Stations / Cables | 280316781 | Notebook Docking Stations | 4500 × 3000 | No |
+| Drawing Tablets | 204940197 | Designer hand with graphic tablet and keyboard | 5369 × 3579 | No |
+| Memory Cards & Flash | 281274824 | A microsd memory card and sd adapters. | 5184 × 3456 | No |
+| Memory Cards & Flash | 422465295 | black usb flashdrive isolated on white background | 3498 × 2349 | No |
+| External & DAS Storage | 450719977 | An external SSD Drive and a computer on wooden background. | 6000 × 4000 | No |
+| External & DAS Storage | 281887061 | Close up of SSD NVMe M.2 2280 Solid State Drive | 4977 × 3318 | No |
+| Creator / Custom Desktops | 398615744 | gaming workstation battle station custom pc building rgb illuminated computer setup interior cyan magenta | 5168 × 3448 | No |
+| Creator / Custom Desktops | 535332111 | Gaming PC with RGB white LED lights on a computer assembled with hardware components | 5949 × 3966 | No |
+| Creator / Custom Desktops | 518741891 | Gaming computer on desk. | 8016 × 4016 | No |
+| Gift Cards / Wallets (generic only) | 1163481393 | Clean Gift Card Mockup for showcasing your design to clients | 3000 × 2000 | No |
+
+### Search results excluded from the candidate shortlist
+
+- Asset **984375765**, `PNG laptop screen mockup, transparent design`, was flagged `isGenTech=true` and excluded.
+- Asset **1747198663**, `High-quality black 1080p HD webcam isolated on transparent background`, was flagged `isGenTech=true` and excluded.
+- Asset **1893037329**, `Vivid red rectangle shape featuring soft rounded corners and a full solid color, isolated on a transparent background`, was flagged `isGenTech=true` and excluded.
+- Several search results are broad workspace images rather than category-specific product photography. They must not be used as product-specific images without a visual suitability review.
+- The gift-card result is a blank mockup only. It is not evidence of a real issuer, game, platform, denomination or redeemable product. Do not use it to imply availability of gift cards or digital currency.
+- Some candidate IDs appear in more than one grid. Deduplicate by asset ID before any licensing decision. Examples include **258908406**, **541717145**, **303248887**, **387983019**, **478386843**, **471670299**, **313206784**, **450719977**, and **518741891**.
+
+### Coverage and limitations
+
+This pass expands the browse-only pool across laptops, mobile devices, consoles, peripherals, racing/flight simulation, chairs/headsets, speakers, webcams, cameras, streaming, audio, servers, NAS, UPS, docking, drawing tablets, memory cards, storage and custom desktops.
+
+The following categories still need more precise product-only searches or a decision to use a neutral category illustration rather than misleading photography: **capture cards, stream decks/control surfaces, audio interfaces, networking routers/switches, rack/KVM accessories, and digital games/passes/top-ups/bundles**. Generic lifestyle photos are not acceptable substitutes where they obscure the actual product category.
+
+No stock asset is approved for production. A candidate becomes eligible for integration only after visual review, user approval, licensing/rights confirmation, and an agreed local-file naming/crop specification.
