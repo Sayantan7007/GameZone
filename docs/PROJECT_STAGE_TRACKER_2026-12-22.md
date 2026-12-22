@@ -108,3 +108,12 @@ Detailed evidence: docs/implementation/STAGE4_REFINEMENT_CHANGELOG_2026-12-22.md
 PR #6 is merged into main. Production commit: b3e3a1bde34fd561846d4c06a1fdd2790c0c98b5. Vercel deployment dpl_B9zyUrsRRjrXXzEAFURP4mdra5QG is READY and the public alias https://gamezone-gilt-one.vercel.app returns HTTP 200.
 
 Production Chromium regression passed: 48/48 category details, 90/90 rendered images, all six platform logos, builder selection/reset and manual target/budget flows, Performance Lab handoff, both themes, no browser errors, and no horizontal overflow at 320–1728px. Stage 4 is complete with these screenshot-driven refinements included. Stage 5 has not started.
+
+
+## Stage 5 — Catalogue intelligence (in progress)
+
+Stage 5 has started on the separate branch `codex/gamezone-stage5-catalogue-2026-12-22`. The first implementation slice adds physical/digital filters, A–Z/Z–A sorting, clear-all behaviour, structured category comparison checklists, explicit reference-profile disclaimers, and live PC compatibility explanations for CPU/motherboard platform, motherboard/RAM type and motherboard/case form factor.
+
+Local Chromium regression passed: 48 categories; 43 physical and five digital; all 48 category detail views and comparison checklists; 151 reference profiles; 151 profile-detail views; 86/86 rendered images; zero failed requests or browser errors; no overflow across seven viewport widths. Compatibility mismatch and recovery scenarios were exercised. The new controls also passed keyboard operation checks at mobile width.
+
+Remaining Stage 5 work includes a completeness audit of profile records, verified model-neutral specification expansion, side-by-side reference-profile comparison, Server/NAS dependency guidance and accessibility checks. No production change has been made for Stage 5.
