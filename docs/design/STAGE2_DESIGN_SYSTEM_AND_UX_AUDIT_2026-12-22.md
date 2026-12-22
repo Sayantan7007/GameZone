@@ -128,3 +128,8 @@ Stage 2 can be considered complete when:
 - The six main views have copy-comprehension findings and an ordered correction plan.
 - The user has a clear logo direction decision to make before any identity replacement.
 - Stage 3 tasks can be implemented as small, reviewable changes on a separate branch.
+
+
+## 9. Image preview review update
+
+A 22-asset preview-level visual review was completed after the initial search. Eleven candidates were retained for further review, five were conditional, and six were rejected for their proposed categories. The full decisions and reasons are recorded in the Stage 2 image research document and the candidate register. This is not user approval or a licence check.
