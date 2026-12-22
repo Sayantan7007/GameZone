@@ -190,6 +190,8 @@ try {
   await scanAxe('Build');
 
   await go('performance');
+  await page.locator('.performance-config > summary').click();
+  check('Performance Lab progressive disclosure opens its input fields', await page.locator('#perf-workload').isVisible());
   await page.locator('#perf-workload').selectOption('creator');
   await page.locator('#perf-resolution').fill('4K UHD');
   await page.locator('#perf-refresh').fill('240');
