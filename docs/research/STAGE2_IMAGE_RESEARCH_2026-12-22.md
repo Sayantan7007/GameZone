@@ -329,3 +329,25 @@ A subset of 22 candidate previews was opened and inspected at reduced preview si
 ### Visual-review decision
 
 The candidate register now records visual review status and notes for these 22 assets. The remaining candidates are marked not visually reviewed. This narrows the pool, but it does not close image selection: categories such as capture cards, audio interfaces, stream decks, KVM, and digital products still need exact category-specific imagery. The current preview review also does not verify copyright licence terms, full-resolution quality, crop performance on the website, or suitability for commercial use.
+
+
+## 12. Preview-level visual review — second batch
+
+A further ten previews were inspected. The candidate register now contains 32 visually reviewed Stock candidates.
+
+| Asset ID | Category | Visual assessment |
+|---|---|---|
+| 519319858 | Smartphones / Tablets | Clear top-down phone and tablet devices on a dark desk; useful for a multi-device category treatment. |
+| 858799767 | Consoles & Handhelds | Handheld console and detachable controllers are clearly visible; strong category fit. |
+| 1193843562 | Monitors & Displays | Two monitors in a creator editing workspace; useful category context, not a specific monitor model. |
+| 471670299 | Mice | Gaming mouse is clear on an illuminated mat; stronger fit for Mice than Mousepads. |
+| 277079646 | Racing & Flight Controls | Racing wheel clearly visible in a simulator environment; suitable alternative to asset 682393991. |
+| 557486397 | Mirrorless Cameras | Mirrorless camera body and lenses visible against a dark background. |
+| 532245870 | Action & Pocket Cameras | Compact 360-degree action camera isolated and clearly visible. |
+| 515801102 | Camera & Studio Accessories | Top-down camera and accessory flatlay; coherent category-relevant image with no face. |
+
+Two previews were rejected for their proposed category:
+- **108905497 — Stack of electronic device on wooden table:** the preview shows a stack of tablets, not smartphones.
+- **177460499 — Concept of multi device technology mockup for responsive design presentation - digital tablet and smartphone in various orientation.:** retained only as conditional because it is a blank-screen mockup, not a product photograph.
+
+The register records each result and the exact reason. This is still not licensing approval.
