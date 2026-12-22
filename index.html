@@ -679,7 +679,7 @@ html[data-theme="dark"] .category-media-pending,html[data-theme="dark"] .product
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="announcement-bar">
-<div class="wrap announcement-inner">
+<div class="wrap announcement-inner" role="region" aria-label="GameZone announcement">
 <span class="announcement-dot" aria-hidden="true"></span>
 <p>THE GAMING HARBOUR <span class="announcement-divider">/</span> EXPLORE WITH CLARITY. BUILD WITH INTENT.</p>
 <a href="#about" data-route="about">How GameZone works <span aria-hidden="true">↗</span></a>
@@ -2071,7 +2071,7 @@ const results = matchingCategories(query, currentDepartment, type).sort((a, b) =
 if (selectedCategory && !results.some(item => item.name === selectedCategory.name)) selectedCategory = null;
 document.querySelector('.catalogue-results-grid')?.classList.toggle('has-detail', Boolean(selectedCategory));
 if (count) { const physical=results.filter(item=>item.type==='physical').length; const digital=results.filter(item=>item.type==='digital').length; count.textContent=results.length+' categories · '+physical+' physical · '+digital+' digital'; }
-host.innerHTML = results.length ? results.map(item => {
+host.innerHTML = results.length ? '<h2 class="sr-only">Browse product categories</h2>' + results.map(item => {
 const isSelected = selectedCategory?.name === item.name;
 const categoryVisual = categoryMediaMarkup(item, 'category-card-media');
 return `<button type="button" class="category-card${isSelected ? ' is-selected' : ''}" data-category-name="${escapeHTML(item.name)}" aria-pressed="${isSelected}">
@@ -2092,7 +2092,7 @@ host.innerHTML = digitalItems.map((item, index) => {
   const visual = digitalCategoryGlyphMarkup(item.name);
   const selected = selectedDigitalCategory === item.name;
   return `
-<article class="digital-category-card${selected ? ' is-selected' : ''}" role="button" tabindex="0" data-digital-category="${escapeHTML(item.name)}" aria-pressed="${selected}">
+<article class="digital-category-card${selected ? ' is-selected' : '' }" data-digital-category="${escapeHTML(item.name)}">
   <div class="digital-cat-visual">${visual}</div>
   <div class="digital-reference-block">
     <small class="digital-reference-title">PLATFORM OPTIONS</small>
@@ -2101,7 +2101,7 @@ host.innerHTML = digitalItems.map((item, index) => {
   <span>0${index + 1} / DIGITAL CATEGORY</span>
   <h3>${escapeHTML(item.name)}</h3>
   <p>${escapeHTML(item.scope)}</p>
-  <span class="digital-category-action">View options <b aria-hidden="true">↗</b></span>
+  <button type="button" class="digital-category-action" data-digital-category-trigger aria-controls="digital-options-panel" aria-pressed="${selected}" aria-label="View options for ${escapeHTML(item.name)}">View options <b aria-hidden="true">↗</b></button>
 </article>`;
 }).join('');
 }
@@ -2872,14 +2872,6 @@ function loadTheme() {
   applyTheme(saved === 'dark' ? 'dark' : 'cotton', false);
 }
 function bindEvents() {
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Enter' && event.key !== ' ') return;
-  const card = event.target.closest('[data-digital-category][role="button"]');
-  if (card) {
-    event.preventDefault();
-    card.click();
-  }
-});
 document.addEventListener('click', event => {
 const themeToggle = event.target.closest('[data-theme-toggle]');
 if (themeToggle) {
@@ -2887,14 +2879,16 @@ if (themeToggle) {
   applyTheme(isDark ? 'cotton' : 'dark', true);
   return;
 }
-const digitalCategory = event.target.closest('[data-digital-category]');
-if (digitalCategory) {
+const digitalTrigger = event.target.closest('[data-digital-category-trigger]');
+const digitalCategory = digitalTrigger?.closest('[data-digital-category]');
+if (digitalCategory && digitalTrigger) {
   selectedDigitalCategory = digitalCategory.dataset.digitalCategory || '';
   selectedDigitalOption = '';
-  document.querySelectorAll('[data-digital-category]').forEach(button => {
-    const active = button === digitalCategory;
-    button.classList.toggle('is-selected', active);
-    button.setAttribute('aria-pressed', String(active));
+  document.querySelectorAll('[data-digital-category]').forEach(card => {
+    card.classList.toggle('is-selected', card === digitalCategory);
+  });
+  document.querySelectorAll('[data-digital-category-trigger]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.closest('[data-digital-category]') === digitalCategory));
   });
   renderDigitalOptions(selectedDigitalCategory);
   return;
