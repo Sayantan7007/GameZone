@@ -245,3 +245,41 @@ This pass expands the browse-only pool across laptops, mobile devices, consoles,
 The following categories still need more precise product-only searches or a decision to use a neutral category illustration rather than misleading photography: **capture cards, stream decks/control surfaces, audio interfaces, networking routers/switches, rack/KVM accessories, and digital games/passes/top-ups/bundles**. Generic lifestyle photos are not acceptable substitutes where they obscure the actual product category.
 
 No stock asset is approved for production. A candidate becomes eligible for integration only after visual review, user approval, licensing/rights confirmation, and an agreed local-file naming/crop specification.
+
+
+## 10. Targeted gap searches — searches 21–26
+
+The remaining searches targeted categories that were underrepresented in the first pass. All results below were free-tier Stock Photo results and not flagged as AI-generated.
+
+| Category | Asset ID | Exact returned title | Dimensions |
+|---|---:|---|---:|
+| Capture Cards / HDMI | 305704375 | The hand holding the HDMI splitter | 6000 × 4000 |
+| Capture Cards / HDMI | 412833620 | technology, post production and vlog concept - close up of woman with sd memory card reader working in video editor program on laptop computer at home office | 5760 × 3840 |
+| Stream Deck / Control Surfaces | 101475156 | Midi Pads of Modern Controller | 4000 × 2667 |
+| Stream Deck / Control Surfaces | 462315202 | Close-up of the front panel of the digibeta recorder. | 3008 × 2000 |
+| Audio Interfaces | 1006130549 | Sound control music mixer in record studio | 5547 × 2400 |
+| Audio Interfaces | 208936512 | Audio studio sound mixer equalizer board sliders, faders and knobs | 5616 × 3744 |
+| Audio Interfaces | 255734550 | Music recording studio, sound recording equipment. | 4200 × 2800 |
+| Networking | 362945158 | network hub and patch panel, smart ethernet switch 24 ports | 6000 × 4000 |
+| Networking | 504832374 | Small router and switch. | 6024 × 4024 |
+| Networking | 318340132 | Wireless modem router network hub with cat cable. | 5472 × 3648 |
+| Networking | 409970833 | Router Wi-Fi close up. | 4507 × 1947 |
+| Networking | 104586584 | Network switch and ethernet cables | 4541 × 3027 |
+| Rack & KVM Accessories | 1302307085 | An Ethernet data switch connected to patch panels using patchcords. | 5472 × 3648 |
+| Rack & KVM Accessories | 357700583 | Fiber optic cables and connectors in a data center network patch panel | 6048 × 4024 |
+| Rack & KVM Accessories | 497940845 | Connect data switches to patch panels using UTP patch cords. | 4492 × 3373 |
+| Digital / Gift Card illustration only | 1163481393 | Clean Gift Card Mockup for showcasing your design to clients | 3000 × 2000 |
+
+### Gap-search caveats
+
+- **Capture Cards:** the HDMI splitter and memory-card-reader results are adjacent equipment, not verified capture cards. They are not product-accurate enough for a capture-card category without a visual/product review.
+- **Stream Deck / Control Surfaces:** the MIDI controller result may be relevant to control surfaces, but it is not a stream deck. It is the strongest category-adjacent result in this search.
+- **Audio Interfaces:** mixer/control-surface photographs are not necessarily USB audio interfaces. Product-specific photography is still required.
+- **Networking:** the router/switch results are materially closer to the category and are shortlist candidates.
+- **Rack & KVM:** patch panels and data-centre cabling are infrastructure context, not a KVM switch. Do not label them as KVM hardware.
+- **Digital categories:** no suitable game, subscription, wallet or top-up asset was found. The blank gift-card mockup is only a generic mockup and must not be used as proof of a redeemable offer or partner relationship.
+- Asset **994342290**, `Blank White Credit Card Floating`, was flagged `isGenTech=true` and excluded.
+
+### Updated stage-two conclusion
+
+The candidate pool now covers most physical category families, but the quality of fit varies. A broad scene can be useful for a parent department landing page; it is not automatically acceptable for a child category that names a specific device. The next step is to visually inspect candidate thumbnails, reject weak category matches, and only then create a production-ready local image pack. No asset has been licensed or added to the repository.
