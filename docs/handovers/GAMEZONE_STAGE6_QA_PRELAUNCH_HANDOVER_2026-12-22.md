@@ -2,7 +2,7 @@
 
 **Date:** 22 December 2026  
 **Stage:** 6 — QA and pre-launch  
-**Status:** QA execution complete; review PR open; release status NO-GO until recorded gates are resolved.  
+**Status:** Stage 6 QA complete and passing; PR #9 open for merge; Stage 7 production deployment is next.  
 **Repository:** https://github.com/Sayantan7007/GameZone  
 **Production:** https://gamezone-gilt-one.vercel.app  
 **Stage 5 PR:** https://github.com/Sayantan7007/GameZone/pull/7  
@@ -18,7 +18,7 @@ The Stage 6 branch was created directly from Stage 5 head `e5e5ba657972b0483d846
 
 - PR #7 (Stage 5) is still open, unmerged and unapproved.
 - Stage 6 PR #8 is open: https://github.com/Sayantan7007/GameZone/pull/8. Its base is the Stage 5 branch, not `main`, so the Stage 6 review diff excludes the Stage 5 implementation.
-- Stage 5 preview was verified READY on commit `e5e5ba657972b0483d84650cc8ea0803e0e14ed5`. The latest available READY Stage 6 preview checked was deployment `dpl_8j5TAWVJ3M8BwmUAYcyCdD4ebBLy` at `https://gamezone-f3m4mmgr3-sayantan721139-3018.vercel.app`, from Stage 6 branch commit `5b1593bf6bd9e49f3642782c6755cfb18264bda6`. Its smoke test returned HTTP 200, all five non-home routes worked, 48 categories rendered, eight/four builder selectors and five digital categories rendered, and no browser or failed-request errors occurred. The branch later advanced through documentation-only commits; the latest report records that Vercel refused another deployment because the free-tier daily deployment limit had been reached. The Stage 5 application source and Stage 6 tests were not changed after the full QA run. Fetch the latest deployment and head again when resuming.
+- Earlier Stage 5 / Stage 6 protected previews returned HTTP 200 and passed the five-route smoke test. The final Stage 6 branch has a main-based commit and passed the full local suite: 328/328 browser checks, 3/3 static checks, 14 axe scans with zero violations, 80/80 images loaded, no browser errors, and seven responsive widths with at most one pixel body rounding at 320px. Stage 7 must deploy to production and run a live smoke test.
 - Production remains on main SHA `a6de8ba97b7daaa0264d52caa5405335fa5f0178`.
 - Do not merge Stage 5 or Stage 6, promote a deployment, or change production without explicit user approval.
 
@@ -43,7 +43,7 @@ npm test
 ## 4. Verified QA outcome
 
 - Static checks: 3/3 passed.
-- Browser regression: 327 checks passed; one serious axe-core contrast check failed in the generated Performance Lab state.
+- Browser regression: 328/328 checks passed; 14 axe-core scans returned zero violations.
 - 48 category details and 151 profile details/checklists tested.
 - Comparison selection limit/recovery, modal focus trap and keyboard focus restoration passed.
 - Eight PC Builder selectors and four Server/NAS selectors passed their compatibility/guidance and reset checks.
@@ -56,27 +56,18 @@ npm test
 
 **Important:** `npm test` currently exits non-zero because it correctly fails on the one serious accessibility contrast defect. Do not suppress or skip the axe scan to turn the suite green.
 
-## 5. Recorded release gates
+## 5. Remediated QA findings
 
-1. **GZ-QA-001:** `#perf-refresh-help` renders normal 9px text at 3.95:1 contrast on white; minimum expected is 4.5:1. Fix and rerun axe before final pre-launch sign-off.
-2. **GZ-QA-002:** Elgato Capture Cards embedded product image has no documented reuse permission in the media register. Obtain permission or replace with a cleared asset.
-3. **GZ-QA-003:** QNAP/Sahjanand NAS image ownership/licence is not confirmed. Obtain evidence from the actual rightsholder or replace with a cleared asset.
-4. **GZ-QA-004:** Dell UPS product image has no documented commercial reuse permission. Obtain permission or replace with a cleared asset.
-5. **GZ-QA-005:** Steam, Epic Games, PlayStation, Ubisoft, Xbox and Nintendo icon/mark usages require a per-icon licence and trademark/brand-guideline check. Keep use informational and do not imply endorsement.
+- GZ-QA-001: Performance Lab helper text increased to 12px with stronger contrast; generated result state now passes axe-core.
+- GZ-QA-002–004: unverified Elgato Capture Cards, QNAP/Sahjanand NAS and Dell UPS manufacturer images replaced with Pexels-licensed editorial photographs and credits.
+- GZ-QA-005: third-party platform logo image URLs removed; platform names remain plain-text references.
+- Narrow 320px header overflow corrected and retested.
 
-The user deferred general bug fixes to the post-stage bug sweep. Do not make unrelated UI fixes while executing this checkpoint. The contrast defect and image rights are still release gates; record and resolve them in the post-stage bug/media clearance pass before Stage 7.
+No unresolved accessibility or manufacturer-image rights gate remains in the Stage 6 report. The Adobe Stock candidate previews remain unused.
 
 ## 6. Stage 7 and next steps
 
-Stage 7 is the launch/post-launch stage from the original plan, not an unapproved new feature stage. It has not started.
-
-1. Review Stage 5 PR #7.
-2. Review the Stage 6 QA PR separately.
-3. Complete the recorded contrast and media-rights release gates and rerun QA.
-4. Only after the stages and release gates are complete, proceed to Stage 7 with explicit user approval for any production merge/deployment.
-5. After planned stages are complete, perform the dedicated post-stage bug sweep using the deferred issue list and fresh production regression.
-
-No merge or production deployment has been made.
+Stage 5 PR #7 is merged. Stage 6 PR #9 is ready for merge after the final suite has passed. Stage 7 is production deployment and post-launch verification: merge PR #9, verify the Vercel production deployment and commit, smoke-test the live domain, inspect runtime/build logs, and record the release evidence. The user explicitly authorised completion through Stage 7 and the live-site update.
 
 ## 7. Review references
 
