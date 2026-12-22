@@ -2197,6 +2197,29 @@ function updateSlotState(prefix, slots) {
   renderBuildPreview(prefix, values);
 }
 
+function pcTargetFocus(purpose, resolution) {
+  const use = String(purpose || '').toLowerCase();
+  const target = String(resolution || '').toLowerCase();
+  if (use.includes('creator') || use.includes('design') || use.includes('video')) return 'Prioritise CPU capacity, memory and fast project storage.';
+  if (use.includes('ai') || use.includes('compute')) return 'Prioritise memory capacity, accelerator support and sustained cooling.';
+  if (target.includes('4k') || target.includes('uhd')) return 'Prioritise GPU performance, power delivery and cooling headroom for 4K.';
+  if (target.includes('1080')) return 'Prioritise CPU responsiveness and stable high-refresh performance.';
+  if (target.includes('1440')) return 'Balance GPU performance, CPU capability and cooling for 1440p.';
+  return 'Balance processor, graphics, memory and cooling around your target.';
+}
+function pcTargetComponentNote(key, purpose, resolution) {
+  const use=String(purpose || '').toLowerCase();
+  const target=String(resolution || '').toLowerCase();
+  if (key === 'GPU' && (target.includes('4k') || target.includes('uhd'))) return '4K target: graphics performance is the main priority.';
+  if (key === 'CPU' && (target.includes('1080') || use.includes('competitive'))) return 'High-refresh target: prioritise frame pacing and CPU performance.';
+  if (key === 'RAM' && (use.includes('creator') || use.includes('compute'))) return 'Workload target: plan memory capacity around active applications.';
+  if (key === 'Storage' && (use.includes('creator') || use.includes('compute'))) return 'Workload target: prioritise fast project, cache and scratch storage.';
+  if (key === 'PSU' && (target.includes('4k') || target.includes('uhd'))) return '4K target: allow suitable power and connector headroom.';
+  if (key === 'Cooling') return 'Match cooling capacity to sustained workload and case airflow.';
+  if (key === 'Motherboard') return 'Check CPU socket, memory type and required connectivity.';
+  if (key === 'Case') return 'Check component clearance, airflow and cooler/radiator fit.';
+  return 'Choose a component that fits the overall workload and budget.';
+}
 function renderBuildPreview(type, values) {
   const host = document.getElementById(type === 'pc' ? 'pc-build-visual' : 'server-build-visual');
   if (!host) return;
@@ -2204,6 +2227,10 @@ function renderBuildPreview(type, values) {
   const slots = isPc ? pcSlots : serverSlots;
   const filled = values.filter(item => item.value);
   const purpose = document.getElementById(isPc ? 'pc-purpose' : 'server-purpose')?.value || '';
+  const displayTarget = isPc ? (document.getElementById('pc-resolution')?.value.trim() || '') : '';
+  const budgetTarget = document.getElementById(isPc ? 'pc-budget' : 'server-budget')?.value.trim() || '';
+  const summaryText = isPc ? [purpose, displayTarget ? 'Display: ' + displayTarget : '', budgetTarget ? 'Budget: ' + budgetTarget : ''].filter(Boolean).join(' · ') : [purpose, budgetTarget ? 'Budget: ' + budgetTarget : ''].filter(Boolean).join(' · ');
+  const guidanceMarkup = isPc ? '<small class="builder-target-guidance">Component focus: ' + escapeHTML(pcTargetFocus(purpose, displayTarget)) + '</small>' : '';
 
   if (isPc) {
     const previewCards = slots.map((slot, index) => {
@@ -2218,6 +2245,7 @@ function renderBuildPreview(type, values) {
           <span class="builder-preview-copy">
             <small>0${index + 1} / ${escapeHTML(shortName.toUpperCase())}</small>
             <strong>${escapeHTML(selectedValue)}</strong>
+            <small class="builder-target-note">${escapeHTML(pcTargetComponentNote(slot.key, purpose, displayTarget))}</small>
             <em>${status} <b aria-hidden="true">${item.choice ? '✓' : '＋'}</b></em>
           </span>
         </button>`;
@@ -2228,7 +2256,7 @@ function renderBuildPreview(type, values) {
         <span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span>
       </div>
       <div class="builder-preview-grid">${previewCards}</div>
-      <div class="builder-preview-foot"><span>LIVE BUILD SUMMARY</span><strong>${escapeHTML(purpose)}</strong></div>`;
+      <div class="builder-preview-foot"><span>LIVE BUILD SUMMARY</span><strong>${escapeHTML(summaryText)}</strong>${guidanceMarkup}</div>`;
     return;
   }
 
@@ -2241,7 +2269,7 @@ function renderBuildPreview(type, values) {
   host.innerHTML = `<div class="builder-visualizer-head"><div><p>YOUR SERVER & NAS SETUP</p><h3>Your infrastructure plan</h3></div><span class="builder-visualizer-count">${filled.length} / ${slots.length} selected</span></div>
     <div class="builder-visualizer-main"><div class="builder-visualizer-hero"><img src="${hero}" alt="Server rack and infrastructure installation" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
     <div class="builder-visualizer-list">${cards || `<div class="builder-visualizer-empty"><strong>Start with your first component.</strong>${escapeHTML(empty)}</div>`}</div></div>
-    <div class="builder-preview-foot"><span>Build focus</span><strong>${escapeHTML(purpose)}</strong></div>`;
+    <div class="builder-preview-foot"><span>BUILD FOCUS</span><strong>${escapeHTML(summaryText)}</strong></div>`;
 }
 function collectBuildBriefData(type) {
   const isPc = type === 'pc';
@@ -2250,9 +2278,9 @@ function collectBuildBriefData(type) {
   const values = slotValues(slots, prefix).filter(item => item.value);
   const selectedText = function(id) {
     const el = document.getElementById(id);
-    return el && el.selectedOptions && el.selectedOptions[0]
-      ? el.selectedOptions[0].textContent.trim()
-      : 'Not selected';
+    if (!el) return 'Not specified';
+    if (el.tagName === 'SELECT') return el.selectedOptions?.[0]?.textContent.trim() || 'Not specified';
+    return el.value.trim() || 'Not specified';
   };
   const preferences = isPc ? [
     {label:'Purpose',value:selectedText('pc-purpose')},
@@ -2500,10 +2528,12 @@ function resetBuilder(type) {
     if (select) select.value = '';
     if (detail) detail.value = '';
   });
-  ['budget','mode','preference'].forEach(key => {
+  ['mode','preference'].forEach(key => {
     const control = document.getElementById(`${type}-${key}`);
     if (control) control.selectedIndex = 0;
   });
+  const budgetInput = document.getElementById(`${type}-budget`);
+  if (budgetInput) budgetInput.value = '';
   if (type === 'pc') {
     document.getElementById('pc-purpose').selectedIndex = 0;
     document.getElementById('pc-resolution').value = '1440p';
@@ -2624,7 +2654,7 @@ const performanceProfiles = {
 function performanceTier(workload, resolution, refresh) {
   const hz = Number(refresh);
   if (workload === 'esports') return hz >= 240 ? 'Very high refresh priority' : hz >= 144 ? 'High refresh priority' : 'Balanced competitive target';
-  if (workload === 'aaa') return resolution === '4K UHD' ? 'Graphics-led / 4K target' : resolution === '1440p' ? 'High-fidelity / 1440p target' : 'High-fidelity / 1080p target';
+  if (workload === 'aaa') return /4k|uhd/i.test(resolution) ? 'Graphics-led / 4K target' : /1440/i.test(resolution) ? 'High-fidelity / 1440p target' : 'High-fidelity / 1080p target';
   if (workload === 'streaming') return 'Concurrent game + broadcast workload';
   if (workload === 'creator') return 'Application-specific workstation target';
   return 'Capacity and accelerator-led target';
@@ -2633,14 +2663,14 @@ function performancePurpose(workload, resolution) {
   if (workload === 'streaming') return 'streaming and gaming';
   if (workload === 'creator') return 'creator workstation';
   if (workload === 'compute') return 'AI / compute workstation';
-  if (resolution === '4K UHD') return '4K gaming';
-  if (resolution === '1440p') return '1440p high-refresh gaming';
+  if (/4k|uhd/i.test(resolution)) return '4K gaming';
+  if (/1440/i.test(resolution)) return '1440p high-refresh gaming';
   return '1080p competitive gaming';
 }
 function buildPerformanceBriefData() {
   const workload = document.getElementById('perf-workload').value;
   const resolution = document.getElementById('perf-resolution').value;
-  const refresh = document.getElementById('perf-refresh').value;
+  const refresh = String(Math.max(1, Number(document.getElementById('perf-refresh').value) || 60));
   const app = document.getElementById('perf-game').value.trim();
   const workloadName = document.getElementById('perf-workload').selectedOptions[0].text;
   const profile = performanceProfiles[workload] || performanceProfiles.esports;
@@ -2711,7 +2741,7 @@ function applyPerformanceBriefToBuilder() {
     if (option) purposeSelect.value = option.value;
   }
   const resolutionSelect = document.getElementById('pc-resolution');
-  if (resolutionSelect) { const option = Array.from(resolutionSelect.options).find(o => o.textContent.trim() === data.resolution); if (option) resolutionSelect.value = option.value; }
+  if (resolutionSelect) resolutionSelect.value = data.resolution;
   const modeSelect = document.getElementById('pc-mode');
   if (modeSelect) modeSelect.value = 'performance';
   updateSlotState('pc', pcSlots);
@@ -2927,15 +2957,15 @@ document.addEventListener('keydown', event => {
 document.getElementById('catalogue-search')?.addEventListener('input', () => renderCatalogue());
 document.getElementById('pc-slots')?.addEventListener('change', () => { refreshPCBuilderDependencies(); updateSlotState('pc', pcSlots); });
 document.getElementById('server-slots')?.addEventListener('change', () => updateSlotState('server', serverSlots));
-['pc-purpose','pc-resolution','pc-budget','pc-mode','pc-preference'].forEach(id => document.getElementById(id)?.addEventListener('change', () => updateSlotState('pc', pcSlots)));
-['server-purpose','server-budget','server-mode','server-preference'].forEach(id => document.getElementById(id)?.addEventListener('change', () => updateSlotState('server', serverSlots)));
+['pc-purpose','pc-resolution','pc-budget','pc-mode','pc-preference'].forEach(id => { const control=document.getElementById(id); control?.addEventListener('change', () => updateSlotState('pc', pcSlots)); if (id === 'pc-resolution') control?.addEventListener('input', () => { const purpose=document.getElementById('pc-purpose'); const current=(purpose?.value || '').toLowerCase(); const target=(control.value || '').toLowerCase(); if (purpose && /gaming|competitive/.test(current)) { const next=target.includes('4k') || target.includes('uhd') ? '4K gaming' : target.includes('1440') ? '1440p high-refresh gaming' : target.includes('1080') ? '1080p competitive gaming' : ''; const option=Array.from(purpose.options).find(o=>o.value===next); if(option) purpose.value=next; } updateSlotState('pc',pcSlots); }); if (id === 'pc-budget') control?.addEventListener('input', () => updateSlotState('pc', pcSlots)); });
+['server-purpose','server-budget','server-mode','server-preference'].forEach(id => { const control=document.getElementById(id); control?.addEventListener('change', () => updateSlotState('server', serverSlots)); if (id === 'server-budget') control?.addEventListener('input', () => updateSlotState('server', serverSlots)); });
 document.getElementById('pc-purpose')?.addEventListener('change', () => renderBuildPreview('pc', slotValues(pcSlots, 'pc')));
 document.getElementById('server-purpose')?.addEventListener('change', () => renderBuildPreview('server', slotValues(serverSlots, 'server')));
 document.getElementById('generate-performance')?.addEventListener('click', generatePerformanceBrief);
 document.getElementById('copy-performance')?.addEventListener('click', () => { if (latestPerformanceBrief) copyText(latestPerformanceBrief); });
 document.getElementById('download-performance')?.addEventListener('click', () => { if (latestPerformanceBrief) downloadText('gamezone-performance-priority-brief.txt', latestPerformanceBrief); });
 document.getElementById('use-performance-build')?.addEventListener('click', applyPerformanceBriefToBuilder);
-['perf-workload','perf-resolution','perf-refresh','perf-game'].forEach(id => document.getElementById(id)?.addEventListener(id === 'perf-game' ? 'input' : 'change', () => { if (performanceBriefGenerated) generatePerformanceBrief(); }));
+['perf-workload','perf-resolution','perf-refresh','perf-game'].forEach(id => document.getElementById(id)?.addEventListener('input', () => { if (performanceBriefGenerated) generatePerformanceBrief(); }));
 document.getElementById('global-search')?.addEventListener('input', event => searchGlobal(event.target.value));
 document.querySelector('.search-open')?.addEventListener('click', openSearch);
 document.getElementById('footer-search')?.addEventListener('click', openSearch);
