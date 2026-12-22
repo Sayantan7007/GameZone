@@ -129,7 +129,15 @@ Verified on the deployed preview:
 - No browser page errors, console errors or failed requests.
 - No horizontal overflow at 320, 375, 390, 768, 1024, 1440 or 1728px.
 
-This preview smoke test was against the exact Stage 5 application SHA. The Stage 6 additions are test infrastructure/documentation only; the Stage 6 branch's Vercel deployment must still be checked for READY status before the PR is treated as review-ready.
+The original smoke test above was against the exact Stage 5 application SHA. The final Stage 6 branch preview was then checked as well:
+- Deployment: dpl_CCyyqktKTdBfP1oWWbHftB6kBdFH — READY.
+- Preview URL: https://gamezone-c5r732aeo-sayantan721139-3018.vercel.app
+- Git source: codex/gamezone-stage6-qa-prelaunch-2026-12-22 at 5c178e8b84033213e0d9279e7e1529afdd9f4c5d (the PR #8 head at the time of that deployment).
+- The protected preview returned HTTP 200. All five non-home routes navigated; 48 categories, the first category detail with six profiles, eight PC selectors, four Server/NAS selectors, Performance Lab brief generation and five Digital Library categories were verified.
+- 90/90 rendered images loaded; no browser/console errors or failed requests; no horizontal overflow at all seven tested widths.
+- The deployed generated Performance Lab state reproduced the same single serious axe-core color-contrast violation on #perf-refresh-help (3.95:1 vs 4.5:1).
+
+The Stage 6 branch adds test infrastructure/documentation only; the site runtime is unchanged from the verified Stage 5 application source.
 
 ## 6. Release findings and post-stage bug register
 
