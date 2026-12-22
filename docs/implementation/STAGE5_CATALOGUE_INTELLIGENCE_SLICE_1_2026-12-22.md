@@ -27,6 +27,11 @@
 - Shows positive CPU/platform, motherboard/memory and case/form-factor matches when available.
 - Existing option filtering remains in place.
 
+### Server / NAS planning guidance
+- Added live planning notes below the four infrastructure selectors.
+- Guidance covers server platform/ECC/drive bay/redundancy checks, NAS raw versus usable capacity and independent backup, end-to-end network throughput dependencies, and UPS watt-load/runtime sizing.
+- The notes are contextual checks, not hardware certification or a sizing calculator.
+
 ### Side-by-side reference comparison
 - Added a compare control to each reference profile, with a maximum of three profiles selected at once.
 - Comparison aligns available specification rows and displays **Not specified** rather than guessing when a value is absent.
