@@ -1804,16 +1804,33 @@ function productProfilesFor(item) {
   ];
 }
 function productDeckMarkup(item) {
-  const profiles = productProfilesFor(item);
-  const categoryMedia = item.type !== 'digital' && !MEDIA_PENDING_CATEGORIES.has(item.name) ? CATEGORY_MEDIA[item.name] : null;
-  return `<section class="product-deck" aria-label="${escapeHTML(item.name)} options">
-    <div class="product-deck-head"><h3>Reference option profiles</h3><p>Illustrative product types for planning — not exact listings, stock or live offers.</p></div>
-    <div class="product-grid">${profiles.map((profile,index) => `<button type="button" class="product-card product-card-select" data-product-open data-product-index="${index}" aria-controls="product-detail-view" aria-expanded="false" aria-label="View details for ${escapeHTML(profile.title)}">
-      <div class="product-card-media"><div class="product-media-fallback" aria-hidden="true">${iconFor(item.name)}<span>${escapeHTML(profile.title)}</span></div>${categoryMedia?.src ? `<img src="${escapeHTML(categoryMedia.src)}" alt="${escapeHTML(categoryMedia.alt || item.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}</div>
-      <div class="product-card-body"><small class="product-card-kicker">${escapeHTML(profile.tier || item.name)}</small><h4>${escapeHTML(profile.title)}</h4><p>${escapeHTML(productCardSummary(profile))}</p><span class="product-card-open">View details <b aria-hidden="true">↗</b></span></div>
-    </button>`).join('')}</div>
-    <div class="product-detail-view" id="product-detail-view" data-product-detail-view hidden aria-live="polite"></div>
-  </section>`;
+  const profiles=productProfilesFor(item);
+  const media=item.type!=='digital'&&!MEDIA_PENDING_CATEGORIES.has(item.name)?CATEGORY_MEDIA[item.name]:null;
+  selectedProfileCompareIndices=[];
+  const cards=profiles.map((profile,index)=>{
+    const image=media?.src?'<img src="'+escapeHTML(media.src)+'" alt="'+escapeHTML(media.alt||item.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'';
+    return '<article class="product-card-shell"><button type="button" class="product-card product-card-select" data-product-open data-product-index="'+index+'" aria-controls="product-detail-view" aria-expanded="false" aria-label="View details for '+escapeHTML(profile.title)+'"><div class="product-card-media"><div class="product-media-fallback" aria-hidden="true">'+iconFor(item.name)+'<span>'+escapeHTML(profile.title)+'</span></div>'+image+'</div><div class="product-card-body"><small class="product-card-kicker">'+escapeHTML(profile.tier||item.name)+'</small><h4>'+escapeHTML(profile.title)+'</h4><p>'+escapeHTML(productCardSummary(profile))+'</p><span class="product-card-open">View details <b aria-hidden="true">↗</b></span></div></button><label class="profile-compare-control"><input type="checkbox" data-profile-compare data-product-index="'+index+'"> Compare</label></article>';
+  }).join('');
+  return '<section class="product-deck" aria-label="'+escapeHTML(item.name)+' options"><div class="product-deck-head"><h3>Reference option profiles</h3><p>Illustrative product types for planning — not exact listings, stock or live offers.</p></div><div class="product-compare-toolbar"><span>Compare up to three reference profiles</span><button type="button" data-clear-profile-comparison disabled>Clear comparison</button></div><div class="product-grid">'+cards+'</div><div class="product-comparison-view" data-product-comparison hidden aria-live="polite"></div><div class="product-detail-view" id="product-detail-view" data-product-detail-view hidden aria-live="polite"></div></section>';
+}
+function renderProfileComparison() {
+  const host=document.querySelector('[data-product-comparison]');
+  if(!host||!selectedCategory)return;
+  const profiles=productProfilesFor(selectedCategory);
+  const selected=selectedProfileCompareIndices.map(index=>({index,profile:profiles[index]})).filter(entry=>entry.profile);
+  host.hidden=selected.length===0;
+  const clear=document.querySelector('[data-clear-profile-comparison]');
+  if(clear)clear.disabled=selected.length===0;
+  document.querySelectorAll('[data-profile-compare]').forEach(input=>{input.disabled=!input.checked&&selected.length>=3;});
+  if(!selected.length){host.replaceChildren();return;}
+  const factSets=selected.map(entry=>productDetailFactsFor(selectedCategory,entry.profile));
+  const labels=[...new Set(factSets.flatMap(facts=>facts.map(fact=>fact.label)))];
+  const headers=selected.map(entry=>'<th scope="col">'+escapeHTML(entry.profile.title)+'</th>').join('');
+  const rows=labels.map(label=>{
+    const cells=factSets.map(facts=>{const fact=facts.find(entry=>entry.label===label);return '<td>'+escapeHTML(fact?.value||'Not specified')+'</td>';}).join('');
+    return '<tr><th scope="row">'+escapeHTML(label)+'</th>'+cells+'</tr>';
+  }).join('');
+  host.innerHTML='<div class="product-comparison-heading"><div><span>REFERENCE COMPARISON</span><h3>Compare selected profiles</h3></div><small>'+selected.length+' of 3 selected</small></div><div class="product-comparison-scroll"><table><thead><tr><th scope="col">Specification</th>'+headers+'</tr></thead><tbody>'+rows+'</tbody></table></div><p>Missing values are shown as Not specified. Confirm exact model specifications with the manufacturer before making a decision.</p>';
 }
 function productCardSummary(profile) {
   const source = String(profile.detail || '');
