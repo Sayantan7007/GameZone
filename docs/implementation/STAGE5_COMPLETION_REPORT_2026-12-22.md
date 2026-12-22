@@ -1,7 +1,7 @@
 # GameZone Stage 5 — completion report
 
 **Checkpoint date:** 22 December 2026  
-**Status:** Implementation complete on the Stage 5 development branch; production release remains gated on user approval.  
+**Status:** Implementation merged into `main` through PR #7 and included in the verified Vercel production release.  
 **Branch:** `codex/gamezone-stage5-catalogue-2026-12-22`  
 **Pull request:** https://github.com/Sayantan7007/GameZone/pull/7
 
@@ -122,24 +122,20 @@ The approved scope remains discovery and planning. Stage 5 does not add:
 
 ## 5. Stage 5 release state
 
-- Code and documentation are on the Stage 5 branch.
-- PR #7 is the review and release vehicle.
-- Vercel creates protected preview deployments for the branch.
-- Production has not been changed by Stage 5.
-- Do not merge or promote to production without the user's explicit approval.
+- Stage 5 implementation was merged into `main` through PR #7: https://github.com/Sayantan7007/GameZone/pull/7.
+- Merge commit: `721d6d055aeeda0c0c38c4d3f55992721ad43af1`.
+- The Stage 5 implementation is included in the verified production deployment `dpl_4PMjpb6qFGFcJrZiWoFsZrzC526a` (READY).
+- Live production domain: https://gamezone-gilt-one.vercel.app.
+- The approved discovery/planning boundary remains unchanged: no checkout, payments, stock, order fulfilment, live market pricing, user accounts or guaranteed benchmark claims.
 
-## 6. What remains after this checkpoint
+## 6. What followed Stage 5
 
-Stage 5 implementation and its local regression are complete. The remaining work is outside the Stage 5 implementation scope:
+Stage 6 QA and pre-launch was completed and merged through PR #9. It delivered the repeatable Playwright/axe-core suite, corrected the Performance Lab contrast issue, replaced three unverified manufacturer images with Pexels-licensed editorial photographs, removed third-party platform logo embeds and fixed narrow mobile overflow.
 
-1. User review and approval of PR #7 before merging and production deployment.
-2. Continue with the next project stage only after checking the current project stage tracker and agreeing its scope. Stage 6 has not been defined in this report.
-3. The user has deferred remaining general bug/issue cleanup until the planned stages are finished. Capture any new issues, but do not interrupt the stage sequence with unrelated fixes unless an issue blocks the approved work.
-4. After all planned stages, run a dedicated post-stage bug sweep using the user's reported issues and a fresh production regression.
+Final Stage 6 regression: 328/328 browser checks and 3/3 static checks passed. The full record is in `docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md`.
+
+Stage 7 launch and post-launch is complete. Vercel production deployment `dpl_4PMjpb6qFGFcJrZiWoFsZrzC526a` is READY, and the live production domain passed its smoke test. See `docs/implementation/STAGE7_LAUNCH_POSTLAUNCH_REPORT_2026-12-22.md`.
 
 ## 7. Resume instructions
 
-Start from the checkpoint handover:
-`docs/handovers/GAMEZONE_STAGE5_CHECKPOINT_HANDOVER_2026-12-22.md`
-
-Do not restart Stage 1–5. Do not re-implement completed features. First verify the latest PR head SHA and Vercel preview state, then continue from the next agreed stage.
+Stages 1–7 are complete. For future modifications, start from the current `main` branch and the live site at https://gamezone-gilt-one.vercel.app. Do not recreate the completed Stage 5 catalogue work; use the current project tracker and Stage 6/7 reports as the baseline for subsequent changes.
