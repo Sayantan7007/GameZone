@@ -137,3 +137,44 @@ In parallel, prepare a focused interaction inventory for the eight-slot PC Build
 ## 10. Safety and release boundary
 
 This branch is isolated from `main`. No production source, deployment, domain alias, payment, authentication, inventory or fulfilment configuration was changed as part of Stage 1. Continue to build and test in isolation. Production promotion requires a separate explicit approval after the release candidate passes QA.
+
+
+## 11. Real-browser smoke test (Playwright, 22 December 2026)
+
+The public production site was opened in Chromium through Playwright. This was a smoke test of the current production build; it is not a full browser/device QA sign-off.
+
+| Journey / check | Result |
+|---|---|
+| Public page load | HTTP 200 |
+| Main navigation views: Explore, Build, Performance, Digital, Our Approach | All five views became visible |
+| Category detail modal | Opened; Escape closed it |
+| Custom PC Builder | Eight slots populated; selection count reached 8/8; reset cleared all eight |
+| Server & NAS Builder | Four slots populated; reset cleared all four |
+| Digital Library | Game Currency & Top-Ups opened; four option profiles rendered; selecting an option added it to the planning shortlist |
+| Performance Lab | Generate priority brief action rendered a performance direction |
+| Theme toggle | Switched from Cotton to dark; dark theme persisted after reload |
+| Mobile menu | Opened and routed to Build successfully |
+| JavaScript runtime | No page errors or console errors during these smoke-test flows |
+
+### Browser image test
+
+A separate pass forced all 89 rendered `img` elements to eager-load and waited for completion:
+
+- 33/89 image elements loaded.
+- 56/89 image elements remained failed.
+- 23 image requests failed with `net::ERR_BLOCKED_BY_ORB`; multiple image elements share the same broken sources.
+- Eight rendered image elements had an empty alt string. Some may be decorative, but each requires a deliberate accessibility decision.
+
+This is a wider failure surface than the 48 category-media mappings alone. The page also includes hero, audience, builder and other imagery using Adobe short URLs. The full image pipeline needs to be audited, not only the category cards.
+
+### Mobile layout defect
+
+At a 390px viewport, the document measured 402px wide (12px horizontal overflow). The overflowing elements were `.header-actions` and the `.mobile-menu-open` button; the button's right edge reached 402px. The mobile menu itself opened and navigated correctly, and the PC Builder was reachable, but the horizontal overflow remains a fix required before release.
+
+### What this smoke test does not prove
+
+- It does not test every category, every product detail, all option combinations, every theme surface or every viewport.
+- It does not validate product compatibility against a complete manufacturer specification database.
+- It does not validate PDF file contents, print layout or all download edge cases.
+- It does not establish image usage rights.
+- It is not a visual sign-off for image crop, spacing, typography or contrast.
