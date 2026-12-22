@@ -32,7 +32,7 @@ The first direct Vercel deployment API request was rejected with HTTP 402 `api-d
 - Target: **production**
 - Git ref: `main`
 - Git commit: `989b6eb90ef0bb2b4468bb7dcbc6a5acbad1b19d`
-- The commit contains the merged Stage 5 and Stage 6 application changes. Later main commits after this deployment only updated release documentation; application runtime did not change.
+- The commit contains the merged Stage 5 and Stage 6 application changes. Later main commits after this deployment only updated release documentation; application runtime did not change. I compared the Git blob hashes for `index.html`, `package.json`, `package-lock.json`, `tests/stage6-prelaunch.mjs` and `tests/static-prelaunch.mjs` at the deployed commit and current `main`; all five hashes match exactly. Vercel status checks on later documentation-only main commits continue to report the daily deployment limit, but the deployed application source is identical to the current main application source.
 
 The production domain alias `https://gamezone-gilt-one.vercel.app` was checked and is serving the new application code. Its Performance Lab helper is 12px with the corrected colour, the third-party platform logo embeds are absent, and the 320px responsive layout fits the viewport.
 
