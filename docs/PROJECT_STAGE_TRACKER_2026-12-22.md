@@ -84,3 +84,20 @@ PR #5 was merged into main. Production commit: 6b270a15cfc94f79b97aa255dcaf47a9b
 - Production responsive audit: 320, 375, 390, 768, 1024, 1440 and 1728px — no document-level horizontal overflow.
 
 Stages 2, 3 and 4 are complete for the approved discovery scope and are live in production. Any feature outside that scope requires a separate scope and architecture decision.
+
+
+## Stage 4 refinement pass — 22 December 2026
+
+The user supplied nine screenshots showing additional defects. These are incorporated as refinements to Stage 4, not a new Stage 5.
+
+- Builder tabs use a consistent transparent surface in both themes and show visible 8-slot / 4-slot counts.
+- Removed secondary component detail selectors and redundant Choose status pills.
+- Fixed builder title/count layout and placed summary actions side by side at desktop width.
+- Converted display target and budget fields to manual entry.
+- Live build summary, purpose and per-component priority guidance respond to target changes; user-selected components are not silently replaced.
+- Performance Lab uses manual resolution and numeric refresh/frame-rate inputs, with handoff to the PC planner.
+- Added local platform logos, higher-contrast Digital Library pictograms, and an initial Performance Lab visual.
+- Replaced pending Capture Cards, NAS and UPS imagery with local category-specific reference images.
+- Final refinement QA: 48/48 category detail flows, 90/90 rendered images, zero browser errors, zero failed image requests and no overflow across seven tested widths.
+
+Detailed evidence: docs/implementation/STAGE4_REFINEMENT_CHANGELOG_2026-12-22.md and docs/research/STAGE4_MEDIA_ASSET_REGISTER_2026-12-22.csv.
