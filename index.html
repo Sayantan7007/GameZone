@@ -4434,5 +4434,65 @@ html[data-theme="dark"] .builder-slot-media,html[data-theme="dark"] .builder-pre
 </style>
 
 <style id="gamezone-digital-keyboard-focus">.digital-category-card:focus-visible{outline:3px solid #6A9DF4!important;outline-offset:3px!important;}</style>
+
+<style id="stage4-final-builder-and-media-refinements">
+.builder-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:0!important;background:transparent!important;border:0!important;}
+.builder-tab,.builder-tab:hover,.builder-tab.is-active{display:flex!important;align-items:center!important;justify-content:space-between!important;min-width:0!important;min-height:72px!important;padding:17px 20px!important;border:1px solid var(--line,#D8E1EC)!important;border-radius:12px!important;background:transparent!important;color:var(--ink,#142033)!important;box-shadow:none!important;transform:none!important;}
+.builder-tab.is-active{border-color:var(--cherry,#246BFD)!important;box-shadow:inset 0 -3px 0 var(--cherry,#246BFD)!important;}
+.builder-tab span{display:inline!important;flex:0 0 auto!important;margin-left:12px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--muted,#64748B)!important;font-size:10px!important;font-weight:800!important;letter-spacing:.08em!important;white-space:nowrap!important;}
+.builder-tab.is-active span{background:transparent!important;color:var(--cherry,#246BFD)!important;}
+html[data-theme="dark"] .builder-tab,html[data-theme="dark"] .builder-tab:hover,html[data-theme="dark"] .builder-tab.is-active{background:transparent!important;color:#F1F6FC!important;border-color:#3A506D!important;}
+html[data-theme="dark"] .builder-tab.is-active{border-color:#8DB6FF!important;box-shadow:inset 0 -3px 0 #8DB6FF!important;}
+html[data-theme="dark"] .builder-tab span{color:#B8C8DC!important;}html[data-theme="dark"] .builder-tab.is-active span{color:#A9C9FF!important;}
+.builder-slot .slot-head{display:flex!important;justify-content:flex-start!important;align-items:center!important;min-height:16px!important;}
+.builder-slot .slot-state{display:none!important;}
+.builder-slot .builder-slot-body{display:flex!important;flex-direction:column!important;align-items:stretch!important;}
+.builder-slot .builder-slot-body .form-label{margin-top:12px!important;}.builder-slot .builder-slot-body select{width:100%!important;}
+.builder-visualizer-head{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;justify-content:space-between!important;gap:14px 22px!important;padding:20px 22px 16px!important;}
+.builder-visualizer-head>div{flex:1 1 260px!important;min-width:0!important;}.builder-visualizer-head h3{max-width:100%!important;overflow-wrap:anywhere!important;line-height:1.12!important;}
+.builder-visualizer-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;max-width:100%!important;padding:4px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--ink,#142033)!important;font-size:11px!important;font-weight:800!important;white-space:nowrap!important;}
+html[data-theme="dark"] .builder-visualizer-count{color:#EAF2FC!important;}
+.builder-preview-foot{display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:7px 16px!important;}.builder-preview-foot>span{flex:0 0 auto!important;}.builder-preview-foot>strong{flex:1 1 260px!important;min-width:0!important;overflow-wrap:anywhere!important;}
+.builder-target-guidance{flex:1 0 100%!important;display:block!important;margin-top:3px!important;color:var(--muted,#64748B)!important;font-size:10px!important;line-height:1.5!important;}
+.builder-target-note{display:block!important;margin-top:5px!important;color:var(--muted,#64748B)!important;font-size:8px!important;line-height:1.35!important;font-weight:600!important;}html[data-theme="dark"] .builder-target-note{color:#B7C8DC!important;}
+.builder-export-panel{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:16px 24px!important;}
+.builder-export-heading{flex:1 1 260px!important;min-width:0!important;}
+.builder-export-actions{display:flex!important;flex:0 1 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;flex-wrap:nowrap!important;width:auto!important;}
+.builder-export-actions .button,.builder-export-actions .text-button{grid-column:auto!important;flex:0 1 auto!important;min-width:150px!important;white-space:nowrap!important;margin:0!important;}
+@media(max-width:700px){.builder-tabs{grid-template-columns:1fr!important;gap:8px!important;}.builder-tab{min-height:58px!important;padding:13px 15px!important;}.builder-visualizer-head{padding:16px 15px 13px!important;}.builder-visualizer-head>div{flex-basis:100%!important;}.builder-export-panel{align-items:stretch!important;}.builder-export-actions{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;flex:1 1 100%!important;}.builder-export-actions .button,.builder-export-actions .text-button{min-width:0!important;white-space:normal!important;}}
+@media(max-width:420px){.builder-export-actions{grid-template-columns:1fr!important;}}
+.builder-settings-grid input,.performance-fields input{width:100%;min-height:42px;padding:10px 12px;border:1px solid #C8D4E2;border-radius:8px;background:#FFFFFF;color:#142033;font:inherit;font-size:12px;line-height:1.4;}
+.builder-settings-grid input:focus,.performance-fields input:focus{outline:2px solid #246BFD;outline-offset:2px;border-color:#246BFD;}
+html[data-theme="dark"] .builder-settings-grid input,html[data-theme="dark"] .performance-fields input{border-color:#405671;background:#101D2F;color:#F1F6FC;}
+.field-hint{display:block;margin-top:5px;color:#71819A;font-size:9px;line-height:1.45;}html[data-theme="dark"] .field-hint{color:#A8B9CE;}
+.category-card-media img[src*="/assets/category-images/"],.category-detail-media img[src*="/assets/category-images/"],.builder-slot-media img[src*="/assets/category-images/"]{object-fit:contain!important;padding:12px!important;background:transparent!important;}
+.builder-slot-media{background:#172A43!important;}html[data-theme="cotton"] .builder-slot-media{background:#EAF0F7!important;}html[data-theme="dark"] .builder-slot-media{background:#172A43!important;}
+.digital-cat-visual{background:#EDF2F8!important;border:1px solid #D8E2EF!important;}
+.digital-cat-visual .digital-glyph-wrap{width:68px!important;height:68px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#1D5798!important;}
+.digital-cat-visual .digital-category-glyph{width:46px!important;height:46px!important;stroke:currentColor!important;stroke-width:1.8!important;}
+.digital-category-card-media .digital-glyph-wrap,.digital-category-detail-media .digital-glyph-wrap{background:#EAF1FB!important;border:1px solid #D5E2F2!important;color:#1D5798!important;}
+.digital-category-card-media .digital-category-glyph,.digital-category-detail-media .digital-category-glyph{stroke:currentColor!important;stroke-width:1.9!important;}
+html[data-theme="dark"] .digital-cat-visual{background:#172A43!important;border-color:#3B526F!important;}
+html[data-theme="dark"] .digital-cat-visual .digital-glyph-wrap{color:#BBD7FF!important;}
+html[data-theme="dark"] .digital-category-card-media .digital-glyph-wrap,html[data-theme="dark"] .digital-category-detail-media .digital-glyph-wrap{background:#203A5A!important;border-color:#456486!important;color:#C6DEFF!important;}
+.teaser-brand::before{display:none!important;content:none!important;}
+.teaser-brand .platform-logo{width:30px!important;height:30px!important;max-width:30px!important;object-fit:contain!important;flex:0 0 30px!important;filter:none!important;background:transparent!important;}
+.teaser-brand .platform-logo-nintendo{width:54px!important;max-width:54px!important;flex-basis:54px!important;height:27px!important;}.teaser-brand{gap:10px!important;}
+.teaser-brand .platform-logo-xbox{filter:brightness(0) invert(1)!important;}
+.performance-visual-empty{display:grid!important;grid-template-columns:minmax(120px,.72fr) minmax(0,1fr)!important;align-items:center!important;gap:20px!important;min-height:210px!important;padding:20px!important;}
+.performance-visual-empty>img{width:100%!important;height:170px!important;object-fit:contain!important;border-radius:10px!important;background:#172A43!important;}
+.performance-visual-empty>div{min-width:0!important;}.performance-visual-empty strong{display:block!important;}
+@media(max-width:560px){.performance-visual-empty{grid-template-columns:1fr!important;}.performance-visual-empty>img{height:140px!important;}}
+html[data-theme="cotton"] .builder-tab,html[data-theme="cotton"] .builder-tab:hover,html[data-theme="cotton"] .builder-tab.is-active{color:#142033!important;}
+html[data-theme="dark"] .builder-tab,html[data-theme="dark"] .builder-tab:hover,html[data-theme="dark"] .builder-tab.is-active{color:#F1F6FC!important;}
+html[data-theme="cotton"] .builder-slot-media{background:#EAF0F7!important;}html[data-theme="dark"] .builder-slot-media{background:#172A43!important;}
+html[data-theme="cotton"] .performance-visual-empty>img{background:#EAF0F7!important;}html[data-theme="dark"] .performance-visual-empty>img{background:#172A43!important;}
+.builder-tab,.builder-tab:hover,.builder-tab.is-active{background:transparent!important;}html[data-theme="dark"] .builder-tab,html[data-theme="dark"] .builder-tab:hover,html[data-theme="dark"] .builder-tab.is-active{background:transparent!important;}
+.builder-tab span,.builder-tab.is-active span{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;}
+.builder-export-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px!important;width:min(100%,420px)!important;max-width:420px!important;}
+.builder-export-actions .button,.builder-export-actions .text-button{width:auto!important;min-width:0!important;flex:1 1 0!important;white-space:nowrap!important;}
+.builder-export-panel{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;}
+@media(max-width:700px){.builder-export-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:none!important;}.builder-export-actions .button,.builder-export-actions .text-button{white-space:normal!important;}}
+</style>
 </body>
 </html>
