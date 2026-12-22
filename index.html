@@ -841,6 +841,11 @@ html[data-theme="dark"] .category-media-pending,html[data-theme="dark"] .product
 <span class="catalogue-count" id="catalogue-count">48 categories</span>
 </div>
 <div class="department-filters" id="department-filters" role="group" aria-label="Filter by department"></div>
+<div class="catalogue-refinements" aria-label="Additional catalogue filters">
+<label>TYPE<select id="catalogue-type-filter" aria-label="Filter by catalogue type"><option value="all">All types</option><option value="physical">Physical products</option><option value="digital">Digital options</option></select></label>
+<label>SORT<select id="catalogue-sort" aria-label="Sort catalogue categories"><option value="recommended">Recommended order</option><option value="az">Name: A to Z</option><option value="za">Name: Z to A</option></select></label>
+<button type="button" id="catalogue-clear-filters" class="catalogue-clear-filters">Clear filters</button>
+</div>
 <div class="catalogue-results-grid">
 <div class="category-results" id="category-results" aria-live="polite"></div>
 <div class="category-modal" id="category-modal" hidden>
@@ -1270,10 +1275,11 @@ const label = dept === 'Digital Store' ? 'Digital Library' : (dept === 'PC Compo
 return `<button type="button" class="filter-chip${active ? ' is-active' : ''}" data-filter-department="${escapeHTML(dept)}" aria-pressed="${active}">${escapeHTML(label)}</button>`;
 }).join('');
 }
-function matchingCategories(query, department) {
+function matchingCategories(query, department, type = 'all') {
 const q = (query || '').trim().toLowerCase();
 return categories.filter(item => {
 if (department && department !== 'All departments' && item.department !== department) return false;
+if (type && type !== 'all' && item.type !== type) return false;
 if (!q) return true;
 const searchText = [item.name, item.department, item.scope, item.brands, item.compareBy, item.detailFields].join(' ').toLowerCase();
 return searchText.includes(q);
@@ -2017,11 +2023,13 @@ const count = document.getElementById('catalogue-count');
 if (!host) return;
 renderDepartmentFilters();
 const query = document.getElementById('catalogue-search')?.value || '';
+const type = document.getElementById('catalogue-type-filter')?.value || 'all';
+const sort = document.getElementById('catalogue-sort')?.value || 'recommended';
 const deptOrder = ['PC Components', 'Gaming Devices', 'Displays & Peripherals', 'Creator & Streaming', 'Workstations & Infrastructure', 'Digital Store'];
-const results = matchingCategories(query, currentDepartment).sort((a, b) => deptOrder.indexOf(a.department) - deptOrder.indexOf(b.department));
+const results = matchingCategories(query, currentDepartment, type).sort((a, b) => { if (sort === 'az') return a.name.localeCompare(b.name); if (sort === 'za') return b.name.localeCompare(a.name); return deptOrder.indexOf(a.department) - deptOrder.indexOf(b.department) || a.name.localeCompare(b.name); });
 if (selectedCategory && !results.some(item => item.name === selectedCategory.name)) selectedCategory = null;
 document.querySelector('.catalogue-results-grid')?.classList.toggle('has-detail', Boolean(selectedCategory));
-if (count) count.textContent = `${results.length} ${results.length === 1 ? 'category' : 'categories'}`;
+if (count) { const physical=results.filter(item=>item.type==='physical').length; const digital=results.filter(item=>item.type==='digital').length; count.textContent=results.length+' categories · '+physical+' physical · '+digital+' digital'; }
 host.innerHTML = results.length ? results.map(item => {
 const isSelected = selectedCategory?.name === item.name;
 const categoryVisual = categoryMediaMarkup(item, 'category-card-media');
@@ -2955,6 +2963,9 @@ document.addEventListener('keydown', event => {
   }
 });
 document.getElementById('catalogue-search')?.addEventListener('input', () => renderCatalogue());
+document.getElementById('catalogue-type-filter')?.addEventListener('change', () => renderCatalogue());
+document.getElementById('catalogue-sort')?.addEventListener('change', () => renderCatalogue());
+document.getElementById('catalogue-clear-filters')?.addEventListener('click', () => { const search=document.getElementById('catalogue-search'); const type=document.getElementById('catalogue-type-filter'); const sort=document.getElementById('catalogue-sort'); if(search)search.value=''; if(type)type.value='all'; if(sort)sort.value='recommended'; currentDepartment='All departments'; selectedCategory=null; renderCatalogue(); });
 document.getElementById('pc-slots')?.addEventListener('change', () => { refreshPCBuilderDependencies(); updateSlotState('pc', pcSlots); });
 document.getElementById('server-slots')?.addEventListener('change', () => updateSlotState('server', serverSlots));
 ['pc-purpose','pc-resolution','pc-budget','pc-mode','pc-preference'].forEach(id => { const control=document.getElementById(id); control?.addEventListener('change', () => updateSlotState('pc', pcSlots)); if (id === 'pc-resolution') control?.addEventListener('input', () => { const purpose=document.getElementById('pc-purpose'); const current=(purpose?.value || '').toLowerCase(); const target=(control.value || '').toLowerCase(); if (purpose && /gaming|competitive/.test(current)) { const next=target.includes('4k') || target.includes('uhd') ? '4K gaming' : target.includes('1440') ? '1440p high-refresh gaming' : target.includes('1080') ? '1080p competitive gaming' : ''; const option=Array.from(purpose.options).find(o=>o.value===next); if(option) purpose.value=next; } updateSlotState('pc',pcSlots); }); if (id === 'pc-budget') control?.addEventListener('input', () => updateSlotState('pc', pcSlots)); });
