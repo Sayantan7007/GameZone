@@ -96,8 +96,15 @@ The user supplied nine screenshots showing additional defects. These are incorpo
 - Converted display target and budget fields to manual entry.
 - Live build summary, purpose and per-component priority guidance respond to target changes; user-selected components are not silently replaced.
 - Performance Lab uses manual resolution and numeric refresh/frame-rate inputs, with handoff to the PC planner.
-- Added local platform logos, higher-contrast Digital Library pictograms, and an initial Performance Lab visual.
-- Replaced pending Capture Cards, NAS and UPS imagery with local category-specific reference images.
+- Added platform logos, higher-contrast Digital Library pictograms, and an initial Performance Lab visual.
+- Replaced pending Capture Cards, NAS and UPS imagery with embedded category-specific reference images.
 - Final refinement QA: 48/48 category detail flows, 90/90 rendered images, zero browser errors, zero failed image requests and no overflow across seven tested widths.
 
 Detailed evidence: docs/implementation/STAGE4_REFINEMENT_CHANGELOG_2026-12-22.md and docs/research/STAGE4_MEDIA_ASSET_REGISTER_2026-12-22.csv.
+
+
+## Stage 4 refinement release — production verified
+
+PR #6 is merged into main. Production commit: b3e3a1bde34fd561846d4c06a1fdd2790c0c98b5. Vercel deployment dpl_B9zyUrsRRjrXXzEAFURP4mdra5QG is READY and the public alias https://gamezone-gilt-one.vercel.app returns HTTP 200.
+
+Production Chromium regression passed: 48/48 category details, 90/90 rendered images, all six platform logos, builder selection/reset and manual target/budget flows, Performance Lab handoff, both themes, no browser errors, and no horizontal overflow at 320–1728px. Stage 4 is complete with these screenshot-driven refinements included. Stage 5 has not started.
