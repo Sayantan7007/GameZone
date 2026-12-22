@@ -15,9 +15,9 @@ This is the current project status record. Where an earlier planning document de
 | 2 — Research and definition | Complete for discovery scope | Media audit, 48-category mapping, Stock candidate register, UX audit and final media decisions |
 | 3 — Design and implementation | Implemented and regression-tested in preview branch | Responsive header, heading spacing, Performance Lab disclosure, image reliability, modal correction and token consolidation |
 | 4 — Technical architecture | Complete for discovery scope | docs/architecture/STAGE4_FINAL_DISCOVERY_ARCHITECTURE_2026-12-22.md |
-| 5 — Catalogue intelligence | Complete on the Stage 5 development branch; PR #7 remains open and unmerged | docs/implementation/STAGE5_COMPLETION_REPORT_2026-12-22.md |
-| 6 — QA and pre-launch | QA execution complete on a separate Stage 6 branch; PR #8 review pending; release gates remain open | docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md |
-| 7 — Launch and post-launch | Not started; requires cleared release gates and explicit user approval | Stage 7 is not authorised or deployed |
+| 5 — Catalogue intelligence | Complete and merged into main (PR #7) | docs/implementation/STAGE5_COMPLETION_REPORT_2026-12-22.md |
+| 6 — QA and pre-launch | Complete and merged into main (PR #9); final regression 328/328 browser checks and 3/3 static checks passed | docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md |
+| 7 — Launch and post-launch | Repository release complete; production deployment blocked by Vercel's 24-hour free-tier deployment cap | docs/implementation/STAGE7_LAUNCH_POSTLAUNCH_REPORT_2026-12-22.md |
 
 ## Stage 2 — Research and definition
 
@@ -130,24 +130,25 @@ Detailed records:
 
 Stages 1–4 remain complete and live in production. Stage 5 is complete on its development branch and remains unmerged pending approval of PR #7. Stage 6 QA and pre-launch execution is complete on `codex/gamezone-stage6-qa-prelaunch-2026-12-22`; PR #8 is open at https://github.com/Sayantan7007/GameZone/pull/8; see the Stage 6 report. The suite found one serious Performance Lab helper-text contrast violation (GZ-QA-001) and three manufacturer-image rights items that still need permission evidence or replacement (GZ-QA-002–004); the Stage 4 third-party icon set also needs per-icon licence/brand review (GZ-QA-005). These are recorded release gates. General bug fixes remain deferred to the dedicated post-stage bug sweep unless one blocks approved work. Stage 7 launch/post-launch has not started and requires cleared gates and explicit user approval. Production has not been changed.
 
-## Stage 6 — QA and pre-launch (complete on development branch)
+## Stage 6 — QA and pre-launch (complete and merged)
 
-The original seven-stage execution plan in the Stage 1 discovery audit defines Stage 6 as QA and pre-launch. Stage 6 is executed on `codex/gamezone-stage6-qa-prelaunch-2026-12-22`; it is separate from PR #7 and based on the exact Stage 5 head. No product-runtime source was changed in this stage.
+- PR #9 merged into main at `839598457af07b25c8f122d57ab536f5390617ea`.
+- Added pinned Playwright and axe-core tests, static source/asset checks, repeatable `npm test` commands and documentation.
+- Final regression: 328/328 browser checks and 3/3 static checks passed.
+- Fourteen axe-core scans: zero violations.
+- 48 categories and 151 profiles inspected.
+- 80/80 final local images loaded; zero browser errors, console errors or failed requests.
+- Responsive widths tested from 320px through 1728px; no document horizontal overflow and at most one pixel body rounding at 320px.
+- Fixed Performance Lab helper-text contrast, replaced three unverified manufacturer images with Pexels-licensed editorial photography, removed third-party logo image embeds and corrected narrow mobile header layout.
 
-Delivered:
-- Added pinned Playwright 1.66.1 and axe-core 4.10.3 development tooling, `npm test` / `qa:static` / `qa:stage6` commands and ignored test artifacts.
-- Static checks: 3/3 passed (inline JavaScript syntax, local asset reference, nine WebP signatures).
-- Chromium regression: 327 checks passed; one serious axe contrast check failed in the generated Performance Lab result state. All 48 category views and 151 profile details/checklists were exercised.
-- Comparison limit/recovery, keyboard modal focus wrap, PC Builder incompatibility/recovery, Server/NAS guidance and reset, Performance Lab brief generation, Digital Library pointer/keyboard selection and theme persistence passed.
-- Responsive regression: no horizontal overflow at 320, 375, 390, 768, 1024, 1440 or 1728px.
-- Local image audit: 86/86; authenticated Vercel preview smoke test: 90/90. No browser errors or failed requests.
-- Vercel preview HTTP 200 and all five non-home routes passed; single-run performance sample: DOMContentLoaded 169ms, load 174ms, FCP 248ms.
-- Source/licence review found three manufacturer image assets with unconfirmed reuse permission and a per-icon licence/trademark check still required.
+Detailed report: `docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md`.
 
-The QA suite intentionally reports a non-zero result while the serious contrast violation remains. GZ-QA-001 and GZ-QA-002–005 are captured in the Stage 6 report; no unrelated UI fixes were made because the user deferred general bug fixes to the post-stage sweep. Pre-launch status is NO-GO until those gates are resolved and re-tested.
+## Stage 7 — Launch and post-launch
 
-Detailed record: `docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md`.
+- Stage 5 PR #7 and Stage 6 PR #9 are merged into main.
+- Production deployment was attempted for main commit `839598457af07b25c8f122d57ab536f5390617ea`.
+- Vercel rejected the deployment with HTTP 402 `api-deployments-free-per-day`: more than 100 deployments; retry after 86,400 seconds.
+- No new production deployment was created. The live domain remains on the previous production commit `a6de8ba97b7daaa0264d52caa5405335fa5f0178`.
+- The repository release is complete, but Stage 7 is not fully live until the Vercel quota resets (or the team plan provides additional deployment capacity), a new production deployment reaches READY and the live smoke test passes.
 
-## Stage 7 — Launch and post-launch (not started)
-
-Stage 7 is the launch/post-launch stage in the original seven-stage plan. It must wait until Stage 5 and Stage 6 review/release conditions are satisfied, image-rights and accessibility release gates are cleared, and the user explicitly authorises a production release. No merge, promotion or deployment has been performed.
+Detailed report: `docs/implementation/STAGE7_LAUNCH_POSTLAUNCH_REPORT_2026-12-22.md`.
