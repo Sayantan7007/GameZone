@@ -677,6 +677,97 @@ html[data-theme="dark"] .category-media-pending,html[data-theme="dark"] .product
 </style><style id="stage4-media-fallbacks">.builder-slot-media .product-media-pending{height:100%;min-height:156px;padding:12px;box-sizing:border-box}.builder-slot-media .product-media-pending svg{width:34px;height:34px}</style>
 <style id="stage6-narrow-mobile-overflow-fix">@media(max-width:360px){.header-actions{gap:0!important}.header-actions .icon-button,.header-actions .theme-toggle{width:28px!important;height:28px!important;min-height:28px!important;padding:0!important}.brand{gap:4px!important}.brand img{width:30px!important;height:30px!important}.brand-copy strong{font-size:12px!important}.brand-copy small{display:none!important}.digital-intro-band{box-sizing:border-box;max-width:100%}.digital-intro-band h2{overflow-wrap:anywhere}}</style>
 <style id="stage6-viewport-containment">@media(max-width:360px){html,body{max-width:100%;overflow-x:clip}.page-masthead .masthead-inner>div{box-sizing:border-box;width:100%;max-width:100%;min-width:0}.page-masthead .masthead-inner h1,.page-masthead .masthead-inner .eyebrow{max-width:100%;overflow-wrap:anywhere}}</style>
+
+<style id="gamezone-refinement-phase-1">
+/* Platform ecosystem marks: fixed optical box, contrast and alignment. */
+.digital-teaser-brand-stage{display:block!important;min-width:0;max-width:100%;padding:28px 30px!important;border:1px solid rgba(185,207,237,.28)!important;border-radius:14px!important;background:linear-gradient(145deg,#14243a,#0d1727)!important;box-shadow:0 18px 42px rgba(0,0,0,.16)}
+.digital-teaser-brand-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.teaser-brand{min-height:48px;display:flex!important;align-items:center!important;gap:10px!important;padding:8px 12px!important;border:1px solid rgba(190,211,239,.24)!important;border-radius:8px!important;background:rgba(255,255,255,.055)!important;color:#f2f6fc!important;transition:border-color .18s,background .18s}
+.teaser-brand:hover{background:rgba(255,255,255,.1)!important;border-color:rgba(160,195,245,.65)!important}
+.platform-logo-wrap{width:25px;height:25px;display:grid;place-items:center;flex:0 0 25px;border-radius:6px;background:rgba(255,255,255,.09);overflow:hidden}
+.platform-logo{display:block!important;width:18px!important;height:18px!important;max-width:18px;object-fit:contain;filter:none!important}
+.platform-logo-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:9px;font-weight:850;letter-spacing:-.04em;color:#fff!important}
+.teaser-brand .platform-brand-name{font-size:11px!important;font-weight:700!important;white-space:normal!important;line-height:1.2;color:#f2f6fc!important}
+.brand-mark .platform-logo-wrap{background:#edf3fb}
+.brand-mark .platform-logo{filter:none!important}
+.digital-reference-block .brand-mark{display:inline-flex;align-items:center;gap:6px}
+.digital-reference-block .platform-logo-wrap{width:20px;height:20px;flex-basis:20px;background:#e8eef7}
+.digital-reference-block .platform-logo{width:15px!important;height:15px!important}
+.digital-reference-block .platform-brand-name{font-size:9px;font-weight:750;color:var(--ink-soft)}
+/* Digital Library cards now use editorial photography instead of empty icon panels. */
+.digital-category-card{min-width:0;overflow:hidden;border-radius:13px!important;padding:0 0 18px!important}
+.digital-cat-visual{position:relative!important;height:152px!important;min-height:152px!important;display:grid!important;place-items:center!important;padding:0!important;margin:0 0 15px!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#17263b!important}
+.digital-category-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78) contrast(1.04)}
+.digital-category-photo-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,15,26,.12),rgba(8,15,26,.64));z-index:1}
+.digital-cat-visual .digital-glyph-wrap{position:relative;z-index:2;width:56px;height:56px;border-radius:12px;background:rgba(16,35,58,.72)!important;border:1px solid rgba(220,235,255,.32)!important;color:#e8f1ff!important;backdrop-filter:blur(7px)}
+.digital-cat-visual .digital-category-glyph{width:30px;height:30px;color:inherit}
+.digital-reference-block,.digital-category-card>span:not(.digital-cat-visual),.digital-category-card h3,.digital-category-card p,.digital-category-action{margin-left:17px!important;margin-right:17px!important}
+.digital-reference-block{min-height:48px;margin-bottom:10px}
+.digital-reference-title{font-size:8px!important;letter-spacing:.12em!important}
+.digital-brand-grid{gap:7px 10px!important}
+.digital-reference-name{font-size:9px!important;line-height:1.5;color:var(--muted)}
+.digital-category-card>span:not(.digital-cat-visual){font-size:8px!important;letter-spacing:.12em}
+.digital-category-card h3{font-family:var(--display)!important;font-size:17px!important;font-weight:700!important;line-height:1.22!important;margin-top:9px!important;margin-bottom:8px!important}
+.digital-category-card p{font-size:11px!important;line-height:1.6!important;min-height:54px}
+.digital-category-action{display:flex;justify-content:space-between;align-items:center;width:calc(100% - 34px);margin-top:14px!important;padding:10px 0 0!important;border:0;border-top:1px solid var(--line)!important;background:transparent!important;color:var(--blue)!important;font-size:12px!important;font-weight:700;text-align:left;cursor:pointer}
+.digital-category-card.is-selected{border-color:var(--blue)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 30%,transparent),0 14px 34px rgba(16,33,58,.12)!important}
+.digital-intro-band{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr)!important;align-items:center!important;gap:clamp(24px,5vw,72px)!important;padding:34px clamp(24px,4vw,48px)!important;border-radius:16px!important}
+.digital-intro-band>div{max-width:680px}
+.digital-intro-band h2{font-size:clamp(38px,5.2vw,66px)!important;line-height:.98!important;max-width:9ch}
+.digital-intro-band>p{max-width:420px!important;justify-self:end;font-size:14px!important;line-height:1.75!important}
+.digital-options-panel{margin-top:28px!important;padding:clamp(20px,3vw,34px)!important;border:1px solid var(--line-strong)!important;border-radius:16px!important;background:var(--paper)!important;box-shadow:var(--shadow)}
+.digital-options-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:10px}
+.digital-options-heading h3{font-size:clamp(22px,3vw,30px)!important;line-height:1.15;margin:7px 0 0}
+.digital-options-kicker,.digital-option-detail-head>div>span{font-size:9px;letter-spacing:.16em;font-weight:850;color:var(--blue)}
+.digital-options-count,.digital-detail-category{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface-soft);font-size:10px;font-weight:750;color:var(--ink-soft);white-space:nowrap}
+.digital-options-intro{max-width:760px;margin:0 0 20px!important;font-size:12px;line-height:1.7;color:var(--muted)}
+.digital-option-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+.digital-option-card{min-width:0;min-height:190px;display:flex!important;flex-direction:column;align-items:flex-start;gap:10px;padding:18px!important;border:1px solid var(--line-strong)!important;border-radius:12px!important;background:var(--surface-soft)!important;color:var(--ink)!important;text-align:left;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.digital-option-card:hover{transform:translateY(-2px);border-color:var(--blue)!important;box-shadow:0 9px 24px rgba(20,45,80,.1)}
+.digital-option-card[aria-pressed="true"],.digital-option-card.is-selected{border-color:var(--blue)!important;background:var(--surface-blue)!important;box-shadow:inset 0 0 0 1px var(--blue)!important}
+.digital-option-card .digital-option-tag{font-size:8px!important;letter-spacing:.14em;font-weight:850;color:var(--blue)!important}
+.digital-option-card strong{font-size:16px;line-height:1.25;color:var(--ink)!important}
+.digital-option-card>span:not(.digital-option-tag){font-size:11px;line-height:1.6;color:var(--muted)!important}
+.digital-option-card em{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:10px;font-style:normal;font-weight:750;color:var(--blue)!important}
+.digital-option-detail{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}
+.digital-option-detail-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
+.digital-option-detail-head h4{margin:5px 0 0;font-size:22px;line-height:1.2}
+.digital-option-what{max-width:900px;font-size:13px;line-height:1.7;color:var(--muted)}
+.digital-option-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.digital-option-detail-grid section{padding:15px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.digital-option-detail-grid h5{margin:0 0 10px;font-size:11px;letter-spacing:.04em}
+.digital-option-detail-grid ul{margin:0;padding-left:18px}
+.digital-option-detail-grid li{margin:0 0 8px;font-size:11px;line-height:1.55;color:var(--muted)}
+.digital-detail-note,.digital-options-disclaimer{display:block;margin-top:15px;font-size:10px;line-height:1.6;color:var(--muted)}
+.digital-selection-note{margin:16px 0 0!important;font-size:11px;font-weight:650;color:var(--ink-soft)}
+/* Form controls share one predictable appearance in light and dark modes. */
+.builder-settings-grid select,.builder-settings-grid input,.builder-slot select,.builder-slot input,.builder-summary select,.builder-summary input,.performance-controls select,.performance-controls input,.catalogue-refinements select{
+  min-height:44px!important;width:100%;padding:10px 38px 10px 13px!important;border:1px solid #9AAAC0!important;border-radius:9px!important;
+  background-color:#fff!important;color:#17263b!important;font-size:13px!important;line-height:1.35!important;box-shadow:0 1px 2px rgba(10,25,45,.06)!important;opacity:1!important
+}
+.builder-settings-grid select:focus,.builder-settings-grid input:focus,.builder-slot select:focus,.builder-slot input:focus,.performance-controls select:focus,.performance-controls input:focus{outline:3px solid rgba(73,139,255,.25)!important;border-color:#377be8!important}
+.builder-settings-grid select option,.builder-slot select option,.builder-summary select option,.performance-controls select option,.catalogue-refinements select option{background:#fff!important;color:#17263b!important}
+html[data-theme="dark"] .builder-settings-grid select,html[data-theme="dark"] .builder-settings-grid input,html[data-theme="dark"] .builder-slot select,html[data-theme="dark"] .builder-slot input,html[data-theme="dark"] .builder-summary select,html[data-theme="dark"] .builder-summary input,html[data-theme="dark"] .performance-controls select,html[data-theme="dark"] .performance-controls input,html[data-theme="dark"] .catalogue-refinements select{background-color:#1b2b42!important;color:#f0f5fc!important;border-color:#657b99!important}
+html[data-theme="dark"] .builder-settings-grid select option,html[data-theme="dark"] .builder-slot select option,html[data-theme="dark"] .builder-summary select option,html[data-theme="dark"] .performance-controls select option,html[data-theme="dark"] .catalogue-refinements select option{background:#1b2b42!important;color:#f0f5fc!important}
+html[data-theme="dark"] .builder-settings-grid .form-label,html[data-theme="dark"] .builder-slot .form-label{color:#dbe6f5!important}
+.builder-tab,.filter-chip,.theme-toggle,.builder-settings,.builder-slot,.digital-category-card,.digital-options-panel,.digital-option-card{border-radius:12px!important;overflow:visible}
+.builder-tab{min-height:52px;padding:12px 22px!important;border:1px solid var(--line-strong)!important;border-radius:10px!important;background:var(--surface-soft)!important;color:var(--ink-soft)!important;box-shadow:0 1px 2px rgba(12,24,40,.05)}
+.builder-tab span{display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:4px 10px!important;border:1px solid #AFC0D5!important;border-radius:999px!important;background:#EAF1FA!important;color:#29415F!important;font-size:10px!important;font-weight:800}
+.builder-tab.is-active{border-color:#7FA9F7!important;background:var(--surface-blue)!important;color:var(--blue-deep,var(--blue))!important;box-shadow:inset 0 -2px 0 var(--blue)}
+.builder-tab.is-active span{background:#DCE9FF!important;border-color:#8EAFE8!important;color:#173D79!important}
+.filter-chip{border:1px solid #A6B4C7!important;background:var(--surface)!important;color:var(--ink-soft)!important;box-shadow:0 1px 2px rgba(12,24,40,.05)}
+.filter-chip.is-active{border-color:#5C8FEA!important;background:#EAF1FF!important;color:#173D79!important}
+html[data-theme="dark"] .builder-tab,html[data-theme="dark"] .filter-chip{background:#17263b!important;color:#e9f0fa!important;border-color:#526985!important}
+html[data-theme="dark"] .builder-tab span{background:#243a57!important;border-color:#607b9d!important;color:#e7effb!important}
+html[data-theme="dark"] .builder-tab.is-active{background:#203a5d!important;border-color:#8bb5ff!important;color:#f3f7ff!important}
+html[data-theme="dark"] .builder-tab.is-active span{background:#2e4c73!important;border-color:#91baff!important;color:#fff!important}
+html[data-theme="dark"] .filter-chip.is-active{background:#29466c!important;border-color:#8bb5ff!important;color:#fff!important}
+.builder-tab:focus-visible,.filter-chip:focus-visible,.digital-option-card:focus-visible,.digital-category-action:focus-visible{outline:3px solid #78aaff!important;outline-offset:3px}
+.digital-teaser-brand-stage,.digital-category-card,.digital-options-panel,.digital-option-card,.builder-tab,.filter-chip{transform:translateZ(0);-webkit-font-smoothing:antialiased}
+@media(max-width:1000px){.digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.digital-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){.digital-intro-band{grid-template-columns:1fr!important;gap:16px!important}.digital-intro-band>p{justify-self:start}.digital-option-detail-grid{grid-template-columns:1fr}.digital-options-heading{align-items:flex-start;flex-direction:column}.digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){.digital-category-grid,.digital-option-grid{grid-template-columns:1fr!important}.digital-category-card{min-height:0}.digital-category-card p{min-height:0}.digital-cat-visual{height:175px!important}.digital-options-panel{padding:17px!important}.digital-option-detail{padding:15px}.digital-option-detail-head{align-items:flex-start;flex-direction:column}.digital-teaser-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1028,7 +1119,12 @@ const DIGITAL_OPTION_PROFILES = {
 };
 const BRAND_LABELS = {steam:"Steam",epicgames:"Epic Games",playstation:"PlayStation",xbox:"Xbox",nintendo:"Nintendo",ubisoft:"Ubisoft","publisher-issued":"Publisher / game issuer",gamezone:"GameZone"};
 const BRAND_ICON_URLS = {
-  // Only the original GameZone mark is embedded. Third-party platform names remain plain-text references.
+  steam:"https://cdn.simpleicons.org/steam/FFFFFF",
+  epicgames:"https://cdn.simpleicons.org/epicgames/FFFFFF",
+  playstation:"https://cdn.simpleicons.org/playstation/FFFFFF",
+  xbox:"https://cdn.simpleicons.org/xbox/FFFFFF",
+  nintendo:"https://cdn.simpleicons.org/nintendo/FFFFFF",
+  ubisoft:"https://cdn.simpleicons.org/ubisoft/FFFFFF",
   gamezone:"assets/gamezone-approved-circular.svg"
 };
 function imageMarkup(media, className, loading="lazy") {
@@ -1049,10 +1145,20 @@ function applyDestinationImages() {
 function platformBrandMarkup(slug, variant="brand-mark") {
   const label = BRAND_LABELS[slug] || slug;
   const iconUrl = BRAND_ICON_URLS[slug];
-  const logo = iconUrl ? `<img class="platform-logo platform-logo-${slug}" src="${iconUrl}" alt="" aria-hidden="true" loading="lazy" decoding="async">` : '';
+  const fallback = escapeHTML(label.slice(0,2).toUpperCase());
+  const logo = iconUrl
+    ? `<span class="platform-logo-wrap"><img class="platform-logo platform-logo-${slug}" src="${iconUrl}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="platform-logo-fallback" hidden aria-hidden="true">${fallback}</span></span>`
+    : `<span class="platform-logo-wrap"><span class="platform-logo-fallback" aria-hidden="true">${fallback}</span></span>`;
   const name = variant === 'teaser-brand' ? `<b class="platform-brand-name">${escapeHTML(label)}</b>` : `<span class="platform-brand-name">${escapeHTML(label)}</span>`;
   return `<span class="${variant} platform-brand platform-brand-${slug}" data-brand="${escapeHTML(slug)}">${logo}${name}</span>`;
 }
+const DIGITAL_CATEGORY_MEDIA = {
+  "Digital Games & Editions": {src:"https://images.pexels.com/photos/7915437/pexels-photo-7915437.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming controller and console setup"},
+  "Game Currency & Top-Ups": {src:"https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Close-up of a game controller"},
+  "Passes & Subscriptions": {src:"https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming setup with illuminated screen"},
+  "Gift Cards & Wallets": {src:"https://images.pexels.com/photos/6214476/pexels-photo-6214476.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Digital payment card and smartphone"},
+  "GameZone Bundles": {src:"https://images.pexels.com/photos/3945652/pexels-photo-3945652.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming desk with accessories"}
+};
 function digitalCategoryGlyphMarkup(itemName) {
   // Original category-level pictograms. These are not platform or publisher marks.
   const glyphs = {
@@ -2021,6 +2127,15 @@ function categoryMediaMarkup(item, className) {
   }
   const media = CATEGORY_MEDIA[item.name];
   if (media?.src) return imageMarkup(media, className);
+  const departmentFallback = {
+    "PC Components": {src:"https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg?auto=compress&cs=tinysrgb&w=1000",alt:"Desktop computer components arranged on a workbench"},
+    "Gaming Devices": {src:"https://images.pexels.com/photos/7915437/pexels-photo-7915437.jpeg?auto=compress&cs=tinysrgb&w=1000",alt:"Gaming controller and console setup"},
+    "Displays & Peripherals": {src:"https://images.pexels.com/photos/777001/pexels-photo-777001.jpeg?auto=compress&cs=tinysrgb&w=1000",alt:"Computer monitor and desk peripherals"},
+    "Creator & Streaming": {src:"https://images.pexels.com/photos/37355068/pexels-photo-37355068.jpeg?auto=compress&cs=tinysrgb&w=1000",alt:"Creator microphone and recording setup"},
+    "Workstations & Infrastructure": {src:"https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1000",alt:"Professional server racks and network infrastructure"}
+  };
+  const fallback = departmentFallback[item.department];
+  if (fallback) return imageMarkup(fallback, className);
   return `<span class="${className} category-media-pending">${iconFor(item.name)}<small>Image pending review</small></span>`;
 }
 function categoryComparisonMarkup(item) {
@@ -2104,10 +2219,11 @@ if (!host) return;
 const digitalItems = categories.filter(item => item.type === 'digital');
 host.innerHTML = digitalItems.map((item, index) => {
   const visual = digitalCategoryGlyphMarkup(item.name);
+  const visualMedia = DIGITAL_CATEGORY_MEDIA[item.name];
   const selected = selectedDigitalCategory === item.name;
   return `
 <article class="digital-category-card${selected ? ' is-selected' : '' }" data-digital-category="${escapeHTML(item.name)}">
-  <div class="digital-cat-visual">${visual}</div>
+  <div class="digital-cat-visual">${visualMedia ? `<img class="digital-category-photo" src="${escapeHTML(visualMedia.src)}" alt="${escapeHTML(visualMedia.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="digital-category-photo-shade" aria-hidden="true"></span>${visual}</div>
   <div class="digital-reference-block">
     <small class="digital-reference-title">PLATFORM OPTIONS</small>
     <div class="digital-brand-grid">${digitalBrandMarkup(item.name)}</div>
@@ -2118,6 +2234,50 @@ host.innerHTML = digitalItems.map((item, index) => {
   <button type="button" class="digital-category-action" data-digital-category-trigger aria-controls="digital-options-panel" aria-pressed="${selected}" aria-label="View options for ${escapeHTML(item.name)}">View options <b aria-hidden="true">↗</b></button>
 </article>`;
 }).join('');
+}
+function digitalCategoryIntro(name) {
+  const copy = {
+    "Digital Games & Editions":"Understand the difference between a base game, premium edition, expansion and add-on before comparing platform-specific releases.",
+    "Game Currency & Top-Ups":"Learn what a game's virtual currency buys, how denominations work and which account or platform receives the balance.",
+    "Passes & Subscriptions":"Compare recurring memberships, seasonal content and game-specific passes by access period, included benefits and renewal terms.",
+    "Gift Cards & Wallets":"Understand wallet denominations, supported storefronts, region restrictions and redemption rules.",
+    "GameZone Bundles":"Explore curated combinations as planning concepts. Each bundle should list its contents and compatibility clearly."
+  };
+  return copy[name] || "Explore the formats, benefits and compatibility requirements before making a decision.";
+}
+function digitalOptionDetailMarkup(category, option) {
+  const common = {
+    "Digital Games & Editions": {
+      "Standard edition": {what:"The core game licence for one supported platform or storefront.",benefits:["Access to the base game","Usually the lowest-content entry point","May not include later expansions or cosmetic packs"],examples:["A standard PC or console release","A base-game licence on Steam, Epic Games Store, PlayStation or Xbox"],check:["Exact title and release","Platform/storefront and account region","Whether the game is included or separately required for DLC"]},
+      "Deluxe edition": {what:"A premium edition that adds selected digital extras to the base game. The contents vary by title.",benefits:["May include cosmetic items, bonus missions or digital extras","Can bundle selected add-ons","Does not automatically include every future expansion"],examples:["A publisher-defined Deluxe or Premium edition","A title-specific edition with a documented bonus-content list"],check:["Exact itemised bonus-content list","Whether the base game is included","Platform parity and upgrade eligibility"]},
+      "Expansion / DLC": {what:"Additional downloadable content that extends a compatible base game.",benefits:["New story chapters, maps, characters or gameplay systems","Can extend an existing game without buying a separate title"],examples:["Story expansions","Map packs and character packs"],check:["Required base game","Correct platform and edition","Region and bundle exclusions"]},
+      "Game upgrade": {what:"A defined upgrade from one edition or platform generation to another.",benefits:["May unlock additional features or a higher edition","Can preserve eligible ownership while changing access tier"],examples:["Standard-to-Deluxe upgrade where officially offered","Cross-generation upgrade paths where supported"],check:["Eligible owned edition","Upgrade price/terms on the official store","Save-data and platform transfer rules"]}
+    },
+    "Game Currency & Top-Ups": {
+      "In-game currency pack": {what:"A fixed denomination of a game's own virtual currency, credited to an eligible player account.",benefits:["Used for eligible in-game cosmetics or content","Different denominations can suit different spending plans"],examples:["Valorant Points (VP)","Fortnite V-Bucks","BGMI UC","Call of Duty Points (CP)"],check:["Correct game and platform","Account region and eligible account","Official denomination and bonus rules; avoid third-party account sharing"]},
+      "Wallet top-up": {what:"Adds funds to a digital storefront wallet rather than to a specific game's currency balance.",benefits:["Can be used across eligible store purchases","Lets the account holder choose the eventual content"],examples:["Steam Wallet funds","PlayStation Store wallet credit","Xbox/Microsoft account balance"],check:["Store region and currency","Redemption restrictions","Whether the balance can be used for the intended item"]},
+      "Points / credits": {what:"A title- or service-specific balance that is separate from general platform wallet funds.",benefits:["May unlock game items or eligible services","Keeps game-specific and storefront balances distinct"],examples:["Publisher-issued points or credits","A game-specific premium credit balance"],check:["Issuing publisher","Eligible platform/account","Expiry, transfer and refund terms"]},
+      "Season / event tokens": {what:"Limited-purpose currency earned or used during a defined season or event.",benefits:["Can unlock event rewards","May be tied to a particular progression track"],examples:["Event tokens","Seasonal reward currency"],check:["Event end date","Eligible reward catalogue","Whether unused tokens expire or convert"]}
+    },
+    "Passes & Subscriptions": {
+      "Monthly membership": {what:"A recurring plan that grants the benefits stated by the platform or publisher for a monthly billing period.",benefits:["Time-limited access to a stated catalogue or service","May include online features or monthly rewards"],examples:["Xbox Game Pass monthly plans","PlayStation Plus monthly plans"],check:["Exact tier and current catalogue","Renewal date and cancellation terms","Device, account and region eligibility"]},
+      "Annual membership": {what:"A longer-duration membership plan, where the provider offers an annual term.",benefits:["Longer access period","May have different effective cost or included benefits than monthly plans"],examples:["Annual console-network memberships where offered","Annual publisher service plans"],check:["Whether annual billing is currently offered","Full term and renewal price","Cancellation/refund conditions"]},
+      "Season pass": {what:"A game-specific pass that unlocks a season's progression rewards or a defined collection of content.",benefits:["Progression rewards across a season","May include premium reward tracks or content drops"],examples:["BGMI Royale Pass","Call of Duty Battle Pass","Fortnite Battle Pass"],check:["Current season and end date","Free versus premium reward track","Platform/account linkage and included currency"]},
+      "Extra content bundle": {what:"A grouped set of add-ons or content entitlements sold or issued together.",benefits:["Combines related add-ons","Can make included content easier to identify"],examples:["Character or operator packs","Cosmetic bundles and expansion collections"],check:["Itemised contents","Base-game requirement","Duplicate ownership and platform compatibility"]}
+    },
+    "Gift Cards & Wallets": {
+      "Digital gift card": {what:"A prepaid code or digital voucher for a specified storefront and region.",benefits:["Can be gifted","Lets the recipient choose eligible store content"],examples:["Steam gift cards","PlayStation Store gift cards","Nintendo eShop cards"],check:["Country/region match","Currency and denomination","Redemption and expiry terms"]},
+      "Store wallet credit": {what:"Funds added to a platform's account wallet for eligible purchases on that storefront.",benefits:["Can cover eligible games and add-ons","Keeps spending within a platform balance"],examples:["Steam Wallet","PlayStation wallet","Xbox/Microsoft balance"],check:["Account country","Currency conversion restrictions","Excluded purchase types"]},
+      "Wallet top-up": {what:"A balance addition for an existing platform account.",benefits:["Adds funds without selecting a specific game","Useful when the intended purchase is not yet chosen"],examples:["Store credit top-up","Platform wallet denomination"],check:["Official top-up route","Correct account region","No password or account handover should be required"]}
+    },
+    "GameZone Bundles": {
+      "Gaming essentials bundle": {what:"A curated planning group of selected gaming essentials.",benefits:["Shows how items fit a use case","Makes inclusions and compatibility easier to review"],examples:["Controller + headset + charging accessories","Keyboard + mouse + mousepad"],check:["Exact included items","Platform compatibility","Whether each item is optional or required"]},
+      "Game + currency bundle": {what:"A planning concept pairing a game licence with a related currency or add-on entitlement.",benefits:["Makes the base game and optional extras distinct","Helps compare the total content package"],examples:["Base game plus a publisher-issued currency pack"],check:["Both entitlements are official and compatible","Same platform and region","No duplicate or already-owned content"]},
+      "Starter pack": {what:"A small curated group intended to help someone begin with a game or platform ecosystem.",benefits:["Introduces useful first items","Can separate essentials from optional upgrades"],examples:["Starter accessory set","New-player content overview"],check:["What is actually included","Account and platform requirements","Any time-limited entitlement terms"]}
+    }
+  };
+  const data = common[category]?.[option.title] || {what:option.detail,benefits:["Compare the included access and any restrictions","Check whether the item is permanent, recurring or time-limited"],examples:["Provider-specific formats vary by title and platform"],check:["Official provider description","Platform and account region","Validity, renewal and eligibility"]};
+  return `<div class="digital-option-detail-head"><div><span>FORMAT EXPLAINED</span><h4>${escapeHTML(option.title)}</h4></div><span class="digital-detail-category">${escapeHTML(category)}</span></div><p class="digital-option-what">${escapeHTML(data.what)}</p><div class="digital-option-detail-grid"><section><h5>What you may get</h5><ul>${data.benefits.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Common examples</h5><ul>${data.examples.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Check before choosing</h5><ul>${data.check.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section></div><p class="digital-detail-note">Examples are for understanding, not offers. Features and availability can change by title, season, storefront and region. Confirm details with the official publisher or platform.</p>`;
 }
 function renderDigitalOptions(name) {
   const panel = document.getElementById('digital-options-panel');
@@ -2132,16 +2292,18 @@ function renderDigitalOptions(name) {
       <div><span class="digital-options-kicker">OPTION PROFILES</span><h3>${escapeHTML(name)}</h3></div>
       <span class="digital-options-count">${options.length} formats</span>
     </div>
+    <p class="digital-options-intro">${digitalCategoryIntro(name)}</p>
     <div class="digital-option-grid">
       ${options.map((option, index) => `
         <button type="button" class="digital-option-card" data-digital-option="${index}" aria-pressed="false">
           <span class="digital-option-tag">${escapeHTML(option.tag)}</span>
           <strong>${escapeHTML(option.title)}</strong>
           <span>${escapeHTML(option.detail)}</span>
-          <em>Select option <b aria-hidden="true">＋</b></em>
+          <em>Explore this format <b aria-hidden="true">＋</b></em>
         </button>`).join('')}
     </div>
-    <p class="digital-selection-note" id="digital-selection-note">Select an option to add it to your planning shortlist. ${item ? 'Platform and region still need checking.' : ''}</p>
+    <div class="digital-option-detail" id="digital-option-detail" hidden aria-live="polite"></div>
+    <p class="digital-selection-note" id="digital-selection-note">Choose a format to see what it includes, common examples and what to verify. ${item ? 'Platform and account region matter.' : ''}</p>
     <small class="digital-options-disclaimer">Planning profiles only · no live offers, prices, stock, payment or code delivery.</small>
   `;
 }
@@ -2918,7 +3080,9 @@ if (digitalOption) {
   });
   const option = DIGITAL_OPTION_PROFILES[selectedDigitalCategory]?.[Number(selectedDigitalOption)];
   const note = document.getElementById('digital-selection-note');
-  if (note && option) note.textContent = `Selected for your shortlist: ${option.title}. Confirm platform and region before choosing an actual product.`;
+  const detail = document.getElementById('digital-option-detail');
+  if (note && option) note.textContent = `You are viewing: ${option.title}. Use the guide below to understand the format and check compatibility.`;
+  if (detail && option) { detail.innerHTML = digitalOptionDetailMarkup(selectedDigitalCategory, option); detail.hidden = false; }
   return;
 }
 const focusBuildSlot = event.target.closest('[data-focus-build-slot]');
