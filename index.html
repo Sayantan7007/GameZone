@@ -738,7 +738,7 @@ html[data-theme="dark"] .category-media-pending,html[data-theme="dark"] .product
 .digital-option-detail-grid h5{margin:0 0 10px;font-size:11px;letter-spacing:.04em}
 .digital-option-detail-grid ul{margin:0;padding-left:18px}
 .digital-option-detail-grid li{margin:0 0 8px;font-size:11px;line-height:1.55;color:var(--muted)}
-.digital-detail-note,.digital-options-disclaimer{display:block;margin-top:15px;font-size:10px;line-height:1.6;color:var(--muted)}
+.digital-detail-note{display:block;margin-top:15px;font-size:10px;line-height:1.6;color:var(--muted)}
 .digital-selection-note{margin:16px 0 0!important;font-size:11px;font-weight:650;color:var(--ink-soft)}
 /* Form controls share one predictable appearance in light and dark modes. */
 .builder-settings-grid select,.builder-settings-grid input,.builder-slot select,.builder-slot input,.builder-summary select,.builder-summary input,.performance-controls select,.performance-controls input,.catalogue-refinements select{
@@ -768,7 +768,41 @@ html[data-theme="dark"] .filter-chip.is-active{background:#29466c!important;bord
 @media(max-width:700px){.digital-intro-band{grid-template-columns:1fr!important;gap:16px!important}.digital-intro-band>p{justify-self:start}.digital-option-detail-grid{grid-template-columns:1fr}.digital-options-heading{align-items:flex-start;flex-direction:column}.digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:520px){.digital-category-grid,.digital-option-grid{grid-template-columns:1fr!important}.digital-category-card{min-height:0}.digital-category-card p{min-height:0}.digital-cat-visual{height:175px!important}.digital-options-panel{padding:17px!important}.digital-option-detail{padding:15px}.digital-option-detail-head{align-items:flex-start;flex-direction:column}.digital-teaser-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
-<style id="gamezone-platform-inline-marks">.platform-inline-mark{display:block;width:19px!important;height:19px!important;color:#fff!important;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}.digital-reference-block .platform-inline-mark{width:17px!important;height:17px!important;color:#344b68!important}.platform-logo-wrap{color:#fff}</style></head>
+<style id="gamezone-platform-inline-marks">.platform-inline-mark{display:block;width:19px!important;height:19px!important;color:#fff!important;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}.digital-reference-block .platform-inline-mark{width:17px!important;height:17px!important;color:#344b68!important}.platform-logo-wrap{color:#fff}</style><style id="digital-library-redesign-2026-12-23">
+.digital-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;align-items:stretch}
+.digital-category-card{padding:0!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border:1px solid var(--line-strong)!important;border-radius:16px!important;background:var(--paper)!important;box-shadow:0 8px 24px rgba(15,31,52,.08)!important;transition:transform .18s,border-color .18s,box-shadow .18s}
+.digital-category-card:hover,.digital-category-card.is-selected{transform:translateY(-3px);border-color:var(--blue)!important;box-shadow:0 14px 34px rgba(15,31,52,.14)!important}
+.digital-cat-visual{height:190px!important;min-height:190px!important;width:100%!important;margin:0!important;position:relative!important;overflow:hidden!important;background:#15263d!important;border:0!important}
+.digital-category-photo{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;filter:saturate(.92)!important;transition:transform .35s ease!important}
+.digital-category-card:hover .digital-category-photo{transform:scale(1.045)}
+.digital-category-photo-shade{position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(8,18,32,.03) 30%,rgba(8,18,32,.5) 100%)!important}
+.digital-category-copy{padding:20px 21px 22px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;flex:1!important;gap:10px!important}
+.digital-category-index{font-size:9px!important;letter-spacing:.14em!important;font-weight:850!important;color:var(--blue)!important}
+.digital-category-card h3{font-size:19px!important;line-height:1.2!important;margin:0!important;color:var(--ink)!important}
+.digital-category-card p{font-size:12px!important;line-height:1.65!important;margin:0!important;color:var(--muted)!important;min-height:60px}
+.digital-platform-list{width:100%;padding:11px 0 13px!important;border-top:1px solid var(--line)!important;display:flex!important;flex-direction:column!important;gap:5px!important}
+.digital-platform-list span{font-size:8px!important;letter-spacing:.13em!important;text-transform:uppercase!important;color:var(--muted)!important;font-weight:800!important}
+.digital-platform-list strong{font-size:10px!important;line-height:1.5!important;color:var(--ink-soft)!important;font-weight:700!important}
+.digital-category-action{width:100%!important;display:flex!important;justify-content:space-between!important;align-items:center!important;margin-top:auto!important;padding:12px 14px!important;border:1px solid var(--line-strong)!important;border-radius:9px!important;background:var(--surface-soft)!important;color:var(--ink)!important;font-size:12px!important;font-weight:800!important;cursor:pointer}
+.digital-category-action:hover{background:var(--surface-blue)!important;border-color:var(--blue)!important;color:var(--blue)!important}
+.digital-options-panel{display:none!important}
+.digital-options-panel.is-open:not([hidden]){display:block!important;position:fixed!important;z-index:10020!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(1120px,calc(100vw - 36px))!important;max-height:min(84vh,900px)!important;overflow:auto!important;margin:0!important;padding:clamp(22px,3vw,38px)!important;border:1px solid var(--line-strong)!important;border-radius:18px!important;background:var(--paper)!important;box-shadow:0 0 0 100vmax rgba(5,12,23,.76),0 28px 90px rgba(0,0,0,.4)!important}
+.digital-options-close{position:sticky!important;float:right!important;top:0!important;margin:-8px -8px 4px 12px!important;width:38px!important;height:38px!important;border:1px solid var(--line-strong)!important;border-radius:50%!important;background:var(--surface-soft)!important;color:var(--ink)!important;font-size:25px!important;line-height:1!important;cursor:pointer!important;z-index:2!important}
+.digital-options-heading{clear:both!important}
+.digital-option-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.digital-option-card{min-height:170px!important}
+.digital-options-disclaimer{display:none!important}
+.digital-selection-note{margin-top:13px!important}
+.digital-option-detail{scroll-margin:20px}
+html[data-theme="dark"] .digital-category-card{background:#132238!important;border-color:#344b67!important}
+html[data-theme="dark"] .digital-category-index{color:#a9c6ff!important}
+html[data-theme="dark"] .digital-category-card h3{color:#f2f6fc!important}
+html[data-theme="dark"] .digital-platform-list strong{color:#d1dced!important}
+html[data-theme="dark"] .digital-category-action{background:#1a2d45!important;border-color:#405875!important;color:#f0f5fc!important}
+html[data-theme="dark"] .digital-options-panel.is-open{background:#101d2e!important;border-color:#405875!important}
+@media(max-width:900px){.digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.digital-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.digital-category-grid,.digital-option-grid{grid-template-columns:1fr!important}.digital-cat-visual{height:170px!important;min-height:170px!important}.digital-category-card p{min-height:0}.digital-options-panel.is-open:not([hidden]){width:calc(100vw - 20px)!important;max-height:90vh!important;padding:18px!important;border-radius:13px!important}.digital-options-heading h3{font-size:21px!important}.digital-option-detail-grid{grid-template-columns:1fr!important}}
+</style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="announcement-bar">
@@ -1030,7 +1064,7 @@ html[data-theme="dark"] .filter-chip.is-active{background:#29466c!important;bord
 <div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE DIGITAL LIBRARY / 04</p><h1 id="digital-title">Your next unlock<br> starts <em>here.</em></h1></div><p>Digital products are not one-size-fits-all. Platform, account region, edition and validity define what is actually usable.</p></div>
 </div>
 <div class="wrap digital-page-wrap">
-<div class="digital-intro-band"><div><p class="eyebrow">FIVE DIGITAL CATEGORIES</p><h2>Choose the kind<br> of <em>access.</em></h2></div><p>Choose a category to see the available formats and planning options.</p></div>
+<div class="digital-intro-band"><div><p class="eyebrow">GAMES / PASSES / DIGITAL CONTENT</p><h2>Explore the<br> <em>digital world.</em></h2></div><p>Compare game editions, in-game currencies, seasonal passes, subscriptions and digital wallets — with clear explanations of what each includes.</p></div>
 <div class="digital-category-grid" id="digital-category-grid"></div>
 <section class="digital-options-panel" id="digital-options-panel" aria-live="polite" hidden></section>
 </div>
@@ -2222,20 +2256,20 @@ const host = document.getElementById('digital-category-grid');
 if (!host) return;
 const digitalItems = categories.filter(item => item.type === 'digital');
 host.innerHTML = digitalItems.map((item, index) => {
-  const visual = digitalCategoryGlyphMarkup(item.name);
   const visualMedia = DIGITAL_CATEGORY_MEDIA[item.name];
   const selected = selectedDigitalCategory === item.name;
+  const platforms = DIGITAL_BRANDS[item.name] || [];
+  const platformLabels = platforms.map(slug => BRAND_LABELS[slug] || slug).join(' · ');
   return `
 <article class="digital-category-card${selected ? ' is-selected' : '' }" data-digital-category="${escapeHTML(item.name)}">
-  <div class="digital-cat-visual">${visualMedia ? `<img class="digital-category-photo" src="${escapeHTML(visualMedia.src)}" alt="${escapeHTML(visualMedia.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="digital-category-photo-shade" aria-hidden="true"></span>${visual}</div>
-  <div class="digital-reference-block">
-    <small class="digital-reference-title">PLATFORM OPTIONS</small>
-    <div class="digital-brand-grid">${digitalBrandMarkup(item.name)}</div>
+  <div class="digital-cat-visual">${visualMedia ? `<img class="digital-category-photo" src="${escapeHTML(visualMedia.src)}" alt="${escapeHTML(visualMedia.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="digital-category-photo-shade" aria-hidden="true"></span></div>
+  <div class="digital-category-copy">
+    <span class="digital-category-index">0${index + 1} / DIGITAL CATEGORY</span>
+    <h3>${escapeHTML(item.name)}</h3>
+    <p>${escapeHTML(item.scope)}</p>
+    <div class="digital-platform-list"><span>Platforms</span><strong>${escapeHTML(platformLabels || 'Varies by game')}</strong></div>
+    <button type="button" class="digital-category-action" data-digital-category-trigger aria-controls="digital-options-panel" aria-haspopup="dialog" aria-pressed="${selected}" aria-label="View options for ${escapeHTML(item.name)}">Explore options <b aria-hidden="true">↗</b></button>
   </div>
-  <span>0${index + 1} / DIGITAL CATEGORY</span>
-  <h3>${escapeHTML(item.name)}</h3>
-  <p>${escapeHTML(item.scope)}</p>
-  <button type="button" class="digital-category-action" data-digital-category-trigger aria-controls="digital-options-panel" aria-pressed="${selected}" aria-label="View options for ${escapeHTML(item.name)}">View options <b aria-hidden="true">↗</b></button>
 </article>`;
 }).join('');
 }
@@ -2245,7 +2279,7 @@ function digitalCategoryIntro(name) {
     "Game Currency & Top-Ups":"Learn what a game's virtual currency buys, how denominations work and which account or platform receives the balance.",
     "Passes & Subscriptions":"Compare recurring memberships, seasonal content and game-specific passes by access period, included benefits and renewal terms.",
     "Gift Cards & Wallets":"Understand wallet denominations, supported storefronts, region restrictions and redemption rules.",
-    "GameZone Bundles":"Explore curated combinations as planning concepts. Each bundle should list its contents and compatibility clearly."
+    "GameZone Bundles":"Explore curated combinations of games, passes, digital content and compatible platform services."
   };
   return copy[name] || "Explore the formats, benefits and compatibility requirements before making a decision.";
 }
@@ -2281,7 +2315,7 @@ function digitalOptionDetailMarkup(category, option) {
     }
   };
   const data = common[category]?.[option.title] || {what:option.detail,benefits:["Compare the included access and any restrictions","Check whether the item is permanent, recurring or time-limited"],examples:["Provider-specific formats vary by title and platform"],check:["Official provider description","Platform and account region","Validity, renewal and eligibility"]};
-  return `<div class="digital-option-detail-head"><div><span>FORMAT EXPLAINED</span><h4>${escapeHTML(option.title)}</h4></div><span class="digital-detail-category">${escapeHTML(category)}</span></div><p class="digital-option-what">${escapeHTML(data.what)}</p><div class="digital-option-detail-grid"><section><h5>What you may get</h5><ul>${data.benefits.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Common examples</h5><ul>${data.examples.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Check before choosing</h5><ul>${data.check.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section></div><p class="digital-detail-note">Examples are for understanding, not offers. Features and availability can change by title, season, storefront and region. Confirm details with the official publisher or platform.</p>`;
+  return `<div class="digital-option-detail-head"><div><span>FORMAT EXPLAINED</span><h4>${escapeHTML(option.title)}</h4></div><span class="digital-detail-category">${escapeHTML(category)}</span></div><p class="digital-option-what">${escapeHTML(data.what)}</p><div class="digital-option-detail-grid"><section><h5>What you may get</h5><ul>${data.benefits.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Common examples</h5><ul>${data.examples.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Check before choosing</h5><ul>${data.check.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section></div><p class="digital-detail-note">Features and availability can change by title, season, storefront and region. Confirm details with the official publisher or platform.</p>`;
 }
 function renderDigitalOptions(name) {
   const panel = document.getElementById('digital-options-panel');
@@ -2290,10 +2324,15 @@ function renderDigitalOptions(name) {
   const item = categories.find(entry => entry.name === name);
   selectedDigitalOption = '';
   panel.hidden = false;
+  panel.classList.add('is-open');
+  panel.setAttribute('role','dialog');
+  panel.setAttribute('aria-modal','true');
+  panel.setAttribute('aria-label', name + ' options');
   panel.dataset.category = name;
   panel.innerHTML = `
+    <button type="button" class="digital-options-close" data-close-digital-options aria-label="Close options">×</button>
     <div class="digital-options-heading">
-      <div><span class="digital-options-kicker">OPTION PROFILES</span><h3>${escapeHTML(name)}</h3></div>
+      <div><span class="digital-options-kicker">EXPLORE THE FORMATS</span><h3>${escapeHTML(name)}</h3></div>
       <span class="digital-options-count">${options.length} formats</span>
     </div>
     <p class="digital-options-intro">${digitalCategoryIntro(name)}</p>
@@ -2308,8 +2347,16 @@ function renderDigitalOptions(name) {
     </div>
     <div class="digital-option-detail" id="digital-option-detail" hidden aria-live="polite"></div>
     <p class="digital-selection-note" id="digital-selection-note">Choose a format to see what it includes, common examples and what to verify. ${item ? 'Platform and account region matter.' : ''}</p>
-    <small class="digital-options-disclaimer">Planning profiles only · no live offers, prices, stock, payment or code delivery.</small>
   `;
+}
+function closeDigitalOptions() {
+  const panel = document.getElementById('digital-options-panel');
+  if (!panel) return;
+  panel.classList.remove('is-open');
+  panel.hidden = true;
+  panel.removeAttribute('aria-modal');
+  selectedDigitalOption = '';
+  document.querySelectorAll('[data-digital-category-trigger]').forEach(button => button.setAttribute('aria-pressed','false'));
 }
 function openCategory(name) {
 const item = categories.find(entry => entry.name === name);
@@ -3059,6 +3106,10 @@ if (themeToggle) {
   applyTheme(isDark ? 'cotton' : 'dark', true);
   return;
 }
+const digitalClose = event.target.closest('[data-close-digital-options]');
+if (digitalClose) { closeDigitalOptions(); return; }
+const openDigitalPanel = document.getElementById('digital-options-panel');
+if (openDigitalPanel?.classList.contains('is-open') && event.target === openDigitalPanel) { closeDigitalOptions(); return; }
 const digitalTrigger = event.target.closest('[data-digital-category-trigger]');
 const digitalCategory = digitalTrigger?.closest('[data-digital-category]');
 if (digitalCategory && digitalTrigger) {
@@ -3071,6 +3122,8 @@ if (digitalCategory && digitalTrigger) {
     button.setAttribute('aria-pressed', String(button.closest('[data-digital-category]') === digitalCategory));
   });
   renderDigitalOptions(selectedDigitalCategory);
+  document.getElementById('digital-options-panel')?.scrollIntoView({behavior:'smooth',block:'center'});
+  document.querySelector('.digital-options-close')?.focus({preventScroll:true});
   return;
 }
 const digitalOption = event.target.closest('[data-digital-option]');
