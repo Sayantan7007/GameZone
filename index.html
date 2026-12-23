@@ -2459,13 +2459,6 @@ function renderDigitalOptions(name) {
   if (!panel) return;
   const options = DIGITAL_OPTION_PROFILES[name] || [];
   selectedDigitalOption = '0';
-  panel.hidden = false;
-  panel.classList.add('is-open');
-  document.body.style.overflow = 'hidden';
-  panel.setAttribute('role','dialog');
-  panel.setAttribute('aria-modal','true');
-  panel.setAttribute('aria-label', name + ' options');
-  panel.dataset.category = name;
   panel.innerHTML = `
     <div class="digital-dialog-head">
       <div class="digital-options-heading">
@@ -2489,6 +2482,14 @@ function renderDigitalOptions(name) {
     </div>
     <div class="digital-dialog-foot"><span>Showing ${options.length} entries</span><span>Choose any entry to compare its features and requirements</span></div>
   `;
+  // Build the full content before revealing the dialog so a rendering error cannot expose an empty white shell.
+  panel.hidden = false;
+  panel.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  panel.setAttribute('role','dialog');
+  panel.setAttribute('aria-modal','true');
+  panel.setAttribute('aria-label', name + ' options');
+  panel.dataset.category = name;
 }
 function closeDigitalOptions() {
   const panel = document.getElementById('digital-options-panel');
