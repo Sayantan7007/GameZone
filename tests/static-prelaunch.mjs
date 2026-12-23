@@ -59,6 +59,9 @@ try {
   detailMarkup = sandbox.detailMarkup;
 } catch(error) { detailError = error.message; }
 check('Digital detail renderer accepts catalogue example strings', Boolean(detailMarkup) && detailMarkup.includes('GTA V base game') && detailMarkup.includes('Expanded &amp; Enhanced release'), detailError || 'string examples safely converted to list items');
+const digitalRenderFn = html.slice(html.indexOf('function renderDigitalOptions('), html.indexOf('function closeDigitalOptions(', html.indexOf('function renderDigitalOptions(')));
+check('Digital Library renders content before opening the dialog', digitalRenderFn.indexOf('panel.innerHTML =') >= 0 && digitalRenderFn.indexOf('panel.innerHTML =') < digitalRenderFn.indexOf('panel.hidden = false'), 'render-first, reveal-after-success');
+
 const result = { startedAt:new Date().toISOString(), scriptBlocks:scripts.length, localAssetReferences:refs.length, checks, passed:checks.filter(x=>x.pass).length, failed:checks.filter(x=>!x.pass).length };
 console.log('STATIC QA SUMMARY',JSON.stringify(result,null,2));
 if(result.failed) process.exitCode=1;
