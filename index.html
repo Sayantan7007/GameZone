@@ -1173,8 +1173,8 @@ function digitalCategoryGlyphMarkup(itemName) {
 }
 function digitalBrandMarkup(itemName) {
   const brands = DIGITAL_BRANDS[itemName] || [];
-  if (!brands.length) return '<span class="digital-reference-name">No platform listed</span>';
-  return `<span class="digital-reference-name">${brands.map(slug => escapeHTML(BRAND_LABELS[slug] || slug)).join(' · ')}</span>`;
+  if (!brands.length) return '<span class="digital-reference-name">Platform varies by title</span>';
+  return brands.map(slug => platformBrandMarkup(slug, 'brand-mark')).join('');
 }
 function renderHomePlatformBrands() {
   const host = document.getElementById('home-platform-brand-grid');
@@ -2248,8 +2248,8 @@ function digitalCategoryIntro(name) {
 function digitalOptionDetailMarkup(category, option) {
   const common = {
     "Digital Games & Editions": {
-      "Standard edition": {what:"The core game licence for one supported platform or storefront.",benefits:["Access to the base game","Usually the lowest-content entry point","May not include later expansions or cosmetic packs"],examples:["A standard PC or console release","A base-game licence on Steam, Epic Games Store, PlayStation or Xbox"],check:["Exact title and release","Platform/storefront and account region","Whether the game is included or separately required for DLC"]},
-      "Deluxe edition": {what:"A premium edition that adds selected digital extras to the base game. The contents vary by title.",benefits:["May include cosmetic items, bonus missions or digital extras","Can bundle selected add-ons","Does not automatically include every future expansion"],examples:["A publisher-defined Deluxe or Premium edition","A title-specific edition with a documented bonus-content list"],check:["Exact itemised bonus-content list","Whether the base game is included","Platform parity and upgrade eligibility"]},
+      "Standard edition": {what:"The core game licence for one supported platform or storefront.",benefits:["Access to the base game","Usually the lowest-content entry point","May not include later expansions or cosmetic packs"],examples:["GTA V / GTA VI: compare the exact title, platform release and official edition listing; do not assume bonus content or cross-platform ownership","A base-game licence on Steam, Epic Games Store, PlayStation or Xbox"],check:["Exact title and release","Platform/storefront and account region","Whether the game is included or separately required for DLC"]},
+      "Deluxe edition": {what:"A premium edition that adds selected digital extras to the base game. The contents vary by title.",benefits:["May include cosmetic items, bonus missions or digital extras","Can bundle selected add-ons","Does not automatically include every future expansion"],examples:["GTA V: check the exact Premium / bundle contents on the selected storefront","GTA VI: use the publisher's final edition breakdown when officially listed; do not infer bonuses from the title name","Any title-specific Deluxe or Premium edition with a documented bonus-content list"],check:["Exact itemised bonus-content list","Whether the base game is included","Platform parity and upgrade eligibility"]},
       "Expansion / DLC": {what:"Additional downloadable content that extends a compatible base game.",benefits:["New story chapters, maps, characters or gameplay systems","Can extend an existing game without buying a separate title"],examples:["Story expansions","Map packs and character packs"],check:["Required base game","Correct platform and edition","Region and bundle exclusions"]},
       "Game upgrade": {what:"A defined upgrade from one edition or platform generation to another.",benefits:["May unlock additional features or a higher edition","Can preserve eligible ownership while changing access tier"],examples:["Standard-to-Deluxe upgrade where officially offered","Cross-generation upgrade paths where supported"],check:["Eligible owned edition","Upgrade price/terms on the official store","Save-data and platform transfer rules"]}
     },
