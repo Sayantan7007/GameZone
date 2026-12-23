@@ -831,7 +831,7 @@ html[data-theme="dark"] .digital-options-panel.is-open{background:#101d2e!import
 .digital-option-detail-head>div>span{font-size:9px!important;letter-spacing:.16em!important;font-weight:850!important;color:#5479a8!important}
 .digital-detail-category{padding:6px 10px!important;border:1px solid #dce4ee!important;border-radius:999px!important;background:#f3f6fa!important;font-size:9px!important;font-weight:750!important;color:#60738c!important}
 .digital-option-what{max-width:unset!important;margin:0!important;font-size:13px!important;line-height:1.75!important;color:#52657d!important}
-.digital-option-detail-grid{grid-template-columns:1fr!important;gap:10px!important;margin-top:20px!important}
+.digital-option-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin-top:20px!important}
 .digital-option-detail-grid section{padding:14px 16px!important;border:1px solid #e0e6ee!important;border-radius:10px!important;background:#f8fafd!important}
 .digital-option-detail-grid h5{margin:0 0 9px!important;font-size:11px!important;color:#253c58!important}
 .digital-option-detail-grid ul{margin:0!important;padding-left:17px!important}
@@ -866,7 +866,7 @@ html[data-theme="dark"] .digital-option-detail-grid li,html[data-theme="dark"] .
 .digital-option-card .digital-option-tag{grid-column:1/-1!important;grid-row:1!important}
 .digital-option-card strong{grid-column:1/-1!important;grid-row:2!important}
 .digital-option-card>span:not(.digital-option-tag){grid-column:1/-1!important;grid-row:3!important}
-.digital-option-detail{padding:18px!important}
+.digital-option-detail{padding:18px!important}.digital-option-detail-grid{grid-template-columns:1fr!important}
 .digital-option-detail-head h4{font-size:21px!important}
 .digital-dialog-foot{font-size:8px!important}
 }
@@ -1199,7 +1199,7 @@ const digitalEntry = (title, tag, detail, examples, what) => ({
 const DIGITAL_OPTION_PROFILES = {
   "Digital Games & Editions": [
     digitalEntry("Grand Theft Auto V — Editions","GAME EDITION","Compare the base release and expanded or premium bundles by platform.","GTA V base game; Premium Edition content; Expanded & Enhanced release","A long-running open-world title with different release generations and bundle contents. The included extras depend on the exact storefront listing."),
-    digitalEntry("Grand Theft Auto VI — Release Editions","UPCOMING RELEASE","Follow the publisher's confirmed release and edition information.","Rockstar Games official GTA VI announcements and store listings","Edition names and bonus contents should only be treated as confirmed when Rockstar Games publishes the final breakdown."),
+    digitalEntry("Grand Theft Auto VI — Editions & Content","GAME EDITION","Compare the officially published game edition and content information for the selected platform.","Rockstar Games official GTA VI announcements; official platform store listing","Use the publisher's current edition breakdown. Treat bonus content, early access and bundle details as confirmed only when listed by Rockstar Games."),
     digitalEntry("Red Dead Redemption 2 — Editions","GAME EDITION","Understand the base release and edition-specific digital extras.","Standard Edition; Special Edition; Ultimate Edition","A story-driven open-world game with edition tiers that historically differ by bonus missions, items and online content."),
     digitalEntry("Cyberpunk 2077 — Editions","GAME EDITION","Compare the base game with complete or bundled editions.","Standard game; Ultimate Edition; Phantom Liberty expansion","Edition bundles can combine the base game with a major expansion; verify platform-specific contents."),
     digitalEntry("Elden Ring — Editions","GAME EDITION","Compare base-game access and bundled expansion content.","Standard Edition; Shadow of the Erdtree Edition; expansion","A base-game licence and its expansion are distinct entitlements unless included in a bundle."),
