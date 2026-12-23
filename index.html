@@ -5048,5 +5048,63 @@ html[data-theme="dark"] .builder-preview-copy small,html[data-theme="dark"] .bui
 #tab-pc>span,#tab-server>span{color:#1D5BBF!important;}
 #view-about .page-masthead .masthead-inner>p{color:#52627A!important;}
 html[data-theme="dark"] #tab-pc>span,html[data-theme="dark"] #tab-server>span,html[data-theme="dark"] #view-about .page-masthead .masthead-inner>p{color:#C7D4E5!important;}
+
+/* Digital Library dialog viewport and fixed-header correction. */
+.digital-options-panel.is-open:not([hidden]){
+  display:flex!important;
+  flex-direction:column!important;
+  position:fixed!important;
+  z-index:10050!important;
+  top:max(112px,calc(env(safe-area-inset-top,0px) + 104px))!important;
+  right:clamp(12px,3vw,44px)!important;
+  bottom:clamp(14px,3vh,28px)!important;
+  left:clamp(12px,3vw,44px)!important;
+  transform:none!important;
+  width:auto!important;
+  max-width:1320px!important;
+  max-height:none!important;
+  height:auto!important;
+  margin:0 auto!important;
+  padding:clamp(16px,2vw,28px)!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+.digital-dialog-head{flex:0 0 auto!important;min-width:0!important}
+.digital-dialog-content{
+  flex:1 1 0!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:hidden!important;
+  grid-template-columns:minmax(250px,.82fr) minmax(0,1.18fr)!important;
+  padding:14px 0!important;
+}
+.digital-option-grid{height:100%!important;max-height:none!important;min-height:0!important;align-content:start!important}
+.digital-detail-pane{height:100%!important;min-height:0!important}
+.digital-option-detail{height:100%!important;max-height:none!important;box-sizing:border-box!important}
+.digital-dialog-foot{flex:0 0 auto!important;min-height:26px!important}
+@media(max-width:760px){
+  .digital-options-panel.is-open:not([hidden]){
+    top:max(100px,calc(env(safe-area-inset-top,0px) + 92px))!important;
+    right:10px!important;bottom:10px!important;left:10px!important;
+    padding:14px!important;
+  }
+  .digital-dialog-content{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(130px,.8fr) minmax(0,1.2fr)!important;
+    gap:10px!important;
+  }
+  .digital-option-grid{max-height:none!important}
+  .digital-option-detail-grid{grid-template-columns:1fr!important}
+  .digital-dialog-foot{font-size:8px!important;flex-wrap:wrap!important}
+}
+@media(max-height:560px){
+  .digital-options-panel.is-open:not([hidden]){
+    top:92px!important;bottom:8px!important;padding:12px!important;
+  }
+  .digital-dialog-head .digital-options-intro{display:none!important}
+  .digital-dialog-content{padding:8px 0!important;gap:10px!important}
+  .digital-option-detail{padding:14px!important}
+  .digital-option-detail-grid{margin-top:10px!important}
+}
 </style></body>
 </html>
