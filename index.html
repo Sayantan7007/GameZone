@@ -2447,6 +2447,11 @@ function digitalOptionDetailMarkup(category, option) {
     }
   };
   const data = common[category]?.[option.title] || {what:option.what || option.detail,benefits:option.benefits || ["Understand what the format includes and how it is used","Compare the content or access tier with similar options","Check platform, account and regional compatibility"],examples:option.examples || ["Provider-specific formats vary by title and platform"],check:option.check || ["Official provider description","Platform and account region","Validity, renewal and eligibility"]};
+  // Catalogue entries may supply examples as a semicolon-separated string; normalise before rendering lists.
+  const asList = value => Array.isArray(value) ? value : String(value ?? "").split(/;\\s*/).map(item => item.trim()).filter(Boolean);
+  const benefits = asList(data.benefits);
+  const examples = asList(data.examples);
+  const checks = asList(data.check);
   return `<div class="digital-option-detail-head"><div><span>FORMAT EXPLAINED</span><h4>${escapeHTML(option.title)}</h4></div><span class="digital-detail-category">${escapeHTML(category)}</span></div><p class="digital-option-what">${escapeHTML(data.what)}</p><div class="digital-option-detail-grid"><section><h5>What you may get</h5><ul>${data.benefits.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Common examples</h5><ul>${data.examples.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Check before choosing</h5><ul>${data.check.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section></div><p class="digital-detail-note">Features and availability can change by title, season, storefront and region. Confirm details with the official publisher or platform.</p>`;
 }
 function renderDigitalOptions(name) {
