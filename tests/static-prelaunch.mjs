@@ -48,6 +48,16 @@ const categoryCounts = [...digitalBlock.matchAll(/"([^"]+)": \[/g)].map((match, 
 check('Digital Library has at least 15 entries in every category', categoryCounts.length===5 && categoryCounts.every(x=>x.count>=15), categoryCounts.map(x=>x.name+': '+x.count).join('; '));
 check('Digital Library uses a fixed split-view dialog', html.includes('digital-detail-pane') && html.includes('digital-dialog-content') && html.includes('position:fixed!important'), 'separate format index and persistent detail pane');
 check('Digital Library option selection does not trigger page scrolling', !html.includes("digital-options-panel')?.scrollIntoView") && !html.includes("digital-option-detail').scrollIntoView"), 'no forced scroll on category or option selection');
+const detailFn = html.match(/function digitalOptionDetailMarkup\\([\\s\\S]*?\\n}\\nfunction renderDigitalOptions\\(/)?.[0]?.replace(/\\nfunction renderDigitalOptions\\($/,'');
+let detailMarkup = '';
+let detailError = '';
+try {
+  const sandbox = { escapeHTML: value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])) };
+  vm.runInNewContext(detailFn + '\\ndetailMarkup = digitalOptionDetailMarkup("Digital Games & Editions", {title:"Grand Theft Auto V — Editions",tag:"GAME EDITION",detail:"Compare editions",examples:"GTA V base game; Premium Edition; Expanded & Enhanced release",what:"Compare game editions."});', sandbox);
+  detailMarkup = sandbox.detailMarkup;
+} catch(error) { detailError = error.message; }
+check('Digital detail renderer accepts catalogue example strings', Boolean(detailMarkup) && detailMarkup.includes('GTA V base game') && detailMarkup.includes('Expanded &amp; Enhanced release'), detailError || 'string examples safely converted to list items');
+
 const result = { startedAt:new Date().toISOString(), scriptBlocks:scripts.length, localAssetReferences:refs.length, checks, passed:checks.filter(x=>x.pass).length, failed:checks.filter(x=>!x.pass).length };
 console.log('STATIC QA SUMMARY',JSON.stringify(result,null,2));
 if(result.failed) process.exitCode=1;
