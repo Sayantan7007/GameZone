@@ -49,13 +49,13 @@ check('Digital Library has at least 15 entries in every category', categoryCount
 check('Digital Library uses a fixed split-view dialog', html.includes('digital-detail-pane') && html.includes('digital-dialog-content') && html.includes('position:fixed!important'), 'separate format index and persistent detail pane');
 check('Digital Library option selection does not trigger page scrolling', !html.includes("digital-options-panel')?.scrollIntoView") && !html.includes("digital-option-detail').scrollIntoView"), 'no forced scroll on category or option selection');
 const detailStart = html.indexOf('function digitalOptionDetailMarkup(');
-const detailEnd = html.indexOf('\\nfunction renderDigitalOptions(', detailStart);
+const detailEnd = html.indexOf('\nfunction renderDigitalOptions(', detailStart);
 const detailFn = detailStart >= 0 && detailEnd > detailStart ? html.slice(detailStart, detailEnd) : '';
 let detailMarkup = '';
 let detailError = '';
 try {
   const sandbox = { escapeHTML: value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])) };
-  vm.runInNewContext(detailFn + '\\ndetailMarkup = digitalOptionDetailMarkup("Digital Games & Editions", {title:"Grand Theft Auto V — Editions",tag:"GAME EDITION",detail:"Compare editions",examples:"GTA V base game; Premium Edition; Expanded & Enhanced release",what:"Compare game editions."});', sandbox);
+  vm.runInNewContext(detailFn + '\ndetailMarkup = digitalOptionDetailMarkup("Digital Games & Editions", {title:"Grand Theft Auto V — Editions",tag:"GAME EDITION",detail:"Compare editions",examples:"GTA V base game; Premium Edition; Expanded & Enhanced release",what:"Compare game editions."});', sandbox);
   detailMarkup = sandbox.detailMarkup;
 } catch(error) { detailError = error.message; }
 check('Digital detail renderer accepts catalogue example strings', Boolean(detailMarkup) && detailMarkup.includes('GTA V base game') && detailMarkup.includes('Expanded &amp; Enhanced release'), detailError || 'string examples safely converted to list items');
