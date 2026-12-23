@@ -2325,6 +2325,7 @@ function renderDigitalOptions(name) {
   selectedDigitalOption = '';
   panel.hidden = false;
   panel.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
   panel.setAttribute('role','dialog');
   panel.setAttribute('aria-modal','true');
   panel.setAttribute('aria-label', name + ' options');
@@ -2354,6 +2355,7 @@ function closeDigitalOptions() {
   if (!panel) return;
   panel.classList.remove('is-open');
   panel.hidden = true;
+  document.body.style.overflow = '';
   panel.removeAttribute('aria-modal');
   selectedDigitalOption = '';
   document.querySelectorAll('[data-digital-category-trigger]').forEach(button => button.setAttribute('aria-pressed','false'));
@@ -3223,6 +3225,12 @@ if (name === 'reset-pc' || name === 'reset-server') resetBuilder(type);
 }
 });
 document.addEventListener('keydown', event => {
+  const digitalPanel = document.getElementById('digital-options-panel');
+  if (event.key === 'Escape' && digitalPanel && !digitalPanel.hidden) {
+    event.preventDefault();
+    closeDigitalOptions();
+    return;
+  }
   const modal = document.getElementById('category-modal');
   if (!modal || modal.hidden) return;
   if (event.key === 'Escape') {
