@@ -38,6 +38,16 @@ const badWebp = webps.filter(name=>{
 });
 check('Nine local PC component assets have valid WebP signatures', badWebp.length===0, badWebp.join(', ')||'all nine valid');
 
+const digitalBlock = html.slice(html.indexOf('const DIGITAL_OPTION_PROFILES = {'), html.indexOf('\n};', html.indexOf('const DIGITAL_OPTION_PROFILES = {')) + 3);
+const digitalCounts = [...digitalBlock.matchAll(/digitalEntry\(/g)].length;
+const categoryCounts = [...digitalBlock.matchAll(/"([^"]+)": \[/g)].map((match, index, all) => {
+  const start = match.index + match[0].length;
+  const end = all[index+1]?.index ?? digitalBlock.indexOf('\n};', start);
+  return {name:match[1], count:[...digitalBlock.slice(start,end).matchAll(/digitalEntry\(/g)].length};
+});
+check('Digital Library has at least 15 entries in every category', categoryCounts.length===5 && categoryCounts.every(x=>x.count>=15), categoryCounts.map(x=>x.name+': '+x.count).join('; '));
+check('Digital Library uses a fixed split-view dialog', html.includes('digital-detail-pane') && html.includes('digital-dialog-content') && html.includes('position:fixed!important'), 'separate format index and persistent detail pane');
+check('Digital Library option selection does not trigger page scrolling', !html.includes("digital-options-panel')?.scrollIntoView") && !html.includes("digital-option-detail').scrollIntoView"), 'no forced scroll on category or option selection');
 const result = { startedAt:new Date().toISOString(), scriptBlocks:scripts.length, localAssetReferences:refs.length, checks, passed:checks.filter(x=>x.pass).length, failed:checks.filter(x=>!x.pass).length };
 console.log('STATIC QA SUMMARY',JSON.stringify(result,null,2));
 if(result.failed) process.exitCode=1;
