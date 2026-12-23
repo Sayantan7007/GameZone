@@ -768,7 +768,7 @@ html[data-theme="dark"] .filter-chip.is-active{background:#29466c!important;bord
 @media(max-width:700px){.digital-intro-band{grid-template-columns:1fr!important;gap:16px!important}.digital-intro-band>p{justify-self:start}.digital-option-detail-grid{grid-template-columns:1fr}.digital-options-heading{align-items:flex-start;flex-direction:column}.digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:520px){.digital-category-grid,.digital-option-grid{grid-template-columns:1fr!important}.digital-category-card{min-height:0}.digital-category-card p{min-height:0}.digital-cat-visual{height:175px!important}.digital-options-panel{padding:17px!important}.digital-option-detail{padding:15px}.digital-option-detail-head{align-items:flex-start;flex-direction:column}.digital-teaser-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
-</head>
+<style id="gamezone-platform-inline-marks">.platform-inline-mark{display:block;width:19px!important;height:19px!important;color:#fff!important;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}.digital-reference-block .platform-inline-mark{width:17px!important;height:17px!important;color:#344b68!important}.platform-logo-wrap{color:#fff}</style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="announcement-bar">
@@ -1122,8 +1122,6 @@ const BRAND_ICON_URLS = {
   steam:"https://cdn.simpleicons.org/steam/FFFFFF",
   epicgames:"https://cdn.simpleicons.org/epicgames/FFFFFF",
   playstation:"https://cdn.simpleicons.org/playstation/FFFFFF",
-  xbox:"https://cdn.simpleicons.org/xbox/FFFFFF",
-  nintendo:"https://cdn.simpleicons.org/nintendo/FFFFFF",
   ubisoft:"https://cdn.simpleicons.org/ubisoft/FFFFFF",
   gamezone:"assets/gamezone-approved-circular.svg"
 };
@@ -1146,9 +1144,15 @@ function platformBrandMarkup(slug, variant="brand-mark") {
   const label = BRAND_LABELS[slug] || slug;
   const iconUrl = BRAND_ICON_URLS[slug];
   const fallback = escapeHTML(label.slice(0,2).toUpperCase());
-  const logo = iconUrl
-    ? `<span class="platform-logo-wrap"><img class="platform-logo platform-logo-${slug}" src="${iconUrl}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="platform-logo-fallback" hidden aria-hidden="true">${fallback}</span></span>`
-    : `<span class="platform-logo-wrap"><span class="platform-logo-fallback" aria-hidden="true">${fallback}</span></span>`;
+  const nativeMarks = {
+    xbox:'<svg class="platform-inline-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.9 6.8c2.3.1 4.2 1.5 5.1 3.1.9-1.6 2.8-3 5.1-3.1M7.1 17.2c1.1-2.1 2.8-4.5 4.9-6.3m4.9 6.3c-1.1-2.1-2.8-4.5-4.9-6.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/> </svg>',
+    nintendo:'<svg class="platform-inline-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="2.8" width="7.3" height="18.4" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13.2" y="2.8" width="7.3" height="18.4" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="7.2" cy="8.2" r="1.2" fill="currentColor"/><circle cx="16.8" cy="15.8" r="1.2" fill="currentColor"/></svg>'
+  };
+  const logo = nativeMarks[slug]
+    ? `<span class="platform-logo-wrap">${nativeMarks[slug]}</span>`
+    : iconUrl
+      ? `<span class="platform-logo-wrap"><img class="platform-logo platform-logo-${slug}" src="${iconUrl}" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="platform-logo-fallback" hidden aria-hidden="true">${fallback}</span></span>`
+      : `<span class="platform-logo-wrap"><span class="platform-logo-fallback" aria-hidden="true">${fallback}</span></span>`;
   const name = variant === 'teaser-brand' ? `<b class="platform-brand-name">${escapeHTML(label)}</b>` : `<span class="platform-brand-name">${escapeHTML(label)}</span>`;
   return `<span class="${variant} platform-brand platform-brand-${slug}" data-brand="${escapeHTML(slug)}">${logo}${name}</span>`;
 }
