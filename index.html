@@ -802,6 +802,75 @@ html[data-theme="dark"] .digital-category-action{background:#1a2d45!important;bo
 html[data-theme="dark"] .digital-options-panel.is-open{background:#101d2e!important;border-color:#405875!important}
 @media(max-width:900px){.digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.digital-option-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){.digital-category-grid,.digital-option-grid{grid-template-columns:1fr!important}.digital-cat-visual{height:170px!important;min-height:170px!important}.digital-category-card p{min-height:0}.digital-options-panel.is-open:not([hidden]){width:calc(100vw - 20px)!important;max-height:90vh!important;padding:18px!important;border-radius:13px!important}.digital-options-heading h3{font-size:21px!important}.digital-option-detail-grid{grid-template-columns:1fr!important}}
+</style><style id="digital-library-dialog-refinement-v2">
+/* A balanced, centred discovery dialog with an independent index and detail pane. */
+.digital-options-panel{display:none!important}
+.digital-options-panel.is-open:not([hidden]){display:flex!important;position:fixed!important;z-index:10030!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(1180px,calc(100vw - 48px))!important;height:min(820px,calc(100dvh - 56px))!important;max-height:calc(100dvh - 56px)!important;overflow:hidden!important;flex-direction:column!important;gap:0!important;margin:0!important;padding:26px 28px 18px!important;border:1px solid #526783!important;border-radius:20px!important;background:#f6f8fc!important;color:#17263b!important;box-shadow:0 0 0 100vmax rgba(3,9,18,.78),0 32px 100px rgba(0,0,0,.48)!important;animation:digitalDialogAppear .18s ease-out both!important}
+@keyframes digitalDialogAppear{from{opacity:0;transform:translate(-50%,-48%) scale(.985)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.digital-dialog-head{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:24px!important;padding:0 0 20px!important;border-bottom:1px solid #d5deea!important;flex:0 0 auto!important}
+.digital-options-heading{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:20px!important;margin:0!important;min-width:0!important}
+.digital-options-heading h3{font-size:clamp(24px,3vw,34px)!important;line-height:1.12!important;margin:7px 0 8px!important;color:#14243a!important;letter-spacing:-.025em!important}
+.digital-options-kicker{font-size:9px!important;letter-spacing:.17em!important;font-weight:850!important;color:#426caa!important}
+.digital-options-intro{max-width:720px!important;margin:0!important;font-size:12px!important;line-height:1.65!important;color:#607189!important}
+.digital-options-count{flex:0 0 auto!important;padding:8px 12px!important;border:1px solid #d3dce8!important;border-radius:999px!important;background:#eaf0f8!important;font-size:10px!important;font-weight:800!important;color:#385578!important;white-space:nowrap!important}
+.digital-options-close{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;margin:0!important;border:1px solid #cbd6e4!important;border-radius:12px!important;background:#fff!important;color:#263b55!important;font-size:25px!important;line-height:1!important;cursor:pointer!important;transition:background .15s,border-color .15s!important}
+.digital-options-close:hover{background:#e8eef7!important;border-color:#8298b5!important}
+.digital-dialog-content{display:grid!important;grid-template-columns:minmax(290px,.78fr) minmax(0,1.22fr)!important;gap:22px!important;min-height:0!important;flex:1 1 auto!important;padding:20px 0 16px!important}
+.digital-option-grid{display:grid!important;grid-template-columns:1fr!important;align-content:start!important;gap:8px!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;padding:2px 10px 2px 2px!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important}
+.digital-option-card{width:100%!important;min-height:0!important;display:grid!important;grid-template-columns:68px minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-items:start!important;gap:4px 12px!important;padding:13px 14px!important;border:1px solid #d5deea!important;border-radius:11px!important;background:#fff!important;color:#17263b!important;text-align:left!important;cursor:pointer!important;box-shadow:none!important;transition:border-color .14s,background .14s!important}
+.digital-option-card:hover{transform:none!important;border-color:#8da6c6!important;background:#f1f5fb!important;box-shadow:none!important}
+.digital-option-card.is-selected,.digital-option-card[aria-pressed="true"]{border-color:#416da9!important;background:#eaf1fb!important;box-shadow:inset 3px 0 0 #416da9!important}
+.digital-option-card .digital-option-tag{grid-column:1;grid-row:1/3!important;padding-top:2px!important;font-size:8px!important;line-height:1.35!important;letter-spacing:.1em!important;font-weight:850!important;color:#55749b!important}
+.digital-option-card strong{grid-column:2!important;grid-row:1!important;font-size:12px!important;line-height:1.35!important;font-weight:800!important;color:#17263b!important}
+.digital-option-card>span:not(.digital-option-tag){grid-column:2!important;grid-row:2!important;font-size:10px!important;line-height:1.45!important;color:#687a90!important}
+.digital-option-card em{display:none!important}
+.digital-detail-pane{min-width:0!important;min-height:0!important;overflow:hidden!important;border:1px solid #d5deea!important;border-radius:14px!important;background:#fff!important}
+.digital-option-detail{height:100%!important;max-height:100%!important;overflow-y:auto!important;overscroll-behavior:contain!important;margin:0!important;padding:24px!important;border:0!important;border-radius:0!important;background:#fff!important;scrollbar-gutter:stable!important}
+.digital-option-detail-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;margin-bottom:16px!important}
+.digital-option-detail-head h4{margin:6px 0 0!important;font-size:25px!important;line-height:1.2!important;color:#17263b!important}
+.digital-option-detail-head>div>span{font-size:9px!important;letter-spacing:.16em!important;font-weight:850!important;color:#5479a8!important}
+.digital-detail-category{padding:6px 10px!important;border:1px solid #dce4ee!important;border-radius:999px!important;background:#f3f6fa!important;font-size:9px!important;font-weight:750!important;color:#60738c!important}
+.digital-option-what{max-width:unset!important;margin:0!important;font-size:13px!important;line-height:1.75!important;color:#52657d!important}
+.digital-option-detail-grid{grid-template-columns:1fr!important;gap:10px!important;margin-top:20px!important}
+.digital-option-detail-grid section{padding:14px 16px!important;border:1px solid #e0e6ee!important;border-radius:10px!important;background:#f8fafd!important}
+.digital-option-detail-grid h5{margin:0 0 9px!important;font-size:11px!important;color:#253c58!important}
+.digital-option-detail-grid ul{margin:0!important;padding-left:17px!important}
+.digital-option-detail-grid li{margin:0 0 7px!important;font-size:11px!important;line-height:1.55!important;color:#5c6e84!important}
+.digital-detail-note{margin-top:16px!important;font-size:10px!important;line-height:1.6!important;color:#74849a!important}
+.digital-dialog-foot{display:flex!important;justify-content:space-between!important;gap:15px!important;padding-top:12px!important;border-top:1px solid #d5deea!important;font-size:9px!important;font-weight:700!important;color:#72839a!important;flex:0 0 auto!important}
+.digital-category-action{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;padding:13px 40px!important;min-height:46px!important;width:100%!important;letter-spacing:.01em!important}
+.digital-category-action b{position:absolute!important;right:15px!important;top:50%!important;transform:translateY(-50%)!important}
+html[data-theme="dark"] .digital-options-panel.is-open:not([hidden]){background:#101d2e!important;color:#eef4fc!important;border-color:#455d7c!important}
+html[data-theme="dark"] .digital-dialog-head,html[data-theme="dark"] .digital-dialog-foot{border-color:#344a65!important}
+html[data-theme="dark"] .digital-options-heading h3,html[data-theme="dark"] .digital-option-detail-head h4{color:#f0f5fc!important}
+html[data-theme="dark"] .digital-options-intro,html[data-theme="dark"] .digital-dialog-foot{color:#aabbd0!important}
+html[data-theme="dark"] .digital-options-count{background:#1c3049!important;border-color:#3d5674!important;color:#d5e4f7!important}
+html[data-theme="dark"] .digital-options-close{background:#1a2d45!important;border-color:#405875!important;color:#eef4fc!important}
+html[data-theme="dark"] .digital-option-card{background:#172a41!important;border-color:#3a506d!important}
+html[data-theme="dark"] .digital-option-card:hover{background:#1d3552!important;border-color:#6986ac!important}
+html[data-theme="dark"] .digital-option-card.is-selected,html[data-theme="dark"] .digital-option-card[aria-pressed="true"]{background:#203b5d!important;border-color:#8db6ef!important;box-shadow:inset 3px 0 0 #8db6ef!important}
+html[data-theme="dark"] .digital-option-card strong{color:#f1f5fb!important}
+html[data-theme="dark"] .digital-option-card>span:not(.digital-option-tag){color:#b3c3d6!important}
+html[data-theme="dark"] .digital-option-card .digital-option-tag,html[data-theme="dark"] .digital-option-detail-head>div>span{color:#a9c8f2!important}
+html[data-theme="dark"] .digital-detail-pane,html[data-theme="dark"] .digital-option-detail{background:#14243a!important;border-color:#3b506b!important}
+html[data-theme="dark"] .digital-detail-category{background:#20334b!important;border-color:#425a77!important;color:#c3d4e8!important}
+html[data-theme="dark"] .digital-option-what{color:#c3d1e1!important}
+html[data-theme="dark"] .digital-option-detail-grid section{background:#192c43!important;border-color:#3b506b!important}
+html[data-theme="dark"] .digital-option-detail-grid h5{color:#e6eef8!important}
+html[data-theme="dark"] .digital-option-detail-grid li,html[data-theme="dark"] .digital-detail-note{color:#bdcbdc!important}
+@media(max-width:760px){
+.digital-options-panel.is-open:not([hidden]){width:calc(100vw - 20px)!important;height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important;padding:18px 16px 14px!important;border-radius:15px!important}
+.digital-dialog-content{grid-template-columns:1fr!important;grid-template-rows:minmax(155px,.42fr) minmax(0,1fr)!important;gap:12px!important;padding:14px 0 12px!important}
+.digital-option-grid{display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;gap:8px!important;padding:2px 2px 9px!important}
+.digital-option-card{flex:0 0 220px!important;min-height:90px!important}
+.digital-option-card .digital-option-tag{grid-column:1/-1!important;grid-row:1!important}
+.digital-option-card strong{grid-column:1/-1!important;grid-row:2!important}
+.digital-option-card>span:not(.digital-option-tag){grid-column:1/-1!important;grid-row:3!important}
+.digital-option-detail{padding:18px!important}
+.digital-option-detail-head h4{font-size:21px!important}
+.digital-dialog-foot{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.digital-options-panel.is-open:not([hidden]){animation:none!important}.digital-category-card,.digital-category-photo,.digital-category-action{transition:none!important}}
 </style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1121,34 +1190,97 @@ const DIGITAL_BRANDS = {
 };
 // Third-party platform names are rendered as text references only. Platform logos/wordmark artwork are archived outside the deploy payload pending individual written permissions and asset-specific licence review.
 // Digital Library uses original category-specific SVG pictograms; no third-party category art is required.
+const digitalEntry = (title, tag, detail, examples, what) => ({
+  title, tag, detail, what,
+  benefits:["Understand what the format includes and how it is used","Compare the content or access tier with similar options","Check platform, account and regional compatibility"],
+  examples,
+  check:["Confirm the exact title, edition, platform and account region","Review the provider's current feature list and eligibility rules","Check whether content is permanent, seasonal or recurring"]
+});
 const DIGITAL_OPTION_PROFILES = {
   "Digital Games & Editions": [
-    {title:"Standard edition",tag:"GAME EDITION",detail:"Base game access for a supported platform and region."},
-    {title:"Deluxe edition",tag:"GAME EDITION",detail:"Base game with edition-specific extras or bonus content."},
-    {title:"Expansion / DLC",tag:"ADD-ON",detail:"Additional story, maps or downloadable content for a compatible game."},
-    {title:"Game upgrade",tag:"UPGRADE",detail:"An upgrade path between editions or platform versions."}
+    digitalEntry("Grand Theft Auto V — Editions","GAME EDITION","Compare the base release and expanded or premium bundles by platform.","GTA V base game; Premium Edition content; Expanded & Enhanced release","A long-running open-world title with different release generations and bundle contents. The included extras depend on the exact storefront listing."),
+    digitalEntry("Grand Theft Auto VI — Release Editions","UPCOMING RELEASE","Follow the publisher's confirmed release and edition information.","Rockstar Games official GTA VI announcements and store listings","Edition names and bonus contents should only be treated as confirmed when Rockstar Games publishes the final breakdown."),
+    digitalEntry("Red Dead Redemption 2 — Editions","GAME EDITION","Understand the base release and edition-specific digital extras.","Standard Edition; Special Edition; Ultimate Edition","A story-driven open-world game with edition tiers that historically differ by bonus missions, items and online content."),
+    digitalEntry("Cyberpunk 2077 — Editions","GAME EDITION","Compare the base game with complete or bundled editions.","Standard game; Ultimate Edition; Phantom Liberty expansion","Edition bundles can combine the base game with a major expansion; verify platform-specific contents."),
+    digitalEntry("Elden Ring — Editions","GAME EDITION","Compare base-game access and bundled expansion content.","Standard Edition; Shadow of the Erdtree Edition; expansion","A base-game licence and its expansion are distinct entitlements unless included in a bundle."),
+    digitalEntry("Hogwarts Legacy — Editions","GAME EDITION","Review standard and premium editions and their digital extras.","Standard Edition; Deluxe Edition; Dark Arts Pack","Edition extras may include cosmetic packs or other digital bonuses."),
+    digitalEntry("EA SPORTS FC — Editions","SPORTS GAME","Compare annual football releases and their edition bonuses.","Standard Edition; Ultimate Edition; FC Points add-ons","Annual sports releases may have edition-specific packs, early access windows or points bundles."),
+    digitalEntry("Call of Duty — Editions","GAME EDITION","Understand cross-generation and premium editions across Call of Duty releases.","Standard Edition; Cross-Gen Bundle; Vault Edition","Contents vary by annual title and platform; verify the exact release and included content."),
+    digitalEntry("Minecraft — Game Versions","GAME VERSION","Compare platform versions and bundled editions.","Java Edition; Bedrock Edition; Java & Bedrock for PC; Deluxe Collection","Different editions and platforms have distinct compatibility, marketplace and multiplayer features."),
+    digitalEntry("Forza Horizon — Editions","RACING GAME","Compare base, premium and expansion bundles in the Forza series.","Standard Edition; Deluxe Edition; Premium Edition; expansions","Premium bundles can include car packs, VIP benefits or expansions depending on the release."),
+    digitalEntry("Assassin's Creed — Editions","GAME EDITION","Explore standard, deluxe and season-content structures across releases.","Standard Edition; Deluxe Pack; Gold / Ultimate-style bundles where offered","Edition naming changes by title; compare the exact itemised contents."),
+    digitalEntry("Marvel's Spider-Man 2 — Editions","GAME EDITION","Understand the standard release and digital deluxe extras.","Standard Edition; Digital Deluxe Edition","Digital deluxe extras are title-specific and may include suits, skill points or other bonus content."),
+    digitalEntry("Final Fantasy XIV — Game Access","ONLINE GAME","Understand the base game, expansions and complete edition structure.","Free Trial; Starter Edition; Complete Edition; expansions","Online game access may involve a base licence, expansion entitlements and a recurring service subscription."),
+    digitalEntry("Monster Hunter — Editions","GAME EDITION","Compare base releases with expansion bundles and cosmetic extras.","Base game; Master Edition bundles; cosmetic DLC","Large expansions can change the content available and may require the base game."),
+    digitalEntry("The Sims 4 — Add-on Catalogue","EXPANSION / DLC","Understand expansion packs, game packs, stuff packs and kits.","Expansion Packs; Game Packs; Stuff Packs; Kits","The Sims 4 uses a modular add-on model, with each pack adding a different scale of gameplay or cosmetic content.")
   ],
   "Game Currency & Top-Ups": [
-    {title:"In-game currency pack",tag:"CURRENCY",detail:"Coins, credits, gems or similar game-specific currency."},
-    {title:"Wallet top-up",tag:"WALLET",detail:"Add balance to a supported platform wallet."},
-    {title:"Points / credits",tag:"POINTS",detail:"Game-specific points or account credits."},
-    {title:"Season / event tokens",tag:"EVENT",detail:"Time-limited tokens or event currency for a supported title."}
+    digitalEntry("BGMI — Unknown Cash (UC)","GAME CURRENCY","Premium in-game currency used for eligible BGMI content.","BGMI UC; Royale Pass-related content","UC is a game-specific balance. Content and redemption rules are controlled by the game publisher and platform."),
+    digitalEntry("PUBG MOBILE — Unknown Cash (UC)","GAME CURRENCY","Premium currency used in PUBG MOBILE's global ecosystem.","PUBG MOBILE UC; premium crate and cosmetic content","PUBG MOBILE and BGMI are separate regional products; currency and account entitlements should not be assumed interchangeable."),
+    digitalEntry("Call of Duty — COD Points","GAME CURRENCY","Premium points used across supported Call of Duty experiences.","Call of Duty Points (CP); eligible store bundles","CP availability and cross-title use depend on the specific Call of Duty release and platform."),
+    digitalEntry("Valorant — Valorant Points","GAME CURRENCY","Premium currency for eligible Valorant cosmetics and content.","Valorant Points (VP); weapon skins; bundles","VP is tied to the Riot account region and supported purchase channels."),
+    digitalEntry("Fortnite — V-Bucks","GAME CURRENCY","Virtual currency used for eligible Fortnite cosmetics and content.","V-Bucks; cosmetic items; selected passes","V-Bucks use and transfer rules vary by platform and account type."),
+    digitalEntry("Apex Legends — Apex Coins","GAME CURRENCY","Premium currency for eligible Apex Legends content.","Apex Coins; cosmetic packs; store items","Platform wallet and account-linking rules can affect balance visibility."),
+    digitalEntry("Overwatch — Overwatch Coins","GAME CURRENCY","Premium currency used for eligible Overwatch shop content.","Overwatch Coins; selected cosmetic items","Check platform account linking and the current in-game currency rules."),
+    digitalEntry("Roblox — Robux","GAME CURRENCY","Roblox's virtual currency for eligible avatar items and experiences.","Robux; avatar items; creator marketplace content","Robux account use and premium benefits depend on Roblox account and platform rules."),
+    digitalEntry("Genshin Impact — Genesis Crystals","GAME CURRENCY","Premium currency associated with Genshin Impact's in-game economy.","Genesis Crystals; Primogem conversion","Platform and account linking can affect where purchased balances are visible."),
+    digitalEntry("Honkai: Star Rail — Oneiric Shards","GAME CURRENCY","Premium currency for eligible Honkai: Star Rail content.","Oneiric Shards; Stellar Jade conversion","Review the account server, platform and publisher rules before comparing entitlements."),
+    digitalEntry("League of Legends — Riot Points","GAME CURRENCY","Premium currency for eligible League of Legends content.","Riot Points (RP); champion and cosmetic content","Riot Points are region-specific and are not a universal balance across all Riot titles."),
+    digitalEntry("Dota 2 — Store Wallet & Items","STORE CREDIT","Explore Steam wallet use and Dota 2's item ecosystem.","Steam Wallet; Dota 2 cosmetic items; Compendium-style content when offered","Dota 2 does not use a single universal premium currency equivalent to VP or UC; store wallet credit is the relevant balance."),
+    digitalEntry("Minecraft — Minecoins","GAME CURRENCY","Marketplace currency for eligible Minecraft Bedrock content.","Minecoins; Marketplace worlds; skin and texture packs","Minecoins and marketplace content are tied to supported Bedrock platforms and account rules."),
+    digitalEntry("EA SPORTS FC — FC Points","GAME CURRENCY","Points used in eligible EA SPORTS FC modes and content.","FC Points; Ultimate Team packs and content","FC Points rules and transfer eligibility vary by release, platform and account."),
+    digitalEntry("eFootball — eFootball Coins","GAME CURRENCY","Premium in-game currency for eligible eFootball content.","eFootball Coins; player and pack content","Platform, account and regional availability should be checked in the official game ecosystem.")
   ],
   "Passes & Subscriptions": [
-    {title:"Monthly membership",tag:"MEMBERSHIP",detail:"Recurring access for a supported platform or service."},
-    {title:"Annual membership",tag:"MEMBERSHIP",detail:"Longer-term membership with platform and region requirements."},
-    {title:"Season pass",tag:"SEASON PASS",detail:"Access to a defined season of game content."},
-    {title:"Extra content bundle",tag:"ADD-ON",detail:"A grouped set of downloadable extras for a compatible account."}
+    digitalEntry("BGMI — Royale Pass","SEASON PASS","Seasonal reward track with progression-based rewards.","Royale Pass; Elite Pass; seasonal reward tracks","Pass rewards, progression and season dates change with each BGMI season."),
+    digitalEntry("Call of Duty — Battle Pass","SEASON PASS","Seasonal progression track for eligible Call of Duty content.","Call of Duty Battle Pass; BlackCell where offered","Included rewards and premium tiers vary by title and season."),
+    digitalEntry("Fortnite — Battle Pass","SEASON PASS","Seasonal progression and cosmetic reward track.","Fortnite Battle Pass; bonus rewards; Crew benefits","Fortnite's pass structure and reward tracks can change between seasons."),
+    digitalEntry("Apex Legends — Battle Pass","SEASON PASS","Seasonal reward progression for Apex Legends.","Apex Legends Battle Pass; premium reward track","Season structure, reward track and platform details are season-dependent."),
+    digitalEntry("Valorant — Battlepass","SEASON PASS","Act-based reward track with cosmetics and progression rewards.","Valorant Battlepass; weapon skins; player cards","Each Act has its own reward track and progression period."),
+    digitalEntry("Rocket League — Rocket Pass","SEASON PASS","Seasonal progression track with vehicle and cosmetic rewards.","Rocket Pass Premium; tier rewards","Rocket Pass benefits and progression reset by season."),
+    digitalEntry("Xbox Game Pass — Membership Tiers","SUBSCRIPTION","Compare Microsoft's recurring gaming membership tiers.","Game Pass Essential; Premium; Ultimate; PC Game Pass where offered","Game catalogues, cloud features and device access depend on tier and region."),
+    digitalEntry("PlayStation Plus — Membership Tiers","SUBSCRIPTION","Compare Essential, Extra and Premium membership benefits.","PlayStation Plus Essential; Extra; Premium","Monthly games, catalogue access, streaming and trials vary by tier and region."),
+    digitalEntry("Nintendo Switch Online","SUBSCRIPTION","Online multiplayer and classic-game membership options.","Individual Membership; Family Membership; Expansion Pack","Classic game libraries and expansion benefits depend on membership tier and region."),
+    digitalEntry("Ubisoft+","SUBSCRIPTION","Publisher subscription for eligible Ubisoft games and editions.","Ubisoft+ Classics; Premium where available","Game access and platform integrations depend on the current plan and region."),
+    digitalEntry("EA Play","SUBSCRIPTION","Publisher membership with eligible game access and member benefits.","EA Play; EA Play Pro where offered","Catalogue, trials and platform availability differ between plans."),
+    digitalEntry("GTA+","SUBSCRIPTION","Recurring membership for eligible Grand Theft Auto Online benefits.","GTA+ membership; rotating benefits","Benefits, supported platforms and eligibility are defined by Rockstar Games."),
+    digitalEntry("Minecraft Realms","SUBSCRIPTION","Private hosted multiplayer worlds for supported Minecraft editions.","Realms; Realms Plus","Player limits, included content and cross-platform support depend on edition and plan."),
+    digitalEntry("Final Fantasy XIV — Service Subscription","SUBSCRIPTION","Recurring service access for the full online game beyond the trial.","Entry subscription; Standard subscription","Account type, platform licence and regional billing terms determine eligibility."),
+    digitalEntry("The Elder Scrolls Online — ESO Plus","SUBSCRIPTION","Optional membership benefits for The Elder Scrolls Online.","ESO Plus; included DLC access; crafting and currency benefits","Membership benefits and included content can change; check the current official plan.")
   ],
   "Gift Cards & Wallets": [
-    {title:"Digital gift card",tag:"GIFT CARD",detail:"A platform-issued code with a matching region and currency."},
-    {title:"Store wallet credit",tag:"WALLET",detail:"Credit for a compatible digital storefront."},
-    {title:"Wallet top-up",tag:"TOP-UP",detail:"A balance addition for a supported account."}
+    digitalEntry("Steam Wallet","PLATFORM WALLET","Store balance for eligible Steam purchases.","Steam Wallet codes; Steam account balance","Wallet region, currency and account restrictions apply."),
+    digitalEntry("PlayStation Store Wallet","PLATFORM WALLET","Wallet funds for eligible PlayStation Store content.","PlayStation Store gift cards; wallet balance","Voucher country must match the account region."),
+    digitalEntry("Xbox / Microsoft Account Balance","PLATFORM WALLET","Account balance for eligible Xbox and Microsoft Store content.","Xbox gift cards; Microsoft account balance","Country, currency and Microsoft account region determine redemption."),
+    digitalEntry("Nintendo eShop","PLATFORM WALLET","Digital balance for eligible Nintendo eShop content.","Nintendo eShop cards; eShop balance","Region compatibility and supported Nintendo account country are important."),
+    digitalEntry("Google Play","APP STORE CREDIT","Store credit for eligible Google Play apps and digital content.","Google Play gift cards; Play balance","Country and currency restrictions apply; not all digital purchases are eligible."),
+    digitalEntry("Apple Account Balance","APP STORE CREDIT","Account balance for eligible Apple digital purchases.","Apple Gift Card; Apple Account balance","Country/region and eligible Apple services determine redemption."),
+    digitalEntry("Roblox Gift Cards","GAME GIFT CARD","Gift-card value that can be redeemed within Roblox's supported system.","Roblox gift cards; Robux or account credit depending on region","Redemption benefits and currency conversion vary by country."),
+    digitalEntry("Riot Games Gift Cards","PUBLISHER CREDIT","Prepaid credit for supported Riot Games titles and regions.","Riot prepaid cards; Valorant Points; Riot Points where supported","Game, region and card compatibility must match."),
+    digitalEntry("Fortnite Gift Cards","GAME GIFT CARD","Gift-card ecosystem for eligible Fortnite account content.","Fortnite gift cards; V-Bucks or eligible account benefits","Supported countries, platforms and redemption terms vary."),
+    digitalEntry("Battle.net Balance","PLATFORM WALLET","Blizzard account balance for eligible Battle.net content.","Battle.net Balance cards; account balance","Country, currency and eligible game restrictions apply."),
+    digitalEntry("EA Gift Cards","PUBLISHER CREDIT","Prepaid credit for eligible EA digital content in supported regions.","EA Wallet / gift card options where available","Regional availability and supported platforms vary."),
+    digitalEntry("Minecraft Minecoins Cards","GAME GIFT CARD","Prepaid Minecoins for supported Minecraft Marketplace accounts.","Minecoins cards; Marketplace content","Supported platform, region and account requirements apply."),
+    digitalEntry("Razer Gold","DIGITAL WALLET","A gaming-focused digital wallet accepted by participating partners.","Razer Gold PIN; Razer Gold wallet","Partner coverage and country support vary."),
+    digitalEntry("Epic Games Store","STORE CREDIT","Explore supported payment and gift-card ecosystems for Epic accounts.","Epic Games Store gift cards where officially supported; Fortnite gift card ecosystem","Gift-card availability is region-specific; use official Epic guidance."),
+    digitalEntry("Amazon Gift Card","GENERAL GIFT CARD","General-purpose marketplace credit that may be used for eligible gaming hardware and digital products.","Amazon Pay balance; Amazon gift card","Marketplace gift cards are not automatically redeemable as in-game currency.")
   ],
   "GameZone Bundles": [
-    {title:"Gaming essentials bundle",tag:"BUNDLE",detail:"A curated combination of digital gaming essentials."},
-    {title:"Game + currency bundle",tag:"BUNDLE",detail:"A game edition paired with a related currency profile."},
-    {title:"Starter pack",tag:"BUNDLE",detail:"A simple starting collection for a selected gaming setup."}
+    digitalEntry("PC Gaming Starter Set","CURATED SET","A starter combination for a new PC gaming setup.","Game library; headset; controller or keyboard and mouse","Check operating-system requirements, peripheral compatibility and game platform."),
+    digitalEntry("Console Essentials Set","CURATED SET","Core digital and accessory choices for a console owner.","Console game editions; online membership; controller accessories","Match the console generation, account region and supported accessories."),
+    digitalEntry("Competitive Multiplayer Set","CURATED SET","A focused selection for competitive multiplayer players.","Shooter game access; seasonal pass; headset; high-refresh display","Separate game access, pass entitlements and platform requirements."),
+    digitalEntry("Open-World Explorer Set","CURATED SET","A collection built around large single-player and open-world games.","GTA series; Red Dead Redemption 2; Cyberpunk 2077; story expansions","Compare base games, complete editions and expansion requirements."),
+    digitalEntry("Sports Gaming Set","CURATED SET","A collection for football, racing and other sports titles.","EA SPORTS FC; eFootball; NBA 2K; annual editions","Annual releases and online modes may have separate entitlements."),
+    digitalEntry("Battle Royale Set","CURATED SET","A collection of battle royale titles and seasonal content formats.","BGMI; PUBG MOBILE; Fortnite; Apex Legends; Call of Duty: Warzone","Game currencies and passes are title-specific; do not assume cross-game balances."),
+    digitalEntry("Racing & Simulation Set","CURATED SET","A selection for racing and simulation fans.","Forza Horizon; Forza Motorsport; Assetto Corsa; racing add-ons","Check wheel, controller and platform compatibility."),
+    digitalEntry("Role-Playing Game Set","CURATED SET","A collection of RPG titles, expansions and online-game access.","Elden Ring; Final Fantasy XIV; Genshin Impact; Honkai: Star Rail","Separate premium currency, expansions and recurring service access."),
+    digitalEntry("Family & Shared Play Set","CURATED SET","Digital content and memberships for shared household play.","Nintendo Switch Online Family; family-friendly game editions; shared libraries","Check household rules, account sharing limits and parental settings."),
+    digitalEntry("Creator & Streaming Set","CURATED SET","A content-creation combination for gameplay capture and publishing.","Capture software; creator subscriptions; streaming tools; game libraries","Check device support, creator licence terms and platform integrations."),
+    digitalEntry("Indie Discovery Set","CURATED SET","A curated way to explore independent games and bundles.","Steam indie catalogue; Epic free-game programme; indie bundles","Availability changes by storefront and time; review each title's platform support."),
+    digitalEntry("Game Collection Set","CURATED SET","A library-focused combination across digital storefronts.","Steam library; Epic Games Store library; PlayStation and Xbox collections","Compare storefront ownership and platform-specific licences."),
+    digitalEntry("Subscription Sampler Set","CURATED SET","A comparison of major gaming membership ecosystems.","Xbox Game Pass; PlayStation Plus; Nintendo Switch Online; EA Play; Ubisoft+","Compare catalogues, supported devices, renewal terms and account region."),
+    digitalEntry("Seasonal Content Set","CURATED SET","A set of seasonal progression and event content across games.","BGMI Royale Pass; Fortnite Battle Pass; Call of Duty Battle Pass; Rocket Pass","Check season windows and progression requirements for each title."),
+    digitalEntry("Wallet & Gift Set","CURATED SET","A comparison of platform wallets and digital gift-card ecosystems.","Steam Wallet; PlayStation Store; Xbox balance; Nintendo eShop; Google Play","Match region and currency before selecting a platform wallet.")
   ]
 };
 const BRAND_LABELS = {steam:"Steam",epicgames:"Epic Games",playstation:"PlayStation",xbox:"Xbox",nintendo:"Nintendo",ubisoft:"Ubisoft","publisher-issued":"Publisher / game issuer",gamezone:"GameZone"};
@@ -2314,15 +2446,14 @@ function digitalOptionDetailMarkup(category, option) {
       "Starter pack": {what:"A small curated group intended to help someone begin with a game or platform ecosystem.",benefits:["Introduces useful first items","Can separate essentials from optional upgrades"],examples:["Starter accessory set","New-player content overview"],check:["What is actually included","Account and platform requirements","Any time-limited entitlement terms"]}
     }
   };
-  const data = common[category]?.[option.title] || {what:option.detail,benefits:["Compare the included access and any restrictions","Check whether the item is permanent, recurring or time-limited"],examples:["Provider-specific formats vary by title and platform"],check:["Official provider description","Platform and account region","Validity, renewal and eligibility"]};
+  const data = common[category]?.[option.title] || {what:option.what || option.detail,benefits:option.benefits || ["Understand what the format includes and how it is used","Compare the content or access tier with similar options","Check platform, account and regional compatibility"],examples:option.examples || ["Provider-specific formats vary by title and platform"],check:option.check || ["Official provider description","Platform and account region","Validity, renewal and eligibility"]};
   return `<div class="digital-option-detail-head"><div><span>FORMAT EXPLAINED</span><h4>${escapeHTML(option.title)}</h4></div><span class="digital-detail-category">${escapeHTML(category)}</span></div><p class="digital-option-what">${escapeHTML(data.what)}</p><div class="digital-option-detail-grid"><section><h5>What you may get</h5><ul>${data.benefits.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Common examples</h5><ul>${data.examples.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Check before choosing</h5><ul>${data.check.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section></div><p class="digital-detail-note">Features and availability can change by title, season, storefront and region. Confirm details with the official publisher or platform.</p>`;
 }
 function renderDigitalOptions(name) {
   const panel = document.getElementById('digital-options-panel');
   if (!panel) return;
   const options = DIGITAL_OPTION_PROFILES[name] || [];
-  const item = categories.find(entry => entry.name === name);
-  selectedDigitalOption = '';
+  selectedDigitalOption = '0';
   panel.hidden = false;
   panel.classList.add('is-open');
   document.body.style.overflow = 'hidden';
@@ -2331,23 +2462,27 @@ function renderDigitalOptions(name) {
   panel.setAttribute('aria-label', name + ' options');
   panel.dataset.category = name;
   panel.innerHTML = `
-    <button type="button" class="digital-options-close" data-close-digital-options aria-label="Close options">×</button>
-    <div class="digital-options-heading">
-      <div><span class="digital-options-kicker">EXPLORE THE FORMATS</span><h3>${escapeHTML(name)}</h3></div>
-      <span class="digital-options-count">${options.length} formats</span>
+    <div class="digital-dialog-head">
+      <div class="digital-options-heading">
+        <div><span class="digital-options-kicker">DIGITAL LIBRARY / EXPLORE</span><h3>${escapeHTML(name)}</h3><p class="digital-options-intro">${digitalCategoryIntro(name)}</p></div>
+        <span class="digital-options-count">${options.length} entries</span>
+      </div>
+      <button type="button" class="digital-options-close" data-close-digital-options aria-label="Close options">×</button>
     </div>
-    <p class="digital-options-intro">${digitalCategoryIntro(name)}</p>
-    <div class="digital-option-grid">
-      ${options.map((option, index) => `
-        <button type="button" class="digital-option-card" data-digital-option="${index}" aria-pressed="false">
-          <span class="digital-option-tag">${escapeHTML(option.tag)}</span>
-          <strong>${escapeHTML(option.title)}</strong>
-          <span>${escapeHTML(option.detail)}</span>
-          <em>Explore this format <b aria-hidden="true">＋</b></em>
-        </button>`).join('')}
+    <div class="digital-dialog-content">
+      <nav class="digital-option-grid" aria-label="Available entries">
+        ${options.map((option, index) => `
+          <button type="button" class="digital-option-card${index===0?' is-selected':''}" data-digital-option="${index}" aria-pressed="${index===0?'true':'false'}">
+            <span class="digital-option-tag">${escapeHTML(option.tag)}</span>
+            <strong>${escapeHTML(option.title)}</strong>
+            <span>${escapeHTML(option.detail)}</span>
+          </button>`).join('')}
+      </nav>
+      <section class="digital-detail-pane" aria-label="Selected entry details">
+        <div class="digital-option-detail" id="digital-option-detail" aria-live="polite">${digitalOptionDetailMarkup(name,options[0])}</div>
+      </section>
     </div>
-    <div class="digital-option-detail" id="digital-option-detail" hidden aria-live="polite"></div>
-    <p class="digital-selection-note" id="digital-selection-note">Choose a format to see what it includes, common examples and what to verify. ${item ? 'Platform and account region matter.' : ''}</p>
+    <div class="digital-dialog-foot"><span>Showing ${options.length} entries</span><span>Choose any entry to compare its features and requirements</span></div>
   `;
 }
 function closeDigitalOptions() {
@@ -3124,7 +3259,6 @@ if (digitalCategory && digitalTrigger) {
     button.setAttribute('aria-pressed', String(button.closest('[data-digital-category]') === digitalCategory));
   });
   renderDigitalOptions(selectedDigitalCategory);
-  document.getElementById('digital-options-panel')?.scrollIntoView({behavior:'smooth',block:'center'});
   document.querySelector('.digital-options-close')?.focus({preventScroll:true});
   return;
 }
@@ -3138,10 +3272,11 @@ if (digitalOption) {
     button.setAttribute('aria-pressed', String(active));
   });
   const option = DIGITAL_OPTION_PROFILES[selectedDigitalCategory]?.[Number(selectedDigitalOption)];
-  const note = document.getElementById('digital-selection-note');
   const detail = document.getElementById('digital-option-detail');
-  if (note && option) note.textContent = `You are viewing: ${option.title}. Use the guide below to understand the format and check compatibility.`;
-  if (detail && option) { detail.innerHTML = digitalOptionDetailMarkup(selectedDigitalCategory, option); detail.hidden = false; }
+  if (detail && option) {
+    detail.innerHTML = digitalOptionDetailMarkup(selectedDigitalCategory, option);
+    detail.scrollTop = 0;
+  }
   return;
 }
 const focusBuildSlot = event.target.closest('[data-focus-build-slot]');
