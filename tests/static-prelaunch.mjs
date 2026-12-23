@@ -61,6 +61,9 @@ try {
 check('Digital detail renderer accepts catalogue example strings', Boolean(detailMarkup) && detailMarkup.includes('GTA V base game') && detailMarkup.includes('Expanded &amp; Enhanced release'), detailError || 'string examples safely converted to list items');
 const digitalRenderFn = html.slice(html.indexOf('function renderDigitalOptions('), html.indexOf('function closeDigitalOptions(', html.indexOf('function renderDigitalOptions(')));
 check('Digital Library renders content before opening the dialog', digitalRenderFn.indexOf('panel.innerHTML =') >= 0 && digitalRenderFn.indexOf('panel.innerHTML =') < digitalRenderFn.indexOf('panel.hidden = false'), 'render-first, reveal-after-success');
+const dialogCss = html.slice(html.lastIndexOf('/* Digital Library dialog viewport and fixed-header correction. */'));
+check('Digital Library dialog stays below the fixed header and inside the viewport', dialogCss.includes('top:max(112px') && dialogCss.includes('bottom:clamp(') && dialogCss.includes('display:flex!important') && dialogCss.includes('overflow:hidden!important'), 'viewport-bounded flex dialog with independent internal scroll areas');
+
 
 const result = { startedAt:new Date().toISOString(), scriptBlocks:scripts.length, localAssetReferences:refs.length, checks, passed:checks.filter(x=>x.pass).length, failed:checks.filter(x=>!x.pass).length };
 console.log('STATIC QA SUMMARY',JSON.stringify(result,null,2));
