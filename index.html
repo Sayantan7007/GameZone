@@ -2487,7 +2487,17 @@ function digitalOptionDetailMarkup(category, option) {
       check: ["Full itemised contents and compatibility","Which items are optional or interchangeable","Platform, device and account requirements for included digital items"]
     }
   };
-  const data = common[category]?.[option.title] || categoryGuidance[category] || {what:option.what || option.detail,benefits:["Understand the format and its main use","Compare the content with similar options","Check platform and account compatibility"],examples:[option.title],check:["Exact provider description","Platform and account region","Validity and eligibility"]};
+  const fallbackData = categoryGuidance[category] || {what:option.what || option.detail,benefits:["Understand the format and its main use","Compare the content with similar options","Check platform and account compatibility"],examples:[option.title],check:["Exact provider description","Platform and account region","Validity and eligibility"]};
+  if (category === "Passes & Subscriptions" && option.tag === "SEASON PASS") {
+    fallbackData.benefits = ["Unlocks a season-specific reward track as eligible missions or progression milestones are completed","Premium tiers may add cosmetic items, bonus rewards or extra progression levels","Rewards and progression reset or change with the next season"];
+    fallbackData.examples = [option.title, option.what || option.detail || "Seasonal reward track"];
+    fallbackData.check = ["Current season dates and reward list","Free versus premium track and any tier requirements","Correct game version, platform and account region"];
+  } else if (category === "Passes & Subscriptions" && option.tag === "SUBSCRIPTION") {
+    fallbackData.benefits = ["Provides recurring access to the benefits defined by the selected membership tier","Depending on the service, benefits may include a game catalogue, online play, trials, discounts or publisher titles","Catalogue titles and member benefits can change during the subscription period"];
+    fallbackData.examples = [option.title, option.what || option.detail || "Recurring gaming membership"];
+    fallbackData.check = ["Exact membership tier and supported devices","Current catalogue and included benefits in the user's region","Billing interval, renewal and cancellation terms"];
+  }
+  const data = common[category]?.[option.title] || fallbackData;
   // Catalogue entries may supply examples as a semicolon-separated string; normalise before rendering lists.
   const asList = value => Array.isArray(value) ? value : String(value ?? "").split(/;\s*/).map(item => item.trim()).filter(Boolean);
   const benefits = asList(data.benefits);
