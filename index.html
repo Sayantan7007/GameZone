@@ -2503,7 +2503,7 @@ function digitalOptionDetailMarkup(category, option) {
   const benefits = asList(data.benefits);
   const examples = asList(data.examples);
   const checks = asList(data.check);
-  return `<div class="digital-option-detail-head"><div><span>FORMAT EXPLAINED</span><h4>${escapeHTML(option.title)}</h4></div><span class="digital-detail-category">${escapeHTML(category)}</span></div><p class="digital-option-what">${escapeHTML(data.what)}</p><div class="digital-option-detail-grid"><section><h5>What you may get</h5><ul>${benefits.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Common examples</h5><ul>${examples.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Check before choosing</h5><ul>${checks.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section></div><p class="digital-detail-note">Features and availability can change by title, season, storefront and region. Confirm details with the official publisher or platform.</p>`;
+  return `<div class="digital-option-detail-head"><div><span>FORMAT EXPLAINED</span><h3>${escapeHTML(option.title)}</h3></div><span class="digital-detail-category">${escapeHTML(category)}</span></div><p class="digital-option-what">${escapeHTML(data.what)}</p><div class="digital-option-detail-grid"><section><h5>What you may get</h5><ul>${benefits.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Common examples</h5><ul>${examples.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Check before choosing</h5><ul>${checks.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section></div><p class="digital-detail-note">Features and availability can change by title, season, storefront and region. Confirm details with the official publisher or platform.</p>`;
 }
 function renderDigitalOptions(name) {
   const panel = document.getElementById('digital-options-panel');
@@ -2530,7 +2530,7 @@ function renderDigitalOptions(name) {
     </header>
     <div class="digital-dialog-content">
       <nav class="digital-option-grid" aria-label="Choose a format">${optionCards}</nav>
-      <section class="digital-detail-pane" aria-label="Format explanation"><div class="digital-option-detail" id="digital-option-detail" aria-live="polite">${initialDetail}</div></section>
+      <section class="digital-detail-pane" aria-label="Format explanation"><div class="digital-option-detail" id="digital-option-detail" aria-live="polite" tabindex="0" role="region" aria-label="Selected format details">${initialDetail}</div></section>
     </div>
     <footer class="digital-dialog-foot"><span><b>${options.length}</b> formats in this category</span><span>Select a format to see its contents, benefits and compatibility points.</span></footer>
   `;
@@ -5193,7 +5193,7 @@ html[data-theme="dark"] #tab-pc>span,html[data-theme="dark"] #tab-server>span,ht
 #view-digital .digital-detail-pane{min-width:0;min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:18px;background:#f7f9fc;}
 #view-digital .digital-option-detail{height:auto;max-height:none;margin:0;padding:22px;border:1px solid #d7e0eb;border-radius:10px;background:#fff;box-shadow:0 3px 14px rgba(19,40,65,.045);}
 #view-digital .digital-option-detail-head{align-items:flex-start;margin-bottom:14px;}
-#view-digital .digital-option-detail-head h4{color:#1a2e45;font-size:23px;letter-spacing:-.035em;}
+#view-digital .digital-option-detail-head h3{margin:5px 0 0;color:#1a2e45;font-size:23px;letter-spacing:-.035em;line-height:1.2;}
 #view-digital .digital-option-what{max-width:none;margin:10px 0 0;color:#5b6c81;font-size:12px;line-height:1.7;}
 #view-digital .digital-option-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:18px;}
 #view-digital .digital-option-detail-grid section{padding:14px;border:1px solid #dce4ed;border-radius:8px;background:#f7f9fc;}
@@ -5283,7 +5283,7 @@ html[data-theme="dark"] #view-digital .digital-option-card>span:not(.digital-opt
 html[data-theme="dark"] #view-digital .digital-option-card i{color:#b9d4f8!important;}
 html[data-theme="dark"] #view-digital .digital-detail-pane{background:#0f1b2b!important;}
 html[data-theme="dark"] #view-digital .digital-option-detail{background:#14243a!important;border-color:#405671!important;color:#edf4fd!important;}
-html[data-theme="dark"] #view-digital .digital-option-detail-head h4{color:#f1f6fc!important;}
+html[data-theme="dark"] #view-digital .digital-option-detail-head h3{color:#f1f6fc!important;}
 html[data-theme="dark"] #view-digital .digital-detail-category{background:#203650!important;border-color:#496482!important;color:#dceaff!important;}
 html[data-theme="dark"] #view-digital .digital-option-what{color:#c3d1e2!important;}
 html[data-theme="dark"] #view-digital .digital-option-detail-grid section{background:#1a2d45!important;border-color:#405671!important;}
@@ -5292,5 +5292,18 @@ html[data-theme="dark"] #view-digital .digital-option-detail-grid li{color:#c3d1
 html[data-theme="dark"] #view-digital .digital-detail-note,html[data-theme="dark"] #view-digital .digital-selection-note{color:#c3d1e2!important;}
 html[data-theme="dark"] #view-digital .digital-dialog-foot{background:#14243a!important;border-color:#344a65!important;color:#c3d1e2!important;}
 html[data-theme="dark"] #view-digital .digital-dialog-foot b{color:#a8c6ff!important;}
+</style><style id="digital-library-accessibility-contrast">
+#view-digital .digital-platform-chip{color:#4e5f74!important;}
+#view-digital .digital-options-kicker b{color:#53657b!important;}
+#view-digital .digital-option-card>span:not(.digital-option-tag){color:#53657b!important;}
+#view-digital .digital-option-detail-head>div>span{color:#3f6698!important;}
+#view-digital .digital-detail-category{color:#4d6077!important;}
+#view-digital .digital-dialog-foot{color:#596d84!important;}
+html[data-theme="dark"] #view-digital .digital-platform-chip{color:#e4eefb!important;}
+html[data-theme="dark"] #view-digital .digital-options-kicker b{color:#c1cee0!important;}
+html[data-theme="dark"] #view-digital .digital-option-card>span:not(.digital-option-tag){color:#c2d0e2!important;}
+html[data-theme="dark"] #view-digital .digital-option-detail-head>div>span{color:#a8caff!important;}
+html[data-theme="dark"] #view-digital .digital-detail-category{color:#dceaff!important;}
+html[data-theme="dark"] #view-digital .digital-dialog-foot{color:#c3d1e2!important;}
 </style></body>
 </html>
