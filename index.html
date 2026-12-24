@@ -2383,15 +2383,15 @@ function renderDigitalCategories() {
   const digitalItems = categories.filter(item => item.type === 'digital');
   const cardMeta = {
     "Digital Games & Editions": {index:"01",image:"https://images.pexels.com/photos/7915437/pexels-photo-7915437.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming controller and console setup",examples:["Standard & Deluxe","Expansions / DLC","Platform editions"]},
-    "Game Currency & Top-Ups": {index:"02",image:"https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Close-up of a gaming controller",examples:["UC, CP & V-Bucks","Credits & points","Wallet balance"]},
-    "Passes & Subscriptions": {index:"03",image:"https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming setup with illuminated display",examples:["Season / battle passes","Game memberships","Online subscriptions"]},
-    "Gift Cards & Wallets": {index:"04",image:"https://images.pexels.com/photos/6214476/pexels-photo-6214476.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Digital wallet and payment card",examples:["Steam Wallet","PlayStation / Xbox","Nintendo eShop"]},
-    "GameZone Bundles": {index:"05",image:"https://images.pexels.com/photos/3945652/pexels-photo-3945652.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming desk with accessories",examples:["Gaming essentials","Creator combinations","Curated digital sets"]}
+    "Game Currency & Top-Ups": {index:"02",platformTitle:"GAME ECOSYSTEMS",platforms:["BGMI","Call of Duty","Valorant","Fortnite","Apex Legends"],image:"https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Close-up of a gaming controller",examples:["UC, CP & V-Bucks","Credits & points","Wallet balance"]},
+    "Passes & Subscriptions": {index:"03",platformTitle:"GAMES & MEMBERSHIPS",platforms:["BGMI","Call of Duty","Fortnite","Xbox Game Pass","PlayStation Plus"],image:"https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming setup with illuminated display",examples:["Season / battle passes","Game memberships","Online subscriptions"]},
+    "Gift Cards & Wallets": {index:"04",platformTitle:"WALLETS & STOREFRONTS",platforms:["Steam","PlayStation Store","Xbox","Nintendo eShop"],image:"https://images.pexels.com/photos/6214476/pexels-photo-6214476.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Digital wallet and payment card",examples:["Steam Wallet","PlayStation / Xbox","Nintendo eShop"]},
+    "GameZone Bundles": {index:"05",platformTitle:"CURATED COLLECTION",platforms:["GameZone"],image:"https://images.pexels.com/photos/3945652/pexels-photo-3945652.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming desk with accessories",examples:["Gaming essentials","Creator combinations","Curated digital sets"]}
   };
   host.innerHTML = digitalItems.map(item => {
     const meta = cardMeta[item.name] || {index:"",image:"",alt:"",examples:[]};
     const platforms = DIGITAL_BRANDS[item.name] || [];
-    const labels = platforms.map(slug => BRAND_LABELS[slug] || slug).filter(Boolean);
+    const labels = (meta.platforms || platforms.map(slug => BRAND_LABELS[slug] || slug)).filter(Boolean);
     return `
       <article class="digital-category-card" data-digital-category="${escapeHTML(item.name)}">
         <div class="digital-card-media">
@@ -2403,7 +2403,7 @@ function renderDigitalCategories() {
           <p class="digital-card-kicker">CATEGORY ${meta.index}</p>
           <h3>${escapeHTML(item.name)}</h3>
           <p class="digital-card-description">${escapeHTML(item.scope)}</p>
-          <div class="digital-platform-list"><span>PLATFORMS & ECOSYSTEMS</span><div>${labels.map(label=>`<span class="digital-platform-chip">${escapeHTML(label)}</span>`).join('') || '<span class="digital-platform-chip">Varies by title</span>'}</div></div>
+          <div class="digital-platform-list"><span>${escapeHTML(meta.platformTitle || "PLATFORMS & ECOSYSTEMS")}</span><div>${labels.map(label=>`<span class="digital-platform-chip">${escapeHTML(label)}</span>`).join('') || '<span class="digital-platform-chip">Varies by title</span>'}</div></div>
           <div class="digital-card-examples"><span>EXPLORE</span><p>${meta.examples.map(escapeHTML).join(' <b aria-hidden="true">·</b> ')}</p></div>
           <button type="button" class="digital-category-action" data-digital-category-trigger aria-controls="digital-options-panel" aria-haspopup="dialog" aria-label="Explore ${escapeHTML(item.name)}">Explore this category <span aria-hidden="true">↗</span></button>
         </div>
