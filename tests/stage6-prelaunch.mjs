@@ -218,7 +218,7 @@ try {
   await go('digital');
   check('Digital Library displays five categories', await count(page.locator('#digital-category-grid [data-digital-category]')) === 5);
   await page.locator('#digital-category-grid [data-digital-category="Game Currency & Top-Ups"] [data-digital-category-trigger]').click();
-  check('Digital option panel opens with four tested options', await count(page.locator('#digital-options-panel [data-digital-option]')) === 4);
+  check('Digital option panel opens with all 15 category formats', await count(page.locator('#digital-options-panel [data-digital-option]')) === 15);
   await scanAxe('Digital Library options');
   await page.locator('#digital-options-panel [data-digital-option]').first().click();
   check('Digital option selection works by pointer', await page.locator('#digital-options-panel [data-digital-option][aria-pressed="true"]').count() === 1 || (await page.locator('#digital-selection-note').innerText()).toLowerCase().includes('selected'));
