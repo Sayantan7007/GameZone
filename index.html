@@ -2434,6 +2434,10 @@ function renderDigitalCategories() {
         </div>
       </article>`;
   }).join('');
+  host.querySelectorAll('.digital-card-media img').forEach(img => img.addEventListener('error', () => {
+    img.hidden = true;
+    img.closest('.digital-card-media')?.classList.add('has-image-fallback');
+  }, {once:true}));
 }
 function digitalCategoryIntro(name) {
   const copy = {
@@ -2515,6 +2519,14 @@ function renderDigitalOptions(name) {
   `;
   panel.dataset.category = name;
   panel.classList.add('is-open');
+  if (!panel.dataset.closeBound) {
+    panel.addEventListener('close', () => {
+      panel.classList.remove('is-open');
+      selectedDigitalOption = '';
+      document.querySelectorAll('[data-digital-category-trigger]').forEach(button => button.setAttribute('aria-expanded','false'));
+    });
+    panel.dataset.closeBound = 'true';
+  }
   if (!panel.open) panel.showModal();
   panel.querySelector('.digital-options-close')?.focus({preventScroll:true});
 }
@@ -5287,5 +5299,8 @@ html[data-theme="dark"] #view-digital button.digital-category-action:hover{backg
   #view-digital dialog.digital-options-panel[open]{animation:none!important;}
 }
 </style>
-</body>
+<style id="digital-library-image-fallback">
+#view-digital .digital-card-media.has-image-fallback{background:radial-gradient(circle at 75% 20%,rgba(120,171,232,.3),transparent 35%),linear-gradient(135deg,#294b70,#0e1c2d);}
+html[data-theme="dark"] #view-digital .digital-card-media.has-image-fallback{background:radial-gradient(circle at 75% 20%,rgba(120,171,232,.28),transparent 35%),linear-gradient(135deg,#294b70,#0e1c2d);}
+</style></body>
 </html>
