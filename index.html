@@ -5238,8 +5238,8 @@ html[data-theme="dark"] #view-digital button.digital-category-action:hover{backg
   #view-digital .digital-options-intro{font-size:10px;}
   #view-digital .digital-options-count{display:none;}
   #view-digital .digital-dialog-content{grid-template-columns:1fr;grid-template-rows:minmax(150px,.82fr) minmax(0,1.18fr);}
-  #view-digital .digital-option-grid{padding:10px;border-right:0;border-bottom:1px solid #d5deea;}
-  #view-digital .digital-option-card{min-height:66px;padding:9px 11px!important;}
+  #view-digital .digital-option-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:min-content!important;align-content:start!important;height:100%!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;flex:0 1 auto!important;padding:10px;border-right:0;border-bottom:1px solid #d5deea;}
+  #view-digital .digital-option-card{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;min-height:66px;height:auto!important;padding:9px 11px!important;}
   #view-digital .digital-option-card>span:not(.digital-option-tag){display:none;}
   #view-digital .digital-detail-pane{padding:10px;}
   #view-digital .digital-option-detail{padding:14px;}
