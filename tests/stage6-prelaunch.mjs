@@ -227,6 +227,8 @@ try {
   await page.keyboard.press('Enter');
   check('Digital option selection works by keyboard', await keyboardOption.getAttribute('aria-pressed') === 'true');
   await scanAxe('Digital Library');
+  await page.keyboard.press('Escape');
+  check('Digital Library dialog closes with Escape', await page.locator('#digital-options-panel').evaluate(dialog => !dialog.open));
 
   const theme = page.locator('#theme-toggle');
   const initialThemeLabel = await theme.getAttribute('aria-label');
