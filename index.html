@@ -1128,15 +1128,34 @@ html[data-theme="dark"] .digital-option-detail-grid li,html[data-theme="dark"] .
 </div>
 </section>
 <!-- DIGITAL -->
-<section class="page-view" id="view-digital" aria-labelledby="digital-title" hidden>
-<div class="page-masthead">
-<div class="wrap masthead-inner"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE DIGITAL LIBRARY / 04</p><h1 id="digital-title">Your next unlock<br> starts <em>here.</em></h1></div><p>Digital products are not one-size-fits-all. Platform, account region, edition and validity define what is actually usable.</p></div>
-</div>
-<div class="wrap digital-page-wrap">
-<div class="digital-intro-band"><div><p class="eyebrow">GAMES / PASSES / DIGITAL CONTENT</p><h2>Explore the<br> <em>digital world.</em></h2></div><p>Compare game editions, in-game currencies, seasonal passes, subscriptions and digital wallets — with clear explanations of what each includes.</p></div>
-<div class="digital-category-grid" id="digital-category-grid"></div>
-<section class="digital-options-panel" id="digital-options-panel" aria-live="polite" hidden></section>
-</div>
+<section class="page-view digital-view" id="view-digital" aria-labelledby="digital-title" hidden>
+  <div class="wrap digital-page-wrap">
+    <header class="digital-hero">
+      <div class="digital-hero-copy">
+        <p class="digital-eyebrow"><span></span> GAMEZONE DIGITAL LIBRARY <b> / 04</b></p>
+        <h1 id="digital-title">Digital worlds.<br><em>Decoded.</em></h1>
+        <p class="digital-hero-description">Explore game editions, in-game currency, seasonal passes, subscriptions and digital wallets. Understand what each format includes before choosing.</p>
+        <div class="digital-hero-stats" aria-label="Digital Library overview">
+          <div><strong>05</strong><span>CORE CATEGORIES</span></div>
+          <div><strong>75+</strong><span>REFERENCE FORMATS</span></div>
+          <div><strong>01</strong><span>PLACE TO COMPARE</span></div>
+        </div>
+      </div>
+      <div class="digital-hero-art" role="img" aria-label="Gaming controller and digital entertainment setup">
+        <img src="https://images.pexels.com/photos/7915437/pexels-photo-7915437.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" fetchpriority="high">
+        <div class="digital-hero-art-shade"></div>
+        <div class="digital-hero-art-caption"><span>THE DIGITAL PLAYBOOK</span><strong>Know what’s included.<br>Know what fits.</strong></div>
+        <div class="digital-hero-float digital-hero-float-one"><b>01</b><span>Game editions</span></div>
+        <div class="digital-hero-float digital-hero-float-two"><b>02</b><span>Passes & access</span></div>
+      </div>
+    </header>
+    <div class="digital-section-heading">
+      <div><p class="digital-eyebrow"><span></span> BROWSE THE LIBRARY</p><h2>Find your <em>format.</em></h2></div>
+      <p>Choose a category to explore its formats, examples, benefits and compatibility details.</p>
+    </div>
+    <div class="digital-category-grid" id="digital-category-grid"></div>
+    <dialog class="digital-options-panel" id="digital-options-panel" aria-labelledby="digital-options-title"></dialog>
+  </div>
 </section>
 <!-- ABOUT -->
 <section class="page-view" id="view-about" aria-labelledby="about-title" hidden>
@@ -2384,26 +2403,37 @@ if (selectedCategory) renderCategoryDetail(selectedCategory);
 else renderEmptyCategoryDetail();
 }
 function renderDigitalCategories() {
-const host = document.getElementById('digital-category-grid');
-if (!host) return;
-const digitalItems = categories.filter(item => item.type === 'digital');
-host.innerHTML = digitalItems.map((item, index) => {
-  const visualMedia = DIGITAL_CATEGORY_MEDIA[item.name];
-  const selected = selectedDigitalCategory === item.name;
-  const platforms = DIGITAL_BRANDS[item.name] || [];
-  const platformLabels = platforms.map(slug => BRAND_LABELS[slug] || slug).join(' · ');
-  return `
-<article class="digital-category-card${selected ? ' is-selected' : '' }" data-digital-category="${escapeHTML(item.name)}">
-  <div class="digital-cat-visual">${visualMedia ? `<img class="digital-category-photo" src="${escapeHTML(visualMedia.src)}" alt="${escapeHTML(visualMedia.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="digital-category-photo-shade" aria-hidden="true"></span></div>
-  <div class="digital-category-copy">
-    <span class="digital-category-index">0${index + 1} / DIGITAL CATEGORY</span>
-    <h3>${escapeHTML(item.name)}</h3>
-    <p>${escapeHTML(item.scope)}</p>
-    <div class="digital-platform-list"><span>Platforms</span><strong>${escapeHTML(platformLabels || 'Varies by game')}</strong></div>
-    <button type="button" class="digital-category-action" data-digital-category-trigger aria-controls="digital-options-panel" aria-haspopup="dialog" aria-pressed="${selected}" aria-label="View options for ${escapeHTML(item.name)}">Explore options <b aria-hidden="true">↗</b></button>
-  </div>
-</article>`;
-}).join('');
+  const host = document.getElementById('digital-category-grid');
+  if (!host) return;
+  const digitalItems = categories.filter(item => item.type === 'digital');
+  const cardMeta = {
+    "Digital Games & Editions": {index:"01",image:"https://images.pexels.com/photos/7915437/pexels-photo-7915437.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming controller and console setup",examples:["Standard & Deluxe","Expansions / DLC","Platform editions"]},
+    "Game Currency & Top-Ups": {index:"02",image:"https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Close-up of a gaming controller",examples:["UC, CP & V-Bucks","Credits & points","Wallet balance"]},
+    "Passes & Subscriptions": {index:"03",image:"https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming setup with illuminated display",examples:["Season / battle passes","Game memberships","Online subscriptions"]},
+    "Gift Cards & Wallets": {index:"04",image:"https://images.pexels.com/photos/6214476/pexels-photo-6214476.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Digital wallet and payment card",examples:["Steam Wallet","PlayStation / Xbox","Nintendo eShop"]},
+    "GameZone Bundles": {index:"05",image:"https://images.pexels.com/photos/3945652/pexels-photo-3945652.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming desk with accessories",examples:["Gaming essentials","Creator combinations","Curated digital sets"]}
+  };
+  host.innerHTML = digitalItems.map(item => {
+    const meta = cardMeta[item.name] || {index:"",image:"",alt:"",examples:[]};
+    const platforms = DIGITAL_BRANDS[item.name] || [];
+    const labels = platforms.map(slug => BRAND_LABELS[slug] || slug).filter(Boolean);
+    return `
+      <article class="digital-category-card" data-digital-category="${escapeHTML(item.name)}">
+        <div class="digital-card-media">
+          <img src="${escapeHTML(meta.image)}" alt="${escapeHTML(meta.alt)}" loading="lazy" decoding="async">
+          <span class="digital-card-number">${meta.index} <i>/ 05</i></span>
+          <span class="digital-card-media-label">DIGITAL LIBRARY</span>
+        </div>
+        <div class="digital-category-copy">
+          <p class="digital-card-kicker">CATEGORY ${meta.index}</p>
+          <h3>${escapeHTML(item.name)}</h3>
+          <p class="digital-card-description">${escapeHTML(item.scope)}</p>
+          <div class="digital-platform-list"><span>PLATFORMS & ECOSYSTEMS</span><div>${labels.map(label=>`<span class="digital-platform-chip">${escapeHTML(label)}</span>`).join('') || '<span class="digital-platform-chip">Varies by title</span>'}</div></div>
+          <div class="digital-card-examples"><span>EXPLORE</span><p>${meta.examples.map(escapeHTML).join(' <b aria-hidden="true">·</b> ')}</p></div>
+          <button type="button" class="digital-category-action" data-digital-category-trigger aria-controls="digital-options-panel" aria-haspopup="dialog" aria-label="Explore ${escapeHTML(item.name)}">Explore this category <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>`;
+  }).join('');
 }
 function digitalCategoryIntro(name) {
   const copy = {
