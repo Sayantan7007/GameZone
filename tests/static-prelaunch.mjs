@@ -60,9 +60,11 @@ try {
 } catch(error) { detailError = error.message; }
 check('Digital detail renderer accepts catalogue example strings', Boolean(detailMarkup) && detailMarkup.includes('GTA V base game') && detailMarkup.includes('Expanded &amp; Enhanced release'), detailError || 'string examples safely converted to list items');
 const digitalRenderFn = html.slice(html.indexOf('function renderDigitalOptions('), html.indexOf('function closeDigitalOptions(', html.indexOf('function renderDigitalOptions(')));
-check('Digital Library renders content before opening the dialog', digitalRenderFn.indexOf('panel.innerHTML =') >= 0 && digitalRenderFn.indexOf('panel.innerHTML =') < digitalRenderFn.indexOf('panel.hidden = false'), 'render-first, reveal-after-success');
-const dialogCss = html.slice(html.lastIndexOf('/* Digital Library dialog viewport and fixed-header correction. */'));
-check('Digital Library dialog stays below the fixed header and inside the viewport', dialogCss.includes('top:max(112px') && dialogCss.includes('bottom:clamp(') && dialogCss.includes('display:flex!important') && dialogCss.includes('overflow:hidden!important'), 'viewport-bounded flex dialog with independent internal scroll areas');
+check('Digital Library uses a native accessible dialog', html.includes('<dialog class="digital-options-panel" id="digital-options-panel"') && digitalRenderFn.includes('panel.showModal()') && digitalRenderFn.includes('panel.close()'), 'native dialog with browser-managed focus and Escape handling');
+check('Digital Library renders dialog content before opening', digitalRenderFn.indexOf('panel.innerHTML =') >= 0 && digitalRenderFn.indexOf('panel.innerHTML =') < digitalRenderFn.indexOf('panel.showModal()'), 'content is built before showModal');
+check('Digital Library hero and category cards use the rebuilt layout', html.includes('digital-hero-art') && html.includes('digital-hero-stats') && html.includes('digital-platform-chip') && html.includes('digital-card-media'), 'hero visual, data summary, platform chips and category-specific imagery');
+check('Digital Library has responsive modal and category layouts', html.includes('grid-template-columns:minmax(290px,.78fr)') && html.includes('@media(max-width:680px)') && html.includes('height:min(820px,calc(100dvh - 52px))'), 'bounded native dialog with mobile layout');
+check('Digital Library contains no purchase availability disclaimer', !/not available for purchase|planning profiles only|no live offers|no prices|not for sale/i.test(html), 'no unwanted purchase or inventory disclaimer');
 
 
 const result = { startedAt:new Date().toISOString(), scriptBlocks:scripts.length, localAssetReferences:refs.length, checks, passed:checks.filter(x=>x.pass).length, failed:checks.filter(x=>!x.pass).length };
