@@ -65,6 +65,7 @@ check('Digital Library renders dialog content before opening', digitalRenderFn.i
 check('Digital Library hero and category cards use the rebuilt layout', html.includes('digital-hero-art') && html.includes('digital-hero-stats') && html.includes('digital-platform-chip') && html.includes('digital-card-media'), 'hero visual, data summary, platform chips and category-specific imagery');
 check('Digital Library has responsive modal and category layouts', html.includes('grid-template-columns:minmax(290px,.78fr)') && html.includes('@media(max-width:680px)') && html.includes('height:min(820px,calc(100dvh - 52px))'), 'bounded native dialog with mobile layout');
 check('Digital Library contains no purchase availability disclaimer', !/not available for purchase|planning profiles only|no live offers|no prices|not for sale/i.test(html), 'no unwanted purchase or inventory disclaimer');
+check('Digital Library dialog has explicit dark-mode contrast tokens', html.includes('digital-library-dark-dialog') && html.includes('html[data-theme="dark"] #view-digital .digital-dialog-head') && html.includes('html[data-theme="dark"] #view-digital .digital-dialog-foot'), 'dark modal header, option list, detail pane and footer receive dedicated contrast styles');
 
 
 const result = { startedAt:new Date().toISOString(), scriptBlocks:scripts.length, localAssetReferences:refs.length, checks, passed:checks.filter(x=>x.pass).length, failed:checks.filter(x=>!x.pass).length };
