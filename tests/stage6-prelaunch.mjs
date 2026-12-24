@@ -218,7 +218,7 @@ try {
   await go('digital');
   check('Digital Library displays five categories', await count(page.locator('#digital-category-grid [data-digital-category]')) === 5);
   await page.locator('#digital-category-grid [data-digital-category="Game Currency & Top-Ups"] [data-digital-category-trigger]').click();
-  check('Digital option panel opens with four tested options', await count(page.locator('#digital-options-panel [data-digital-option]')) === 4);
+  check('Digital option panel opens with all 15 category formats', await count(page.locator('#digital-options-panel [data-digital-option]')) === 15);
   await scanAxe('Digital Library options');
   await page.locator('#digital-options-panel [data-digital-option]').first().click();
   check('Digital option selection works by pointer', await page.locator('#digital-options-panel [data-digital-option][aria-pressed="true"]').count() === 1 || (await page.locator('#digital-selection-note').innerText()).toLowerCase().includes('selected'));
@@ -227,6 +227,16 @@ try {
   await page.keyboard.press('Enter');
   check('Digital option selection works by keyboard', await keyboardOption.getAttribute('aria-pressed') === 'true');
   await scanAxe('Digital Library');
+  await page.setViewportSize({ width:390, height:844 });
+  await page.waitForTimeout(120);
+  const mobileDigitalDialog = await page.locator('#digital-options-panel').evaluate(dialog => {
+    const r=dialog.getBoundingClientRect(), list=dialog.querySelector('.digital-option-grid'), detail=dialog.querySelector('.digital-detail-pane');
+    return {within:r.left>=0 && r.top>=0 && r.right<=innerWidth && r.bottom<=innerHeight, listScrollable:list.scrollHeight>list.clientHeight, detailVisible:detail.clientHeight>0};
+  });
+  check('Digital Library dialog fits mobile and keeps its 15-item list scrollable', mobileDigitalDialog.within && mobileDigitalDialog.listScrollable && mobileDigitalDialog.detailVisible, JSON.stringify(mobileDigitalDialog));
+  await page.setViewportSize({ width:1440, height:900 });
+  await page.keyboard.press('Escape');
+  check('Digital Library dialog closes with Escape', await page.locator('#digital-options-panel').evaluate(dialog => !dialog.open));
 
   const theme = page.locator('#theme-toggle');
   const initialThemeLabel = await theme.getAttribute('aria-label');
