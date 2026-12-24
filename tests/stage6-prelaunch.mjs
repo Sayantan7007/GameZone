@@ -227,6 +227,13 @@ try {
   await page.keyboard.press('Enter');
   check('Digital option selection works by keyboard', await keyboardOption.getAttribute('aria-pressed') === 'true');
   await scanAxe('Digital Library');
+  await page.setViewportSize({ width:390, height:844 });
+  const mobileDigitalDialog = await page.locator('#digital-options-panel').evaluate(dialog => {
+    const r=dialog.getBoundingClientRect(), list=dialog.querySelector('.digital-option-grid'), detail=dialog.querySelector('.digital-detail-pane');
+    return {within:r.left>=0 && r.top>=0 && r.right<=innerWidth && r.bottom<=innerHeight, listScrollable:list.scrollHeight>list.clientHeight, detailVisible:detail.clientHeight>0};
+  });
+  check('Digital Library dialog fits mobile and keeps its 15-item list scrollable', mobileDigitalDialog.within && mobileDigitalDialog.listScrollable && mobileDigitalDialog.detailVisible, JSON.stringify(mobileDigitalDialog));
+  await page.setViewportSize({ width:1440, height:900 });
   await page.keyboard.press('Escape');
   check('Digital Library dialog closes with Escape', await page.locator('#digital-options-panel').evaluate(dialog => !dialog.open));
 
