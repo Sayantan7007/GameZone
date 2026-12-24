@@ -2488,48 +2488,43 @@ function renderDigitalOptions(name) {
   const panel = document.getElementById('digital-options-panel');
   if (!panel) return;
   const options = DIGITAL_OPTION_PROFILES[name] || [];
+  if (!options.length) return;
   selectedDigitalOption = '0';
+  const initialDetail = digitalOptionDetailMarkup(name, options[0]);
+  const optionCards = options.map((option, index) => `
+    <button type="button" class="digital-option-card${index===0?' is-selected':''}" data-digital-option="${index}" aria-pressed="${index===0?'true':'false'}">
+      <span class="digital-option-tag">${escapeHTML(option.tag)}</span>
+      <strong>${escapeHTML(option.title)}</strong>
+      <span>${escapeHTML(option.detail)}</span>
+      <i aria-hidden="true">${index===0?'SELECTED':'VIEW DETAILS'} <b>↗</b></i>
+    </button>`).join('');
   panel.innerHTML = `
-    <div class="digital-dialog-head">
+    <header class="digital-dialog-head">
       <div class="digital-options-heading">
-        <div><span class="digital-options-kicker">DIGITAL LIBRARY / EXPLORE</span><h3>${escapeHTML(name)}</h3><p class="digital-options-intro">${digitalCategoryIntro(name)}</p></div>
-        <span class="digital-options-count">${options.length} entries</span>
+        <span class="digital-options-kicker">GAMEZONE DIGITAL LIBRARY <b>/ CATEGORY GUIDE</b></span>
+        <h2 id="digital-options-title">${escapeHTML(name)}</h2>
+        <p class="digital-options-intro">${digitalCategoryIntro(name)}</p>
       </div>
-      <button type="button" class="digital-options-close" data-close-digital-options aria-label="Close options">×</button>
-    </div>
+      <div class="digital-dialog-head-actions"><span class="digital-options-count">${options.length} REFERENCE FORMATS</span><button type="button" class="digital-options-close" data-close-digital-options aria-label="Close category guide">×</button></div>
+    </header>
     <div class="digital-dialog-content">
-      <nav class="digital-option-grid" aria-label="Available entries">
-        ${options.map((option, index) => `
-          <button type="button" class="digital-option-card${index===0?' is-selected':''}" data-digital-option="${index}" aria-pressed="${index===0?'true':'false'}">
-            <span class="digital-option-tag">${escapeHTML(option.tag)}</span>
-            <strong>${escapeHTML(option.title)}</strong>
-            <span>${escapeHTML(option.detail)}</span>
-          </button>`).join('')}
-      </nav>
-      <section class="digital-detail-pane" aria-label="Selected entry details">
-        <div class="digital-option-detail" id="digital-option-detail" aria-live="polite">${digitalOptionDetailMarkup(name,options[0])}</div>
-      </section>
+      <nav class="digital-option-grid" aria-label="Choose a format">${optionCards}</nav>
+      <section class="digital-detail-pane" aria-label="Format explanation"><div class="digital-option-detail" id="digital-option-detail" aria-live="polite">${initialDetail}</div></section>
     </div>
-    <div class="digital-dialog-foot"><span>Showing ${options.length} entries</span><span>Choose any entry to compare its features and requirements</span></div>
+    <footer class="digital-dialog-foot"><span><b>${options.length}</b> formats in this category</span><span>Select a format to see its contents, benefits and compatibility points.</span></footer>
   `;
-  // Build the full content before revealing the dialog so a rendering error cannot expose an empty white shell.
-  panel.hidden = false;
-  panel.classList.add('is-open');
-  document.body.style.overflow = 'hidden';
-  panel.setAttribute('role','dialog');
-  panel.setAttribute('aria-modal','true');
-  panel.setAttribute('aria-label', name + ' options');
   panel.dataset.category = name;
+  panel.classList.add('is-open');
+  if (!panel.open) panel.showModal();
+  panel.querySelector('.digital-options-close')?.focus({preventScroll:true});
 }
 function closeDigitalOptions() {
   const panel = document.getElementById('digital-options-panel');
   if (!panel) return;
+  if (panel.open) panel.close();
   panel.classList.remove('is-open');
-  panel.hidden = true;
-  document.body.style.overflow = '';
-  panel.removeAttribute('aria-modal');
   selectedDigitalOption = '';
-  document.querySelectorAll('[data-digital-category-trigger]').forEach(button => button.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('[data-digital-category-trigger]').forEach(button => button.setAttribute('aria-expanded','false'));
 }
 function openCategory(name) {
 const item = categories.find(entry => entry.name === name);
@@ -3282,7 +3277,7 @@ if (themeToggle) {
 const digitalClose = event.target.closest('[data-close-digital-options]');
 if (digitalClose) { closeDigitalOptions(); return; }
 const openDigitalPanel = document.getElementById('digital-options-panel');
-if (openDigitalPanel?.classList.contains('is-open') && event.target === openDigitalPanel) { closeDigitalOptions(); return; }
+if (openDigitalPanel?.open && event.target === openDigitalPanel) { closeDigitalOptions(); return; }
 const digitalTrigger = event.target.closest('[data-digital-category-trigger]');
 const digitalCategory = digitalTrigger?.closest('[data-digital-category]');
 if (digitalCategory && digitalTrigger) {
@@ -3292,7 +3287,7 @@ if (digitalCategory && digitalTrigger) {
     card.classList.toggle('is-selected', card === digitalCategory);
   });
   document.querySelectorAll('[data-digital-category-trigger]').forEach(button => {
-    button.setAttribute('aria-pressed', String(button.closest('[data-digital-category]') === digitalCategory));
+    button.setAttribute('aria-expanded', String(button.closest('[data-digital-category]') === digitalCategory));
   });
   renderDigitalOptions(selectedDigitalCategory);
   document.querySelector('.digital-options-close')?.focus({preventScroll:true});
