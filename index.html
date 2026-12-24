@@ -2459,42 +2459,42 @@ function digitalOptionDetailMarkup(category, option) {
     "Digital Games & Editions": {
       what: option.what || option.detail || "A game licence or content tier for a specific title and platform.",
       benefits: ["Defines access to the base game or a specific add-on","Higher editions may include selected cosmetics, missions, expansions or digital extras","Makes it easier to compare exactly what is included in each edition"],
-      examples: [option.title, "Standard, Deluxe, Premium or Ultimate edition listings on the supported storefront"],
+      examples: option.examples || [option.title, "Standard, Deluxe, Premium or Ultimate edition listings on the supported storefront"],
       check: ["Whether the base game is included","Exact platform release, edition contents and upgrade path","Account region, cross-generation and compatibility requirements"]
     },
     "Game Currency & Top-Ups": {
       what: option.what || option.detail || "A title-specific virtual currency or balance added to an eligible game account.",
       benefits: ["Currency may be used for cosmetics, items, draws, content or progression features in the relevant game","Different denominations provide different quantities of in-game currency","The receiving account and platform determine where the balance can be used"],
-      examples: [option.title, "BGMI UC, Call of Duty Points, Fortnite V-Bucks, Valorant Points and other publisher-issued currencies"],
+      examples: option.examples || [option.title, "BGMI UC, Call of Duty Points, Fortnite V-Bucks, Valorant Points and other publisher-issued currencies"],
       check: ["Correct player ID, server and account region","Exact currency denomination and receiving platform","Use the publisher's official store or authorised top-up route; never share account passwords"]
     },
     "Passes & Subscriptions": {
       what: option.what || option.detail || "A time-based reward track, membership or subscription tied to a game or platform.",
       benefits: ["May unlock seasonal reward tracks, online multiplayer, game catalogues or member benefits","Some passes use missions and progression tiers to unlock rewards","Benefits, catalogue titles and season dates can change over time"],
-      examples: [option.title, "BGMI Royale Pass, Call of Duty Battle Pass, Fortnite Battle Pass, Xbox Game Pass, PlayStation Plus, Nintendo Switch Online, Ubisoft+ and EA Play"],
+      examples: option.examples || [option.title, "BGMI Royale Pass, Call of Duty Battle Pass, Fortnite Battle Pass, Xbox Game Pass, PlayStation Plus, Nintendo Switch Online, Ubisoft+ and EA Play"],
       check: ["Exact season, membership tier and access period","Supported platform, account region and eligible game","Renewal, cancellation and catalogue-change terms for recurring plans"]
     },
     "Gift Cards & Wallets": {
       what: option.what || option.detail || "A prepaid code or wallet balance for a supported digital storefront.",
       benefits: ["Adds a defined balance to an eligible platform account","Can be used toward eligible games, add-ons or subscriptions in that storefront","Keeps the redemption balance within the supported platform ecosystem"],
-      examples: [option.title, "Steam Wallet, PlayStation Store, Xbox, Nintendo eShop and other regional wallet cards"],
+      examples: option.examples || [option.title, "Steam Wallet, PlayStation Store, Xbox, Nintendo eShop and other regional wallet cards"],
       check: ["Country, currency and storefront region match","Redemption restrictions and eligible content","The card denomination and platform account are correct"]
     },
     "GameZone Bundles": {
       what: option.what || option.detail || "A curated combination of compatible gaming or creator essentials.",
       benefits: ["Groups related items around a clear use case","Shows which elements are core and which are optional","Helps compare a complete setup rather than isolated items"],
-      examples: [option.title, "Gaming accessory combinations, creator starter sets and mixed digital-content collections"],
+      examples: option.examples || [option.title, "Gaming accessory combinations, creator starter sets and mixed digital-content collections"],
       check: ["Full itemised contents and compatibility","Which items are optional or interchangeable","Platform, device and account requirements for included digital items"]
     }
   };
   const fallbackData = categoryGuidance[category] || {what:option.what || option.detail,benefits:["Understand the format and its main use","Compare the content with similar options","Check platform and account compatibility"],examples:[option.title],check:["Exact provider description","Platform and account region","Validity and eligibility"]};
   if (category === "Passes & Subscriptions" && option.tag === "SEASON PASS") {
     fallbackData.benefits = ["Unlocks a season-specific reward track as eligible missions or progression milestones are completed","Premium tiers may add cosmetic items, bonus rewards or extra progression levels","Rewards and progression reset or change with the next season"];
-    fallbackData.examples = [option.title, option.what || option.detail || "Seasonal reward track"];
+    fallbackData.examples = option.examples || [option.title, option.what || option.detail || "Seasonal reward track"];
     fallbackData.check = ["Current season dates and reward list","Free versus premium track and any tier requirements","Correct game version, platform and account region"];
   } else if (category === "Passes & Subscriptions" && option.tag === "SUBSCRIPTION") {
     fallbackData.benefits = ["Provides recurring access to the benefits defined by the selected membership tier","Depending on the service, benefits may include a game catalogue, online play, trials, discounts or publisher titles","Catalogue titles and member benefits can change during the subscription period"];
-    fallbackData.examples = [option.title, option.what || option.detail || "Recurring gaming membership"];
+    fallbackData.examples = option.examples || [option.title, option.what || option.detail || "Recurring gaming membership"];
     fallbackData.check = ["Exact membership tier and supported devices","Current catalogue and included benefits in the user's region","Billing interval, renewal and cancellation terms"];
   }
   const data = common[category]?.[option.title] || fallbackData;
