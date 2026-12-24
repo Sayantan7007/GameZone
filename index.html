@@ -808,7 +808,7 @@ html[data-theme="dark"] .digital-options-panel.is-open{background:#101d2e!import
 .digital-option-what{max-width:unset!important;margin:0!important;font-size:13px!important;line-height:1.75!important;color:#52657d!important}
 .digital-option-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin-top:20px!important}
 .digital-option-detail-grid section{padding:14px 16px!important;border:1px solid #e0e6ee!important;border-radius:10px!important;background:#f8fafd!important}
-.digital-option-detail-grid h5{margin:0 0 9px!important;font-size:11px!important;color:#253c58!important}
+.digital-option-detail-grid h4{margin:0 0 9px!important;font-size:11px!important;color:#253c58!important}
 .digital-option-detail-grid ul{margin:0!important;padding-left:17px!important}
 .digital-option-detail-grid li{margin:0 0 7px!important;font-size:11px!important;line-height:1.55!important;color:#5c6e84!important}
 .digital-detail-note{margin-top:16px!important;font-size:10px!important;line-height:1.6!important;color:#74849a!important}
@@ -831,7 +831,7 @@ html[data-theme="dark"] .digital-detail-pane,html[data-theme="dark"] .digital-op
 html[data-theme="dark"] .digital-detail-category{background:#20334b!important;border-color:#425a77!important;color:#c3d4e8!important}
 html[data-theme="dark"] .digital-option-what{color:#c3d1e1!important}
 html[data-theme="dark"] .digital-option-detail-grid section{background:#192c43!important;border-color:#3b506b!important}
-html[data-theme="dark"] .digital-option-detail-grid h5{color:#e6eef8!important}
+html[data-theme="dark"] .digital-option-detail-grid h4{color:#e6eef8!important}
 html[data-theme="dark"] .digital-option-detail-grid li,html[data-theme="dark"] .digital-detail-note{color:#bdcbdc!important}
 @media(max-width:760px){
 .digital-options-panel.is-open:not([hidden]){width:calc(100vw - 20px)!important;height:calc(100dvh - 20px)!important;max-height:calc(100dvh - 20px)!important;padding:18px 16px 14px!important;border-radius:15px!important}
@@ -2503,7 +2503,7 @@ function digitalOptionDetailMarkup(category, option) {
   const benefits = asList(data.benefits);
   const examples = asList(data.examples);
   const checks = asList(data.check);
-  return `<div class="digital-option-detail-head"><div><span>FORMAT EXPLAINED</span><h3>${escapeHTML(option.title)}</h3></div><span class="digital-detail-category">${escapeHTML(category)}</span></div><p class="digital-option-what">${escapeHTML(data.what)}</p><div class="digital-option-detail-grid"><section><h5>What you may get</h5><ul>${benefits.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Common examples</h5><ul>${examples.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h5>Check before choosing</h5><ul>${checks.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section></div><p class="digital-detail-note">Features and availability can change by title, season, storefront and region. Confirm details with the official publisher or platform.</p>`;
+  return `<div class="digital-option-detail-head"><div><span>FORMAT EXPLAINED</span><h3>${escapeHTML(option.title)}</h3></div><span class="digital-detail-category">${escapeHTML(category)}</span></div><p class="digital-option-what">${escapeHTML(data.what)}</p><div class="digital-option-detail-grid"><section><h4>What you may get</h4><ul>${benefits.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h4>Common examples</h4><ul>${examples.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section><section><h4>Check before choosing</h4><ul>${checks.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul></section></div><p class="digital-detail-note">Features and availability can change by title, season, storefront and region. Confirm details with the official publisher or platform.</p>`;
 }
 function renderDigitalOptions(name) {
   const panel = document.getElementById('digital-options-panel');
@@ -5197,7 +5197,7 @@ html[data-theme="dark"] #tab-pc>span,html[data-theme="dark"] #tab-server>span,ht
 #view-digital .digital-option-what{max-width:none;margin:10px 0 0;color:#5b6c81;font-size:12px;line-height:1.7;}
 #view-digital .digital-option-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:18px;}
 #view-digital .digital-option-detail-grid section{padding:14px;border:1px solid #dce4ed;border-radius:8px;background:#f7f9fc;}
-#view-digital .digital-option-detail-grid h5{color:#233b56;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;}
+#view-digital .digital-option-detail-grid h4{color:#233b56;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;}
 #view-digital .digital-option-detail-grid li{color:#596b81;font-size:10px;line-height:1.55;}
 #view-digital .digital-detail-note{color:#66778b;font-size:9px;}
 #view-digital .digital-selection-note{color:#314a66;font-size:10px;}
@@ -5287,7 +5287,7 @@ html[data-theme="dark"] #view-digital .digital-option-detail-head h3{color:#f1f6
 html[data-theme="dark"] #view-digital .digital-detail-category{background:#203650!important;border-color:#496482!important;color:#dceaff!important;}
 html[data-theme="dark"] #view-digital .digital-option-what{color:#c3d1e2!important;}
 html[data-theme="dark"] #view-digital .digital-option-detail-grid section{background:#1a2d45!important;border-color:#405671!important;}
-html[data-theme="dark"] #view-digital .digital-option-detail-grid h5{color:#edf4fd!important;}
+html[data-theme="dark"] #view-digital .digital-option-detail-grid h4{color:#edf4fd!important;}
 html[data-theme="dark"] #view-digital .digital-option-detail-grid li{color:#c3d1e2!important;}
 html[data-theme="dark"] #view-digital .digital-detail-note,html[data-theme="dark"] #view-digital .digital-selection-note{color:#c3d1e2!important;}
 html[data-theme="dark"] #view-digital .digital-dialog-foot{background:#14243a!important;border-color:#344a65!important;color:#c3d1e2!important;}
