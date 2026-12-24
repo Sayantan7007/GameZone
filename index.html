@@ -2455,7 +2455,39 @@ function digitalOptionDetailMarkup(category, option) {
       "Starter pack": {what:"A small curated group intended to help someone begin with a game or platform ecosystem.",benefits:["Introduces useful first items","Can separate essentials from optional upgrades"],examples:["Starter accessory set","New-player content overview"],check:["What is actually included","Account and platform requirements","Any time-limited entitlement terms"]}
     }
   };
-  const data = common[category]?.[option.title] || {what:option.what || option.detail,benefits:option.benefits || ["Understand what the format includes and how it is used","Compare the content or access tier with similar options","Check platform, account and regional compatibility"],examples:option.examples || ["Provider-specific formats vary by title and platform"],check:option.check || ["Official provider description","Platform and account region","Validity, renewal and eligibility"]};
+  const categoryGuidance = {
+    "Digital Games & Editions": {
+      what: option.what || option.detail || "A game licence or content tier for a specific title and platform.",
+      benefits: ["Defines access to the base game or a specific add-on","Higher editions may include selected cosmetics, missions, expansions or digital extras","Makes it easier to compare exactly what is included in each edition"],
+      examples: [option.title, "Standard, Deluxe, Premium or Ultimate edition listings on the supported storefront"],
+      check: ["Whether the base game is included","Exact platform release, edition contents and upgrade path","Account region, cross-generation and compatibility requirements"]
+    },
+    "Game Currency & Top-Ups": {
+      what: option.what || option.detail || "A title-specific virtual currency or balance added to an eligible game account.",
+      benefits: ["Currency may be used for cosmetics, items, draws, content or progression features in the relevant game","Different denominations provide different quantities of in-game currency","The receiving account and platform determine where the balance can be used"],
+      examples: [option.title, "BGMI UC, Call of Duty Points, Fortnite V-Bucks, Valorant Points and other publisher-issued currencies"],
+      check: ["Correct player ID, server and account region","Exact currency denomination and receiving platform","Use the publisher's official store or authorised top-up route; never share account passwords"]
+    },
+    "Passes & Subscriptions": {
+      what: option.what || option.detail || "A time-based reward track, membership or subscription tied to a game or platform.",
+      benefits: ["May unlock seasonal reward tracks, online multiplayer, game catalogues or member benefits","Some passes use missions and progression tiers to unlock rewards","Benefits, catalogue titles and season dates can change over time"],
+      examples: [option.title, "BGMI Royale Pass, Call of Duty Battle Pass, Fortnite Battle Pass, Xbox Game Pass, PlayStation Plus, Nintendo Switch Online, Ubisoft+ and EA Play"],
+      check: ["Exact season, membership tier and access period","Supported platform, account region and eligible game","Renewal, cancellation and catalogue-change terms for recurring plans"]
+    },
+    "Gift Cards & Wallets": {
+      what: option.what || option.detail || "A prepaid code or wallet balance for a supported digital storefront.",
+      benefits: ["Adds a defined balance to an eligible platform account","Can be used toward eligible games, add-ons or subscriptions in that storefront","Keeps the redemption balance within the supported platform ecosystem"],
+      examples: [option.title, "Steam Wallet, PlayStation Store, Xbox, Nintendo eShop and other regional wallet cards"],
+      check: ["Country, currency and storefront region match","Redemption restrictions and eligible content","The card denomination and platform account are correct"]
+    },
+    "GameZone Bundles": {
+      what: option.what || option.detail || "A curated combination of compatible gaming or creator essentials.",
+      benefits: ["Groups related items around a clear use case","Shows which elements are core and which are optional","Helps compare a complete setup rather than isolated items"],
+      examples: [option.title, "Gaming accessory combinations, creator starter sets and mixed digital-content collections"],
+      check: ["Full itemised contents and compatibility","Which items are optional or interchangeable","Platform, device and account requirements for included digital items"]
+    }
+  };
+  const data = common[category]?.[option.title] || categoryGuidance[category] || {what:option.what || option.detail,benefits:["Understand the format and its main use","Compare the content with similar options","Check platform and account compatibility"],examples:[option.title],check:["Exact provider description","Platform and account region","Validity and eligibility"]};
   // Catalogue entries may supply examples as a semicolon-separated string; normalise before rendering lists.
   const asList = value => Array.isArray(value) ? value : String(value ?? "").split(/;\s*/).map(item => item.trim()).filter(Boolean);
   const benefits = asList(data.benefits);
@@ -5129,7 +5161,7 @@ html[data-theme="dark"] #tab-pc>span,html[data-theme="dark"] #tab-server>span,ht
 #view-digital dialog.digital-options-panel[open]{display:flex;flex-direction:column;animation:digital-dialog-enter .18s ease-out both;}
 @keyframes digital-dialog-enter{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 #view-digital .digital-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;flex:0 0 auto;padding:25px 28px 20px;border-bottom:1px solid #d9e2ed;background:#fff;}
-#view-digital .digital-options-heading{display:block;min-width:0;margin:0;}
+#view-digital .digital-options-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;min-width:0;margin:0;}
 #view-digital .digital-options-kicker{display:block;color:#2864a7;font-size:8px;font-weight:900;letter-spacing:.16em;}
 #view-digital .digital-options-kicker b{color:#8292a6;}
 #view-digital .digital-options-heading h2{margin:8px 0 7px;color:#15263c;font-size:clamp(23px,3vw,34px);font-weight:800;letter-spacing:-.045em;line-height:1.08;}
