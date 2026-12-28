@@ -49,7 +49,7 @@ try {
     await page.waitForTimeout(180); // allow route/theme transitions to settle before contrast and landmark checks
     const scan = await page.evaluate(async () => {
       const r = await axe.run(document, { runOnly:{ type:'tag', values:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice'] } });
-      return { violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.length})), incomplete:r.incomplete.length };
+      return { violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>n.target)})), incomplete:r.incomplete.length };
     });
     axeScans.push({ label, ...scan });
     check(`axe-core scan: ${label}`, scan.violations.length === 0, scan.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`).join(' | ') || `${scan.incomplete} incomplete`);
