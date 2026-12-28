@@ -46,12 +46,13 @@ try {
 
   const axeScans = [];
   async function scanAxe(label) {
+    await page.waitForTimeout(180); // allow route/theme transitions to settle before contrast and landmark checks
     const scan = await page.evaluate(async () => {
       const r = await axe.run(document, { runOnly:{ type:'tag', values:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice'] } });
-      return { violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.length})), incomplete:r.incomplete.length };
+      return { violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>n.target)})), incomplete:r.incomplete.length };
     });
     axeScans.push({ label, ...scan });
-    check(`axe-core scan: ${label}`, scan.violations.length === 0, `${scan.violations.length} violations; ${scan.incomplete} incomplete`);
+    check(`axe-core scan: ${label}`, scan.violations.length === 0, scan.violations.map(v => `${v.id}: ${v.nodes.map(target => target.join(' ')).join(', ')}`).join(' | ') || `${scan.incomplete} incomplete`);
   }
   async function go(route) {
     await page.locator(route === "home" ? "#site-header .brand[data-route=\"home\"]" : `#site-header .desktop-nav [data-route="${route}"]`).click();
@@ -76,13 +77,13 @@ try {
 
   await go('catalogue');
   const initialCards = await count(page.locator('.category-card'));
-  check('Catalogue contains all 48 categories', initialCards === 48, String(initialCards));
+  check('Catalogue contains all 49 categories', initialCards === 49, String(initialCards));
   await page.locator('#catalogue-type-filter').selectOption('physical');
   const physical = await count(page.locator('.category-card'));
   check('Physical filter returns 43 categories', physical === 43, String(physical));
   await page.locator('#catalogue-type-filter').selectOption('digital');
   const digital = await count(page.locator('.category-card'));
-  check('Digital filter returns five categories', digital === 5, String(digital));
+  check('Digital filter returns six categories', digital === 6, String(digital));
   await page.locator('#catalogue-type-filter').selectOption('all');
   await page.locator('#catalogue-sort').selectOption('az');
   const az = await page.locator('.category-card').evaluateAll(es=>es.map(e=>e.dataset.categoryName));
@@ -95,7 +96,7 @@ try {
   await page.locator('#catalogue-clear-filters').click();
   await page.locator('#catalogue-search').fill('');
   const restored = await count(page.locator('.category-card'));
-  check('Clear filters restores all 48 categories', restored === 48, String(restored));
+  check('Clear filters restores all 49 categories', restored === 49, String(restored));
   await scanAxe('Explore / catalogue filters');
 
   const categoryNames = await page.locator('.category-card').evaluateAll(es=>es.map(e=>e.dataset.categoryName));
@@ -158,11 +159,11 @@ try {
     await modal.waitFor({ state:'hidden' });
     check(`Category modal closes and returns focus: ${name}`, await page.evaluate(()=>document.activeElement?.matches('.category-card[data-category-name]')) || ci === categoryNames.length-1);
   }
-  check('All 48 category detail views opened', categoryDetails === 48, String(categoryDetails));
-  check('All 151 reference profile detail views opened', profileDetails === 151, String(profileDetails));
-  check('All 151 profiles display a verification checklist', profileChecklists === 151, String(profileChecklists));
+  check('All 49 category detail views opened', categoryDetails === 49, String(categoryDetails));
+  check('All 154 reference profile detail views opened', profileDetails === 154, String(profileDetails));
+  check('All 154 profiles display a verification checklist', profileChecklists === 154, String(profileChecklists));
   check('Six official monitor source links displayed', officialSourceLinks === 6, String(officialSourceLinks));
-  check('Profile inventory totals 151', profileTotal === 151, String(profileTotal));
+  check('Profile inventory totals 154', profileTotal === 154, String(profileTotal));
 
   await go('builders');
   await page.locator('#tab-pc').click();
@@ -216,9 +217,9 @@ try {
   await scanAxe('Performance Lab');
 
   await go('digital');
-  check('Digital Library displays five categories', await count(page.locator('#digital-category-grid [data-digital-category]')) === 5);
+  check('Digital Library displays six categories', await count(page.locator('#digital-category-grid [data-digital-category]')) === 6);
   await page.locator('#digital-category-grid [data-digital-category="Game Currency & Top-Ups"] [data-digital-category-trigger]').click();
-  check('Digital option panel opens with four tested options', await count(page.locator('#digital-options-panel [data-digital-option]')) === 4);
+  check('Digital option panel opens with all 15 category formats', await count(page.locator('#digital-options-panel [data-digital-option]')) === 15);
   await scanAxe('Digital Library options');
   await page.locator('#digital-options-panel [data-digital-option]').first().click();
   check('Digital option selection works by pointer', await page.locator('#digital-options-panel [data-digital-option][aria-pressed="true"]').count() === 1 || (await page.locator('#digital-selection-note').innerText()).toLowerCase().includes('selected'));
@@ -227,6 +228,16 @@ try {
   await page.keyboard.press('Enter');
   check('Digital option selection works by keyboard', await keyboardOption.getAttribute('aria-pressed') === 'true');
   await scanAxe('Digital Library');
+  await page.setViewportSize({ width:390, height:844 });
+  await page.waitForTimeout(120);
+  const mobileDigitalDialog = await page.locator('#digital-options-panel').evaluate(dialog => {
+    const r=dialog.getBoundingClientRect(), list=dialog.querySelector('.digital-option-grid'), detail=dialog.querySelector('.digital-detail-pane');
+    return {within:r.left>=0 && r.top>=0 && r.right<=innerWidth && r.bottom<=innerHeight, listScrollable:list.scrollHeight>list.clientHeight, detailVisible:detail.clientHeight>0};
+  });
+  check('Digital Library dialog fits mobile and keeps its 15-item list scrollable', mobileDigitalDialog.within && mobileDigitalDialog.listScrollable && mobileDigitalDialog.detailVisible, JSON.stringify(mobileDigitalDialog));
+  await page.setViewportSize({ width:1440, height:900 });
+  await page.keyboard.press('Escape');
+  check('Digital Library dialog closes with Escape', await page.locator('#digital-options-panel').evaluate(dialog => !dialog.open));
 
   const theme = page.locator('#theme-toggle');
   const initialThemeLabel = await theme.getAttribute('aria-label');
