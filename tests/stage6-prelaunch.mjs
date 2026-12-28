@@ -52,7 +52,7 @@ try {
       return { violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.length})), incomplete:r.incomplete.length };
     });
     axeScans.push({ label, ...scan });
-    check(`axe-core scan: ${label}`, scan.violations.length === 0, `${scan.violations.length} violations; ${scan.incomplete} incomplete`);
+    check(`axe-core scan: ${label}`, scan.violations.length === 0, scan.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(', ')}`).join(' | ') || `${scan.incomplete} incomplete`);
   }
   async function go(route) {
     await page.locator(route === "home" ? "#site-header .brand[data-route=\"home\"]" : `#site-header .desktop-nav [data-route="${route}"]`).click();
