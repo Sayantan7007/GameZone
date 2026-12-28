@@ -46,6 +46,7 @@ try {
 
   const axeScans = [];
   async function scanAxe(label) {
+    await page.waitForTimeout(180); // allow route/theme transitions to settle before contrast and landmark checks
     const scan = await page.evaluate(async () => {
       const r = await axe.run(document, { runOnly:{ type:'tag', values:['wcag2a','wcag2aa','wcag21a','wcag21aa','best-practice'] } });
       return { violations:r.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.length})), incomplete:r.incomplete.length };
