@@ -45,7 +45,7 @@ const categoryCounts = [...digitalBlock.matchAll(/"([^"]+)": \[/g)].map((match, 
   const end = all[index+1]?.index ?? digitalBlock.indexOf('\n};', start);
   return {name:match[1], count:[...digitalBlock.slice(start,end).matchAll(/digitalEntry\(/g)].length};
 });
-check('Digital Library has at least 15 entries in every category', categoryCounts.length===5 && categoryCounts.every(x=>x.count>=15), categoryCounts.map(x=>x.name+': '+x.count).join('; '));
+check('Digital Library has at least 15 entries in every category', categoryCounts.length===6 && categoryCounts.every(x=>x.count>=15), categoryCounts.map(x=>x.name+': '+x.count).join('; '));
 check('Digital Library uses a fixed split-view dialog', html.includes('digital-detail-pane') && html.includes('digital-dialog-content') && html.includes('position:fixed!important'), 'separate format index and persistent detail pane');
 check('Digital Library option selection does not trigger page scrolling', !html.includes("digital-options-panel')?.scrollIntoView") && !html.includes("digital-option-detail').scrollIntoView"), 'no forced scroll on category or option selection');
 const detailStart = html.indexOf('function digitalOptionDetailMarkup(');
