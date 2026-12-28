@@ -2596,7 +2596,7 @@ function renderDigitalOptions(name) {
     </header>
     <div class="digital-dialog-content">
       <nav class="digital-option-grid" aria-label="Choose a game or format">${optionCards}</nav>
-      <section class="digital-detail-pane" aria-label="Selected option details"><div class="digital-option-detail" id="digital-option-detail" aria-live="polite" tabindex="0" role="region" aria-label="Selected option details">${digitalOptionDetailMarkup(name, options[0])}</div></section>
+      <div class="digital-detail-pane" aria-label="Selected option details" role="group"><div class="digital-option-detail" id="digital-option-detail" aria-live="polite" tabindex="0" role="region" aria-label="Selected option details">${digitalOptionDetailMarkup(name, options[0])}</div></div>
     </div>
   `;
   panel.dataset.category = name;
