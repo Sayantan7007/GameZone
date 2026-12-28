@@ -1186,7 +1186,7 @@ html,body{max-width:100%;overflow-x:clip}
         <h1 id="digital-title">Digital worlds.<br><em>Decoded.</em></h1>
         <p class="digital-hero-description">Explore game editions, in-game currency, seasonal passes, subscriptions and digital wallets. Understand what each format includes before choosing.</p>
         <div class="digital-hero-stats" aria-label="Digital Library overview">
-          <div><strong>05</strong><span>CORE CATEGORIES</span></div>
+          <div><strong>06</strong><span>CORE CATEGORIES</span></div>
           <div><strong>15+</strong><span>GAMES & SERVICES</span></div>
           <div><strong>01</strong><span>PLACE TO COMPARE</span></div>
         </div>
@@ -1203,7 +1203,7 @@ html,body{max-width:100%;overflow-x:clip}
       <div><p class="digital-eyebrow"><span></span> BROWSE THE LIBRARY</p><h2>Find your <em>format.</em></h2></div>
       <p>Choose a category to explore its formats, examples, benefits and compatibility details.</p>
     </div>
-    <div class="digital-category-grid" id="digital-category-grid"></div>
+    <div class="digital-category-grid" id="digital-category-grid" aria-label="Six Digital Library categories"></div>
     <dialog class="digital-options-panel" id="digital-options-panel" aria-label="Digital category guide"></dialog>
   </div>
 </section>
@@ -5442,6 +5442,45 @@ html[data-theme="dark"] #view-digital .digital-guide-card li{color:#c8d5e5!impor
 @media(max-width:1050px){#view-digital .digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:700px){#view-digital .digital-option-detail-grid{grid-template-columns:1fr!important}}
 @media(max-width:520px){#view-digital .digital-category-grid{grid-template-columns:1fr!important}#view-digital .digital-card-media{height:180px!important;min-height:180px!important}}
+</style>
+<style id="digital-library-layout-balance-2026-12-28">
+/* One consistent six-card system: equal columns, equal card rhythm, no offset final row. */
+#view-digital .digital-section-heading{width:100%;max-width:1180px;margin:0 auto 24px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:9px!important}
+#view-digital .digital-section-heading>div{width:100%;align-items:center!important;text-align:center!important}
+#view-digital .digital-section-heading .digital-eyebrow{justify-content:center!important}
+#view-digital .digital-section-heading h2{margin:0!important;line-height:1.12!important}
+#view-digital .digital-section-heading>p{max-width:620px!important;margin:0 auto!important;text-align:center!important}
+#view-digital #digital-category-grid.digital-category-grid{width:100%!important;max-width:1180px!important;margin:0 auto!important;padding:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-rows:1fr!important;gap:16px!important;align-items:stretch!important;justify-content:center!important}
+#view-digital #digital-category-grid>.digital-category-card{grid-column:auto!important;grid-row:auto!important;align-self:stretch!important;justify-self:stretch!important;width:100%!important;min-width:0!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border-radius:13px!important}
+#view-digital .digital-category-card .digital-card-media{width:100%!important;height:148px!important;min-height:148px!important;max-height:148px!important;flex:0 0 148px!important;overflow:hidden!important}
+#view-digital .digital-category-card .digital-card-media img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center!important}
+#view-digital .digital-category-card .digital-category-copy{width:100%!important;min-width:0!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;padding:15px 16px 16px!important}
+#view-digital .digital-category-card .digital-card-kicker{min-height:12px!important;margin:0!important}
+#view-digital .digital-category-card h3{min-height:0!important;height:auto!important;margin:0!important;font-size:17px!important;line-height:1.25!important;letter-spacing:-.015em!important}
+#view-digital .digital-category-card .digital-card-description{min-height:0!important;height:auto!important;margin:0!important;font-size:11px!important;line-height:1.5!important}
+#view-digital .digital-category-card .digital-platform-list{margin-top:2px!important;padding:9px 0 0!important;min-height:49px!important;border-top:1px solid var(--line)!important}
+#view-digital .digital-category-card .digital-platform-list strong{display:block!important;font-size:9px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+#view-digital .digital-category-card .digital-category-action{margin-top:auto!important;min-height:37px!important;padding:8px 11px!important;border-radius:7px!important;font-size:10px!important}
+@media(max-width:900px){
+#view-digital #digital-category-grid.digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#view-digital .digital-category-card .digital-card-media{height:140px!important;min-height:140px!important;max-height:140px!important;flex-basis:140px!important}
+}
+@media(max-width:560px){
+#view-digital .digital-page-wrap{padding-top:14px!important}
+#view-digital .digital-section-heading{margin-bottom:18px!important}
+#view-digital .digital-section-heading h2{font-size:34px!important}
+#view-digital #digital-category-grid.digital-category-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+#view-digital .digital-category-card{display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;grid-template-rows:auto!important;min-height:0!important}
+#view-digital .digital-category-card .digital-card-media{grid-column:1!important;grid-row:1!important;height:100%!important;min-height:100%!important;max-height:none!important;flex-basis:auto!important}
+#view-digital .digital-category-card .digital-category-copy{grid-column:2!important;grid-row:1!important;padding:12px!important;gap:6px!important}
+#view-digital .digital-category-card h3{font-size:14px!important}
+#view-digital .digital-category-card .digital-card-description{font-size:10px!important}
+#view-digital .digital-category-card .digital-platform-list{min-height:0!important;padding-top:6px!important}
+#view-digital .digital-category-card .digital-platform-list span{font-size:7px!important}
+#view-digital .digital-category-card .digital-platform-list strong{font-size:8px!important}
+#view-digital .digital-category-card .digital-category-action{min-height:32px!important;font-size:9px!important}
+}
+@media(max-width:380px){#view-digital .digital-category-card{grid-template-columns:94px minmax(0,1fr)!important}#view-digital .digital-category-card .digital-category-copy{padding:10px!important}}
 </style>
 </body>
 </html>
