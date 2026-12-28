@@ -77,13 +77,13 @@ try {
 
   await go('catalogue');
   const initialCards = await count(page.locator('.category-card'));
-  check('Catalogue contains all 48 categories', initialCards === 48, String(initialCards));
+  check('Catalogue contains all 49 categories', initialCards === 49, String(initialCards));
   await page.locator('#catalogue-type-filter').selectOption('physical');
   const physical = await count(page.locator('.category-card'));
   check('Physical filter returns 43 categories', physical === 43, String(physical));
   await page.locator('#catalogue-type-filter').selectOption('digital');
   const digital = await count(page.locator('.category-card'));
-  check('Digital filter returns five categories', digital === 5, String(digital));
+  check('Digital filter returns six categories', digital === 6, String(digital));
   await page.locator('#catalogue-type-filter').selectOption('all');
   await page.locator('#catalogue-sort').selectOption('az');
   const az = await page.locator('.category-card').evaluateAll(es=>es.map(e=>e.dataset.categoryName));
@@ -96,7 +96,7 @@ try {
   await page.locator('#catalogue-clear-filters').click();
   await page.locator('#catalogue-search').fill('');
   const restored = await count(page.locator('.category-card'));
-  check('Clear filters restores all 48 categories', restored === 48, String(restored));
+  check('Clear filters restores all 49 categories', restored === 49, String(restored));
   await scanAxe('Explore / catalogue filters');
 
   const categoryNames = await page.locator('.category-card').evaluateAll(es=>es.map(e=>e.dataset.categoryName));
@@ -159,11 +159,11 @@ try {
     await modal.waitFor({ state:'hidden' });
     check(`Category modal closes and returns focus: ${name}`, await page.evaluate(()=>document.activeElement?.matches('.category-card[data-category-name]')) || ci === categoryNames.length-1);
   }
-  check('All 48 category detail views opened', categoryDetails === 48, String(categoryDetails));
-  check('All 151 reference profile detail views opened', profileDetails === 151, String(profileDetails));
-  check('All 151 profiles display a verification checklist', profileChecklists === 151, String(profileChecklists));
+  check('All 49 category detail views opened', categoryDetails === 49, String(categoryDetails));
+  check('All 154 reference profile detail views opened', profileDetails === 154, String(profileDetails));
+  check('All 154 profiles display a verification checklist', profileChecklists === 154, String(profileChecklists));
   check('Six official monitor source links displayed', officialSourceLinks === 6, String(officialSourceLinks));
-  check('Profile inventory totals 151', profileTotal === 151, String(profileTotal));
+  check('Profile inventory totals 154', profileTotal === 154, String(profileTotal));
 
   await go('builders');
   await page.locator('#tab-pc').click();
@@ -217,7 +217,7 @@ try {
   await scanAxe('Performance Lab');
 
   await go('digital');
-  check('Digital Library displays five categories', await count(page.locator('#digital-category-grid [data-digital-category]')) === 5);
+  check('Digital Library displays six categories', await count(page.locator('#digital-category-grid [data-digital-category]')) === 6);
   await page.locator('#digital-category-grid [data-digital-category="Game Currency & Top-Ups"] [data-digital-category-trigger]').click();
   check('Digital option panel opens with all 15 category formats', await count(page.locator('#digital-options-panel [data-digital-option]')) === 15);
   await scanAxe('Digital Library options');
