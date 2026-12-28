@@ -909,6 +909,8 @@ html[data-theme="dark"] #view-digital .digital-option-card>span:not(.digital-opt
 html[data-theme="dark"] #view-digital .digital-option-detail-grid section{background:#17263b!important;border-color:#344b67!important}
 @media(max-width:900px){#view-digital .digital-hero{grid-template-columns:1fr!important}#view-digital .digital-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#view-digital .digital-category-card,#view-digital .digital-category-card:nth-child(4),#view-digital .digital-category-card:nth-child(5){grid-column:auto!important}#view-digital .digital-category-card:nth-child(5){grid-column:1/-1!important;width:calc(50% - 10px)!important;justify-self:center!important}}
 @media(max-width:680px){#view-digital .digital-page-wrap{padding-top:20px!important}#view-digital .digital-hero{gap:18px!important;margin-bottom:38px!important}#view-digital .digital-hero-copy{padding:24px!important}#view-digital .digital-hero-art{min-height:250px!important}#view-digital .digital-hero-stats{gap:18px!important;flex-wrap:wrap!important}#view-digital .digital-section-heading{margin-bottom:20px!important}#view-digital .digital-category-grid{grid-template-columns:1fr!important;gap:14px!important}#view-digital .digital-category-card,#view-digital .digital-category-card:nth-child(5){grid-column:1!important;width:100%!important}#view-digital .digital-card-media{height:165px!important}#view-digital .digital-category-card h3,#view-digital .digital-category-card .digital-card-description{min-height:0!important}#view-digital .digital-options-panel.is-open[open]{width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;padding:17px!important}#view-digital .digital-dialog-content{grid-template-columns:1fr!important;grid-template-rows:minmax(160px,.8fr) minmax(200px,1.2fr)!important;height:calc(100dvh - 190px)!important;min-height:0!important;gap:10px!important}#view-digital .digital-option-grid{max-height:none!important}#view-digital .digital-option-card{grid-template-columns:68px minmax(0,1fr) 14px!important;min-height:58px!important}#view-digital .digital-option-detail{padding:14px!important}#view-digital .digital-option-detail-grid{grid-template-columns:1fr!important}}
+
+html,body{max-width:100%;overflow-x:clip}
 </style>
 </head>
 <body>
@@ -1193,7 +1195,7 @@ html[data-theme="dark"] #view-digital .digital-option-detail-grid section{backgr
       <p>Choose a category to explore its formats, examples, benefits and compatibility details.</p>
     </div>
     <div class="digital-category-grid" id="digital-category-grid"></div>
-    <dialog class="digital-options-panel" id="digital-options-panel" aria-labelledby="digital-options-title"></dialog>
+    <dialog class="digital-options-panel" id="digital-options-panel" aria-label="Digital category guide"></dialog>
   </div>
 </section>
 <!-- ABOUT -->
