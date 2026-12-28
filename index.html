@@ -2382,30 +2382,33 @@ function renderDigitalCategories() {
   if (!host) return;
   const digitalItems = categories.filter(item => item.type === 'digital');
   const cardMeta = {
-    "Digital Games & Editions": {index:"01",image:"https://images.pexels.com/photos/7915437/pexels-photo-7915437.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming controller and console setup",examples:["Standard & Deluxe","Expansions / DLC","Platform editions"]},
-    "Game Currency & Top-Ups": {index:"02",platformTitle:"GAME ECOSYSTEMS",platforms:["BGMI","Call of Duty","Valorant","Fortnite","Apex Legends"],image:"https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Close-up of a gaming controller",examples:["UC, CP & V-Bucks","Credits & points","Wallet balance"]},
-    "Passes & Subscriptions": {index:"03",platformTitle:"GAMES & MEMBERSHIPS",platforms:["BGMI","Call of Duty","Fortnite","Xbox Game Pass","PlayStation Plus"],image:"https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming setup with illuminated display",examples:["Season / battle passes","Game memberships","Online subscriptions"]},
-    "Gift Cards & Wallets": {index:"04",platformTitle:"WALLETS & STOREFRONTS",platforms:["Steam","PlayStation Store","Xbox","Nintendo eShop"],image:"https://images.pexels.com/photos/6214476/pexels-photo-6214476.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Digital wallet and payment card",examples:["Steam Wallet","PlayStation / Xbox","Nintendo eShop"]},
-    "GameZone Bundles": {index:"05",platformTitle:"CURATED COLLECTION",platforms:["GameZone"],image:"https://images.pexels.com/photos/3945652/pexels-photo-3945652.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming desk with accessories",examples:["Gaming essentials","Creator combinations","Curated digital sets"]}
+    "Digital Games & Editions": {index:"01",image:"https://images.pexels.com/photos/7915437/pexels-photo-7915437.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming controller and console setup",platforms:["Steam","Epic Games","PlayStation","Xbox","Nintendo"]},
+    "Game Currency & Top-Ups": {index:"02",image:"https://images.pexels.com/photos/442576/pexels-photo-442576.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming controller",platforms:["BGMI","Call of Duty","Valorant","Fortnite","Apex Legends","Roblox","Genshin Impact"]},
+    "Passes & Subscriptions": {index:"03",image:"https://images.pexels.com/photos/3165335/pexels-photo-3165335.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming setup with illuminated display",platforms:["BGMI","Call of Duty","Fortnite","Xbox Game Pass","PlayStation Plus","Nintendo Switch Online"]},
+    "Gift Cards & Wallets": {index:"04",image:"https://images.pexels.com/photos/6214476/pexels-photo-6214476.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Digital wallet and payment card",platforms:["Steam","PlayStation Store","Xbox","Nintendo eShop"]},
+    "GameZone Bundles": {index:"05",image:"https://images.pexels.com/photos/3945652/pexels-photo-3945652.jpeg?auto=compress&cs=tinysrgb&w=1200",alt:"Gaming desk with accessories",platforms:["Gaming","Creator","Digital essentials"]}
+  };
+  const summaries = {
+    "Digital Games & Editions":"Base games, Deluxe editions, upgrades and story expansions.",
+    "Game Currency & Top-Ups":"In-game points, credits, coins and platform wallet top-ups.",
+    "Passes & Subscriptions":"Battle passes, seasonal rewards and gaming memberships.",
+    "Gift Cards & Wallets":"Digital gift cards and balances for popular game stores.",
+    "GameZone Bundles":"Curated combinations for gaming and creator setups."
   };
   host.innerHTML = digitalItems.map(item => {
-    const meta = cardMeta[item.name] || {index:"",image:"",alt:"",examples:[]};
-    const platforms = DIGITAL_BRANDS[item.name] || [];
-    const labels = (meta.platforms || platforms.map(slug => BRAND_LABELS[slug] || slug)).filter(Boolean);
+    const meta = cardMeta[item.name] || {index:"",image:"",alt:"",platforms:[]};
     return `
       <article class="digital-category-card" data-digital-category="${escapeHTML(item.name)}">
         <div class="digital-card-media">
           <img src="${escapeHTML(meta.image)}" alt="${escapeHTML(meta.alt)}" loading="lazy" decoding="async">
-          <span class="digital-card-number">${meta.index} <i>/ 05</i></span>
-          <span class="digital-card-media-label">DIGITAL LIBRARY</span>
+          <span class="digital-card-number">${meta.index}</span>
         </div>
         <div class="digital-category-copy">
-          <p class="digital-card-kicker">CATEGORY ${meta.index}</p>
+          <span class="digital-card-kicker">CATEGORY ${meta.index}</span>
           <h3>${escapeHTML(item.name)}</h3>
-          <p class="digital-card-description">${escapeHTML(item.scope)}</p>
-          <div class="digital-platform-list"><span>${escapeHTML(meta.platformTitle || "PLATFORMS & ECOSYSTEMS")}</span><div>${labels.map(label=>`<span class="digital-platform-chip">${escapeHTML(label)}</span>`).join('') || '<span class="digital-platform-chip">Varies by title</span>'}</div></div>
-          <div class="digital-card-examples"><span>EXPLORE</span><p>${meta.examples.map(escapeHTML).join(' <b aria-hidden="true">·</b> ')}</p></div>
-          <button type="button" class="digital-category-action" data-digital-category-trigger aria-controls="digital-options-panel" aria-haspopup="dialog" aria-label="Explore ${escapeHTML(item.name)}">Explore this category <span aria-hidden="true">↗</span></button>
+          <p class="digital-card-description">${escapeHTML(summaries[item.name] || item.scope)}</p>
+          <div class="digital-platform-list"><span>POPULAR ECOSYSTEMS</span><div>${meta.platforms.map(label=>`<span class="digital-platform-chip">${escapeHTML(label)}</span>`).join('')}</div></div>
+          <button type="button" class="digital-category-action" data-digital-category-trigger aria-controls="digital-options-panel" aria-haspopup="dialog">Explore category <span aria-hidden="true">↗</span></button>
         </div>
       </article>`;
   }).join('');
