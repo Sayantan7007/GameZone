@@ -1,62 +1,2 @@
-# GameZone
-
-GameZone is a technology discovery and planning platform for gaming, creator and computing hardware.
-
-## What the site does
-
-- Explore hardware and creator-tech categories.
-- Build illustrative PC configurations across eight component groups.
-- Plan server and Network Attached Storage (NAS) configurations.
-- Generate a directional performance target brief.
-- Explore digital-product categories for reference.
-
-## Product boundary
-
-GameZone is a discovery and planning experience, not an online store. It does not provide checkout, payments, accounts, live inventory, current prices, order fulfilment or guaranteed benchmark results. Product profiles are illustrative reference information and should not be treated as stock or purchase offers.
-
-## Runtime
-
-The current website is a static HTML, CSS and vanilla JavaScript application deployed on Vercel from GitHub. No backend or database is required for the approved scope. The theme preference is stored in browser localStorage.
-
-## Project documentation
-
-- Stage 1 discovery audit: docs/audits/STAGE1_DISCOVERY_AUDIT_2026-12-22.md
-- Stage 2 image research: docs/research/STAGE2_IMAGE_RESEARCH_2026-12-22.md
-- Stage 2 category media audit: docs/research/CATEGORY_MEDIA_AUDIT_2026-12-22.csv
-- Stage 2 candidate register: docs/research/STAGE2_IMAGE_CANDIDATE_REGISTER_2026-12-22.csv
-- Stage 2 design/UX audit: docs/design/STAGE2_DESIGN_SYSTEM_AND_UX_AUDIT_2026-12-22.md
-- Stage 3 implementation and QA: docs/implementation/STAGE3_IMPLEMENTATION_SLICE_1_2026-12-22.md
-- Stage 3 Pexels media register: docs/research/STAGE3_PEXELS_MEDIA_ASSET_REGISTER_2026-12-22.csv
-- Final brand/interface system: docs/brand/FINAL_BRAND_AND_INTERFACE_SYSTEM_2026-12-22.md
-- Final Stage 4 architecture: docs/architecture/STAGE4_FINAL_DISCOVERY_ARCHITECTURE_2026-12-22.md
-- Stage 4 refinement changelog: docs/implementation/STAGE4_REFINEMENT_CHANGELOG_2026-12-22.md
-- Stage 4 media register: docs/research/STAGE4_MEDIA_ASSET_REGISTER_2026-12-22.csv
-- Stage 5 catalogue intelligence, slice 1: docs/implementation/STAGE5_CATALOGUE_INTELLIGENCE_SLICE_1_2026-12-22.md
-- Stage 5 completion report: docs/implementation/STAGE5_COMPLETION_REPORT_2026-12-22.md
-- Stage 5 checkpoint handover and new-chat prompt: docs/handovers/GAMEZONE_STAGE5_CHECKPOINT_HANDOVER_2026-12-22.md
-- Stage 6 QA/pre-launch report: docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md
-- Stage 6 QA/pre-launch handover: docs/handovers/GAMEZONE_STAGE6_QA_PRELAUNCH_HANDOVER_2026-12-22.md
-- Stage 7 launch/post-launch report: docs/implementation/STAGE7_LAUNCH_POSTLAUNCH_REPORT_2026-12-22.md
-- Project stage tracker: docs/PROJECT_STAGE_TRACKER_2026-12-22.md
-
-## Development and release
-
-Keep changes on a dedicated branch, test in a preview deployment, run the responsive and interaction checks, and only then promote to production. See the Stage 4 architecture document for release gates.
-
-## Quality assurance
-
-Stage 6 pre-launch checks run locally against the same static source used for the protected Vercel preview. They do not deploy or alter production.
-
-Requirements: Node.js 20 or later. Install the pinned development dependencies and Playwright Chromium once:
-
-```sh
-npm ci
-npx playwright install chromium
-npm test
-```
-
-- `npm run qa:static` compiles inline JavaScript, checks referenced local assets and verifies the nine PC-component WebP signatures.
-- `npm run qa:stage6` runs the Chromium interaction/responsive suite and axe-core scans, then writes a detailed JSON result to `test-results/stage6-prelaunch.json`.
-- Generated test output and installed dependencies are ignored by Git.
-
-The suite is a pre-launch gate. It does not approve production release, confer image rights, or replace the required authenticated Vercel preview review. See `docs/implementation/STAGE6_QA_PRELAUNCH_REPORT_2026-12-22.md` for the execution evidence and outstanding release gates.
+²×hº×.¶Ø^•«-ãM4¡ş}ÛÆòµë[Y[][Ûˆ[™PNˆØÜËÚ[\[Y[][Û‹ÔÕQÑL×ÒSTSQS•USÓ—ÔÓPÑWÌWÌŒ‹LL‹LŒ‹›Y‹HİYÙHÈ^[ÈYYXH™YÚ\İ\ˆØÜËÜ™\ÙX\˜ÚÔÕQÑL×ÔVS×ÓQQPWĞTÔÑUÔ‘QÒTÕT—ÌŒ‹LL‹LŒ‹˜Üİ‚‹Hš[˜[œ˜[™Ú[\™˜XÙHŞ\İ[NˆØÜËØœ˜[™Ñ’SSĞ”S‘ĞS‘ÒS•T‘PÑWÔÖTÕSWÌŒ‹LL‹LŒ‹›Y‹Hš[˜[İYÙH\˜Ú]Xİ\™NˆØÜËØ\˜Ú]Xİ\™KÔÕQÑMÑ’SSÑTĞÓÕ‘T–WĞTÒUPÕT‘WÌŒ‹LL‹LŒ‹›Y‹HİYÙH™Yš[™[Y[Ú[™Ù[ÙÎˆØÜËÚ[\[Y[][Û‹ÔÕQÑMÔ‘Q’S‘SQS•ĞÒS‘ÑSÑ×ÌŒ‹LL‹LŒ‹›Y‹HİYÙHYYXH™YÚ\İ\ˆØÜËÜ™\ÙX\˜ÚÔÕQÑMÓQQPWĞTÔÑUÔ‘QÒTÕT—ÌŒ‹LL‹LŒ‹˜Üİ‚‹HİYÙHHØ][ÙİYH[[YÙ[˜ÙKÛXÙHNˆØÜËÚ[\[Y[][Û‹ÔÕQÑMWĞĞUSÑÕQWÒS•SQÑSÑWÔÓPÑWÌWÌŒ‹LL‹LŒ‹›Y‹HİYÙHHÛÛ\][Ûˆ™\ÜˆØÜËÚ[\[Y[][Û‹ÔÕQÑMWĞÓÓTUSÓ—Ô‘TÔ•ÌŒ‹LL‹LŒ‹›Y‹HİYÙHHÚXÚÜÚ[[™İ™\ˆ[™™]ËXÚ]›Û\ˆØÜËÚ[™İ™\œËÑĞSQV“Ó‘WÔÕQÑMWĞÒPÒÔÒS•ÒS‘Õ‘T—ÌŒ‹LL‹LŒ‹›Y‹HİYÙHˆPKÜ™K[][˜Ú™\ÜˆØÜËÚ[\[Y[][Û‹ÔÕQÑM—ÔPWÔ‘SUSÒÔ‘TÔ•ÌŒ‹LL‹LŒ‹›Y‹HİYÙHˆPKÜ™K[][˜Ú[™İ™\ˆØÜËÚ[™İ™\œËÑĞSQV“Ó‘WÔÕQÑM—ÔPWÔ‘SUSÒÒS‘Õ‘T—ÌŒ‹LL‹LŒ‹›Y‹HİYÙHÈ][˜ÚÜÜİ[][˜Ú™\ÜˆØÜËÚ[\[Y[][Û‹ÔÕQÑM×ÓUSÒÔÔÕUSÒÔ‘TÔ•ÌŒ‹LL‹LŒ‹›Y‹H›Ú™XİİYÙH˜XÚÙ\ˆØÜËÔ“Ò‘PÕÔÕQÑWÕPÒÑT—ÌŒ‹LL‹LŒ‹›Y‚ˆÈÈ]™[ÜY[[™™[X\ÙB‚’ÙY\Ú[™Ù\ÈÛˆHYXØ]Yœ˜[˜Ú\İ[ˆH™]šY]È\Ş[Y[[ˆH™\ÜÛœÚ]™H[™[\˜Xİ[ÛˆÚXÚÜË[™Û›H[ˆ›Û[İHÈ›ÙXİ[Û‹ˆÙYHHİYÙH\˜Ú]Xİ\™HØİ[Y[›Üˆ™[X\ÙHØ]\Ë‚‚ˆÈÈ]X[]H\Üİ\˜[˜ÙB‚”İYÙHˆ™K[][˜ÚÚXÚÜÈ[ˆØØ[HYØZ[œİHØ[YHİ]XÈÛİ\˜ÙH\ÙY›ÜˆH›İXİY™\˜Ù[™]šY]Ëˆ^HÈ›İ\ŞHÜˆ[\ˆ›ÙXİ[Û‹‚‚”™\]Z\™[Y[Îˆ›ÙKšœÈŒÜˆ]\‹ˆ[œİ[H[›™Y]™[ÜY[\[™[˜ÚY\È[™^]ÜšYÚÚ›ÛZ][HÛ˜ÙN‚‚˜Ú›œHÚB›œ^]ÜšYÚ[œİ[Ú›ÛZ][B›œH\İ˜‚‹HœH[ˆXNœİ]XØÛÛ\[\È[›[™H˜]˜TØÜš\ÚXÚÜÈ™Y™\™[˜ÙYØØ[\ÜÙ]È[™™\šYšY\ÈHš[™HËXÛÛ\Û™[ÙX”ÚYÛ˜]\™\Ë‚‹HœH[ˆXNœİYÙM˜[œÈHÚ›ÛZ][H[\˜Xİ[Û‹Ü™\ÜÛœÚ]™HİZ]H[™^KXÛÜ™HØØ[œË[ˆÜš]\ÈH]Z[Y”ÓÓˆ™\İ[È\İ\™\İ[ËÜİYÙM‹\™[][˜ÚšœÛÛ˜‚‹HÙ[™\˜]Y\İİ]][™[œİ[Y\[™[˜ÚY\È\™HYÛ›Ü™YHÚ]‚‚•HİZ]H\ÈH™K[][˜ÚØ]Kˆ]Ù\È›İ\›İ™H›ÙXİ[Ûˆ™[X\ÙKÛÛ™™\ˆ[XYÙHšYÚËÜˆ™\XÙHH™\]Z\™Y]][XØ]Y™\˜Ù[™]šY]È™]šY]ËˆÙYHØÜËÚ[\[Y[][Û‹ÔÕQÑM—ÔPWÔ‘SUSÒÔ‘TÔ•ÌŒ‹LL‹LŒ‹›Y›ÜˆH^Xİ][Ûˆ]šY[˜ÙH[™İ]İ[™[™È™[X\ÙHØ]\Ë‚‚ˆÈÈİ\œ™[İXš[]H[™YYXH™[X\ÙB‚•H[\Ú]HİXš[]K[YKYYXH[™\™›Ü›X[˜ÙH]Y]\È˜XÚÙY[ˆØØÜËØ]Y]ËÑĞSQV“Ó‘WÑ•SÒUWÔÕP’SUWÓQQPWÔT‘“Ô“PSÑWÌŒ‹LL‹L›YJØÜËØ]Y]ËÑĞSQV“Ó‘WÑ•SÒUWÔÕP’SUWÓQQPWÔT‘“Ô“PSÑWÌŒ‹LL‹L›Y
+KˆHİ\œ™[YYXH[™[ÜH[™Ûİ\˜ÙHXÙ[˜Ù\È\™H™XÛÜ™Y[ˆØØÜËÛYYXKĞTÔÑUÓPÑS”ÑWÔ‘QÒTÕT‹˜Üİ˜JØÜËÛYYXKĞTÔÑUÓPÑS”ÑWÔ‘QÒTÕT‹˜ÜİŠKˆ[›ÙXİ[ÛˆİÜÈ\™HİÜ™YØØ[NÈH™]\™YYØ™HİØÚÈ™\ÙX\˜Ú\İ\È\İÜšXØ[Û›H[™\È›İ[ˆ\›İ™Y\ÜÙ]Ûİ\˜ÙK‚

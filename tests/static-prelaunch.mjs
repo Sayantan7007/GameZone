@@ -1,73 +1,36 @@
-import { readFileSync, existsSync, statSync } from 'node:fs';
-import vm from 'node:vm';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+²×hº×.¶Ø^•«-ãM4¡şöóFòµëİOOM‰‰ˆY\XØ]\Ë›[™İ	‰ˆXXœÙ[›[™İ	ÓØš™XİšÙ^\ÊØ]ÊK›[™İHØ]YÛÜšY\ÎÈ	ÓØš™XİšÙ^\Ê\İ
+K›[™İH\İ[˜][ÛœÎÈ	Ù\XØ]\Ë›[™İH\XØ]\ÎÈ	ØXœÙ[›[™İHZ\ÜÚ[™Ø
+NÂ˜ÛÛœİYÚ][[Øš™Xİ
+\	ÑQÒUSÓÔSÓ—Ô“Ñ’STÉÊNØÛÛœİÛİ[ÏSØš™Xİ˜[Y\ÊYÚ][
+K›X\
+O›[™İ
+NØÚXÚÊ	ÔÚ^YÚ][Ø]YÛÜšY\ÈÛÛZ[ˆÙ[™H›Ùš[\ÈXXÚ	ËØš™XİšÙ^\ÊYÚ][
+K›[™İOOM‰‰˜Ûİ[Ë™]™\JO›OOLLŠK	ÓØš™XİšÙ^\ÊYÚ][
+K›[™İHØ]YÛÜšY\ÎÈ	ØÛİ[Ëœ™YXÙJ
+KŠOO˜JØ‹
+_H›Ùš[\Ø
+NÂ˜ÚXÚÊ	Ô™]\™Y\˜Ú\ÙH[™[™[ÜH\ØÛZ[Y\œÈ\™HXœÙ[	ËKÜ[›š[™È›Ùš[\ÈÛ›_›È]™HÙ™™\œßšXÙ\ËİØÚßÛÙH[]™\_›İ]˜Z[X›H›Üˆ\˜Ú\ÙKÚK\İ
+[
+Ø\
+K	Û›ÈYØXŞH\ØÛZ[Y\ˆÛÜIÊNÂ˜ÛÛœİX™[Ï[Øš™Xİ
+\	Ğ”S‘ÓP‘SÉÊKX\šÜÏ[Øš™Xİ
+\	Ğ”S‘ÓSÓ“ÑÔSTÉÊKÙ]Ï[Øš™Xİ
+\	ÑQÒUSĞ”S‘ÉÊNØÛÛœİZ\ÜÚ[™Ğœ˜[™ÏVË‹‹›™]ÈÙ]
+Øš™Xİ˜[Y\ÊÙ]ÊK™›]
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const htmlPath = path.join(ROOT, 'index.html');
-const html = readFileSync(htmlPath, 'utf8');
-const checks = [];
-const check = (name, pass, detail='') => {
-  checks.push({name, pass:Boolean(pass), detail});
-  console.log(`${pass?'PASS':'FAIL'}  ${name}${detail ? ' â€” '+detail : ''}`);
-};
-
-const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-  .filter(([, attrs, body]) => !/\bsrc\s*=/.test(attrs) && !/type\s*=\s*["'](?:application\/(?:ld\+)?json|application\/json)["']/i.test(attrs) && body.trim());
-let syntaxErrors = [];
-scripts.forEach(([, , body], index) => {
-  try { new vm.Script(body, { filename:`index.html:inline-script-${index+1}.js` }); }
-  catch (error) { syntaxErrors.push({index:index+1,message:error.message}); }
-});
-check('Inline JavaScript blocks compile', scripts.length>0 && syntaxErrors.length===0, `${scripts.length} block(s); ${syntaxErrors.length} syntax error(s)`);
-
-const refs = [...new Set([...html.matchAll(/(?:src|href)\s*=\s*["'](\/?assets\/[^"'?#]+)["']/gi)].map(m=>m[1]))];
-const missing = refs.filter(ref => {
-  const file = path.resolve(ROOT, ref.replace(/^\//,''));
-  return !file.startsWith(ROOT+path.sep) || !existsSync(file) || !statSync(file).isFile();
-});
-check('Referenced local assets exist', missing.length===0, `${refs.length} reference(s); missing: ${missing.join(', ')||'none'}`);
-
-const componentDir = path.join(ROOT,'assets/pc-components');
-const webps = ['01_cpu_processor.webp','02_graphics_card.webp','03_motherboard.webp','04_memory_ram.webp','05_storage_ssd_hdd.webp','06_power_supply.webp','07_cpu_cooling.webp','08_pc_case.webp','09_case_fans.webp'];
-const badWebp = webps.filter(name=>{
-  const file=path.join(componentDir,name);
-  if(!existsSync(file)) return true;
-  const b=readFileSync(file);
-  return b.length<12 || b.toString('ascii',0,4)!=='RIFF' || b.toString('ascii',8,12)!=='WEBP';
-});
-check('Nine local PC component assets have valid WebP signatures', badWebp.length===0, badWebp.join(', ')||'all nine valid');
-
-const digitalBlock = html.slice(html.indexOf('const DIGITAL_OPTION_PROFILES = {'), html.indexOf('\n};', html.indexOf('const DIGITAL_OPTION_PROFILES = {')) + 3);
-const digitalCounts = [...digitalBlock.matchAll(/digitalEntry\(/g)].length;
-const categoryCounts = [...digitalBlock.matchAll(/"([^"]+)": \[/g)].map((match, index, all) => {
-  const start = match.index + match[0].length;
-  const end = all[index+1]?.index ?? digitalBlock.indexOf('\n};', start);
-  return {name:match[1], count:[...digitalBlock.slice(start,end).matchAll(/digitalEntry\(/g)].length};
-});
-check('Digital Library has at least 15 entries in every category', categoryCounts.length===6 && categoryCounts.every(x=>x.count>=15), categoryCounts.map(x=>x.name+': '+x.count).join('; '));
-check('Digital Library uses a fixed split-view dialog', html.includes('digital-detail-pane') && html.includes('digital-dialog-content') && html.includes('position:fixed!important'), 'separate format index and persistent detail pane');
-check('Digital Library option selection does not trigger page scrolling', !html.includes("digital-options-panel')?.scrollIntoView") && !html.includes("digital-option-detail').scrollIntoView"), 'no forced scroll on category or option selection');
-const detailStart = html.indexOf('function digitalOptionDetailMarkup(');
-const detailEnd = html.indexOf('\nfunction renderDigitalOptions(', detailStart);
-const detailFn = detailStart >= 0 && detailEnd > detailStart ? html.slice(detailStart, detailEnd) : '';
-let detailMarkup = '';
-let detailError = '';
-try {
-  const sandbox = { escapeHTML: value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])) };
-  vm.runInNewContext(detailFn + '\ndetailMarkup = digitalOptionDetailMarkup("Digital Games & Editions", {title:"Grand Theft Auto V â€” Editions",tag:"GAME EDITION",detail:"Compare editions",examples:"GTA V base game; Premium Edition; Expanded & Enhanced release",what:"Compare game editions."});', sandbox);
-  detailMarkup = sandbox.detailMarkup;
-} catch(error) { detailError = error.message; }
-check('Digital detail renderer accepts catalogue example strings', Boolean(detailMarkup) && detailMarkup.includes('GTA V base game') && detailMarkup.includes('Expanded &amp; Enhanced release'), detailError || 'string examples safely converted to list items');
-const digitalRenderFn = html.slice(html.indexOf('function renderDigitalOptions('), html.indexOf('function closeDigitalOptions(', html.indexOf('function renderDigitalOptions(')));
-check('Digital Library uses a native accessible dialog', html.includes('<dialog class="digital-options-panel" id="digital-options-panel"') && digitalRenderFn.includes('panel.showModal()') && html.includes('function closeDigitalOptions()') && html.slice(html.indexOf('function closeDigitalOptions()'),html.indexOf('function openCategory(',html.indexOf('function closeDigitalOptions()'))).includes('panel.close()'), 'native dialog with browser-managed focus and Escape handling');
-check('Digital Library renders dialog content before opening', digitalRenderFn.indexOf('panel.innerHTML =') >= 0 && digitalRenderFn.indexOf('panel.innerHTML =') < digitalRenderFn.indexOf('panel.showModal()'), 'content is built before showModal');
-check('Digital Library hero and category cards use the rebuilt layout', html.includes('digital-hero-art') && html.includes('digital-hero-stats') && html.includes('digital-platform-chip') && html.includes('digital-card-media'), 'hero visual, data summary, platform chips and category-specific imagery');
-check('Digital Library has responsive modal and category layouts', html.includes('grid-template-columns:minmax(290px,.78fr)') && html.includes('@media(max-width:680px)') && html.includes('height:min(820px,calc(100dvh - 52px))'), 'bounded native dialog with mobile layout');
-check('Digital Library contains no purchase availability disclaimer', !/not available for purchase|planning profiles only|no live offers|no prices|not for sale/i.test(html), 'no unwanted purchase or inventory disclaimer');
-check('Digital Library dialog has explicit dark-mode contrast tokens', html.includes('digital-library-dark-dialog') && html.includes('html[data-theme="dark"] #view-digital .digital-dialog-head') && html.includes('html[data-theme="dark"] #view-digital .digital-dialog-foot'), 'dark modal header, option list, detail pane and footer receive dedicated contrast styles');
-
-
-const result = { startedAt:new Date().toISOString(), scriptBlocks:scripts.length, localAssetReferences:refs.length, checks, passed:checks.filter(x=>x.pass).length, failed:checks.filter(x=>!x.pass).length };
-console.log('STATIC QA SUMMARY',JSON.stringify(result,null,2));
-if(result.failed) process.exitCode=1;
+JWK™š[\ŠÏOˆ[X™[ÖÚ×_[X\šÜÖÚ×JNØÚXÚÊ	Ğ[YÚ][]›Ü›HX\šÜÈ]™HØØ[[Û›ÙÜ˜[\È[™X™[ÉË[Z\ÜÚ[™Ğœ˜[™Ë›[™İZ\ÜÚ[™Ğœ˜[™Ëš›Ú[Š	Ë	Ê_	Ø[]›Ü›H˜[Y\ÈX\Y	ÊNÂ˜ÛÛœİXİ]™OVÚ[\ÜÜ×Kš›Ú[Š	×‰ÊNØÛÛœİİ[šÜÏXXİ]™K›X]Ú
+ÚÏÎ—×Ö×—È‰Ï—JËÙÊ_×NØÛÛœİ˜YZİ[šÜË™š[\ŠO‹Ú[XYÙ\×ŠÎœ^[ß[œÜ\Ú
+_İØÚ×˜YØ™_\ÜÙ]×˜YØ™_[XYÙ\×˜YØ™KÚK\İ
+
+JNÂ˜ÚXÚÊ	Ó›È\™\\H[XYÙHİ[šÜÈÜˆYØ™H[XYÙHÛİ\˜Ù\ÉËX˜Y›[™İ˜Yš›Ú[Š	Ë	Ê_	Ø[[XYÙ\ÈÙ[‹ZÜİY	ÊNÂ˜ÛÛœİ˜[Y\ÏVÉÌWØÜWÜ›ØÙ\ÜÛÜ‹ÙXœ	Ë	Ì—ÙÜ˜\XÜ×ØØ\™ÙXœ	Ë	Ì×Û[İ\˜›Ø\™ÙXœ	Ë	ÌÛY[[ÜWÜ˜[KÙXœ	Ë	ÌWÜİÜ˜YÙWÜÜÙÚÙXœ	Ë	Ì—ÜİÙ\—Üİ\KÙXœ	Ë	Ì×ØÜWØÛÛÛ[™ËÙXœ	Ë	ÌÜ×ØØ\ÙKÙXœ	Ë	ÌWØØ\ÙWÙ˜[œËÙXœ	×NØÛÛœİ[˜[Y[˜[Y\Ë™š[\ŠOØÛÛœİ\]š›Ú[Š›Ûİ	Ø\ÜÙ]ËÜËXÛÛ\Û™[ËİŒIËŠNÚYŠY^\İÔŞ[˜ÊŠJ\™]\›ˆYNØÛÛœİ\™XYš[TŞ[˜ÊŠNÜ™]\›ˆ‹›[™İLŸ‹Ôİš[™Ê	Ø\ØÚZIË
+HOOIÔ’Q‘‰ß‹Ôİš[™Ê	Ø\ØÚZIËLŠHOOIÕÑP”	ßJNÂ˜ÚXÚÊ	Óš[™HØØ[Z[\ˆÛÛ\Û™[ÙX”š[\È\™H˜[Y	ËZ[˜[Y›[™İ[˜[Yš›Ú[Š	Ë	Ê_	Ø[š[™H˜[Y	ÊNÂ™[˜İ[ÛˆØ[Ê\Š^Ü™]\›ˆ™XY\”Ş[˜Ê\‹İÚ]š[U\\ÎY_JK™›]X\
+OO™Kš\Ñ\™XİÜJ
+OİØ[Ê]š›Ú[Š\‹K›˜[YJJN–Ü]š›Ú[Š\‹K›˜[YJWJ_B˜ÛÛœİ[[XYÙ\ÏVË‹‹Ø[Ê]š›Ú[Š›Ûİ	Ø\ÜÙ]ËÛYYXKİŒ‰ÊJK‹‹Ø[Ê]š›Ú[Š›Ûİ	Ø\ÜÙ]ËÜËXÛÛ\Û™[ËİŒIÊJWK™š[\ŠO™‹™[™ÕÚ]
+	ËÙXœ	ÊJNØÛÛœİ[XYÙR\Ú\Ï^ßNØÛÛœİ[˜[Y[XYÙ\ÏV×NÙ›ÜŠÛÛœİˆÙˆ[[XYÙ\Ê^ØÛÛœİ\™XYš[TŞ[˜ÊŠNÚYŠ‹›[™İLŸ‹Ôİš[™Ê	Ø\ØÚZIË
+HOOIÔ’Q‘‰ß‹Ôİš[™Ê	Ø\ØÚZIËLŠHOOIÕÑP”	ÊZ[˜[Y[XYÙ\Ëœ\Ú
+ŠNØÛÛœİXÜ™X]R\Ú
+	ÜÚLM‰ÊK\]JŠK™YÙ\İ
+	Ú^	ÊNÊ[XYÙR\Ú\ÖÚOÏÏV×JKœ\Ú
+Š_XÛÛœİ\XØ]R[XYÙ\ÏSØš™Xİ˜[Y\Ê[XYÙR\Ú\ÊK™š[\ŠOO˜K›[™İŒJNØÚXÚÊ	Ğ[ØØ[ÙX”YYXH\È˜[Y[™]K][š\]YIË[[XYÙ\Ë›[™İOOMM	‰ˆZ[˜[Y[XYÙ\Ë›[™İ	‰ˆY\XØ]R[XYÙ\Ë›[™İ	Ø[[XYÙ\Ë›[™İHš[\ÎÈ	Ú[˜[Y[XYÙ\Ë›[™İH[˜[YÈ	Ù\XØ]R[XYÙ\Ë›[™İH\XØ]HÜ›İ\Ø
+NÂ˜ÛÛœİ™\İ[^ØÚXÚÜË\ÜÙY˜ÚXÚÜË™š[\ŠOœ\ÜÊK›[™İ˜Z[Y˜ÚXÚÜË™š[\ŠOˆ^œ\ÜÊK›[™İNØÛÛœÛÛK›ÙÊ	ÔÕUPÈPHÕSSPT–IË”ÓÓ‹œİš[™ÚYJ™\İ[[ŠJNÚYŠ™\İ[™˜Z[Y
+\›ØÙ\ÜË™^]ÛÙOLNÂ
