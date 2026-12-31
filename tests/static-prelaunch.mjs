@@ -1,36 +1,73 @@
-²×hº×.¶Ø^•«-ãM4¡þöóFòµëÝOOM‰‰ˆY\XØ]\Ë›[™Ý	‰ˆXXœÙ[›[™Ý	ÓØš™XÝšÙ^\ÊØ]ÊK›[™ÝHØ]YÛÜšY\ÎÈ	ÓØš™XÝšÙ^\Ê\Ý
-K›[™ÝH\Ý[˜][ÛœÎÈ	Ù\XØ]\Ë›[™ÝH\XØ]\ÎÈ	ØXœÙ[›[™ÝHZ\ÜÚ[™Ø
-NÂ˜ÛÛœÝYÚ][[Øš™XÝ
-\	ÑQÒUSÓÔSÓ—Ô“Ñ’STÉÊNØÛÛœÝÛÝ[ÏSØš™XÝ˜[Y\ÊYÚ][
-K›X\
-Ož›[™Ý
-NØÚXÚÊ	ÔÚ^YÚ][Ø]YÛÜšY\ÈÛÛZ[ˆÙ[™H›Ùš[\ÈXXÚ	ËØš™XÝšÙ^\ÊYÚ][
-K›[™ÝOOM‰‰˜ÛÝ[Ë™]™\žJO›OOLLŠK	ÓØš™XÝšÙ^\ÊYÚ][
-K›[™ÝHØ]YÛÜšY\ÎÈ	ØÛÝ[Ëœ™YXÙJ
-KŠOO˜JØ‹
-_H›Ùš[\Ø
-NÂ˜ÚXÚÊ	Ô™]\™Y\˜Ú\ÙH[™[™[ÜžH\ØÛZ[Y\œÈ\™HXœÙ[	ËKÜ[›š[™È›Ùš[\ÈÛ›_›È]™HÙ™™\œßšXÙ\ËÝØÚßÛÙH[]™\ž_›Ý]˜Z[X›H›Üˆ\˜Ú\ÙKÚK\Ý
-[
-Ø\
-K	Û›ÈYØXÞH\ØÛZ[Y\ˆÛÜIÊNÂ˜ÛÛœÝX™[Ï[Øš™XÝ
-\	Ð”S‘ÓP‘SÉÊKX\šÜÏ[Øš™XÝ
-\	Ð”S‘ÓSÓ“ÑÔSTÉÊKÙ]Ï[Øš™XÝ
-\	ÑQÒUSÐ”S‘ÉÊNØÛÛœÝZ\ÜÚ[™Ðœ˜[™ÏVË‹‹›™]ÈÙ]
-Øš™XÝ˜[Y\ÊÙ]ÊK™›]
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-JWK™š[\ŠÏOˆ[X™[ÖÚ×_[X\šÜÖÚ×JNØÚXÚÊ	Ð[YÚ][]›Ü›HX\šÜÈ]™HØØ[[Û›ÙÜ˜[\È[™X™[ÉË[Z\ÜÚ[™Ðœ˜[™Ë›[™ÝZ\ÜÚ[™Ðœ˜[™Ëš›Ú[Š	Ë	Ê_	Ø[]›Ü›H˜[Y\ÈX\Y	ÊNÂ˜ÛÛœÝXÝ]™OVÚ[\ÜÜ×Kš›Ú[Š	×‰ÊNØÛÛœÝÝ[šÜÏXXÝ]™K›X]Ú
-ÚÏÎ—×Ö×—È‰Ï—JËÙÊ_×NØÛÛœÝ˜YZÝ[šÜË™š[\ŠO‹Ú[XYÙ\×ŠÎœ^[ß[œÜ\Ú
-_ÝØÚ×˜YØ™_\ÜÙ]×˜YØ™_[XYÙ\×˜YØ™KÚK\Ý
-
-JNÂ˜ÚXÚÊ	Ó›È\™\\H[XYÙHÝ[šÜÈÜˆYØ™H[XYÙHÛÝ\˜Ù\ÉËX˜Y›[™Ý˜Yš›Ú[Š	Ë	Ê_	Ø[[XYÙ\ÈÙ[‹ZÜÝY	ÊNÂ˜ÛÛœÝ˜[Y\ÏVÉÌWØÜWÜ›ØÙ\ÜÛÜ‹ÙXœ	Ë	Ì—ÙÜ˜\XÜ×ØØ\™ÙXœ	Ë	Ì×Û[Ý\˜›Ø\™ÙXœ	Ë	ÌÛY[[ÜžWÜ˜[KÙXœ	Ë	ÌWÜÝÜ˜YÙWÜÜÙÚÙXœ	Ë	Ì—ÜÝÙ\—ÜÝ\KÙXœ	Ë	Ì×ØÜWØÛÛÛ[™ËÙXœ	Ë	ÌÜ×ØØ\ÙKÙXœ	Ë	ÌWØØ\ÙWÙ˜[œËÙXœ	×NØÛÛœÝ[˜[Y[˜[Y\Ë™š[\ŠOžØÛÛœÝ\]š›Ú[Š›ÛÝ	Ø\ÜÙ]ËÜËXÛÛ\Û™[ËÝŒIËŠNÚYŠY^\ÝÔÞ[˜ÊŠJ\™]\›ˆYNØÛÛœÝ\™XYš[TÞ[˜ÊŠNÜ™]\›ˆ‹›[™ÝLŸ‹ÔÝš[™Ê	Ø\ØÚZIË
-HOOIÔ’Q‘‰ß‹ÔÝš[™Ê	Ø\ØÚZIËLŠHOOIÕÑP”	ßJNÂ˜ÚXÚÊ	Óš[™HØØ[Z[\ˆÛÛ\Û™[ÙX”š[\È\™H˜[Y	ËZ[˜[Y›[™Ý[˜[Yš›Ú[Š	Ë	Ê_	Ø[š[™H˜[Y	ÊNÂ™[˜Ý[ÛˆØ[Ê\Š^Ü™]\›ˆ™XY\”Þ[˜Ê\‹ÝÚ]š[U\\ÎY_JK™›]X\
-OO™Kš\Ñ\™XÝÜžJ
-OÝØ[Ê]š›Ú[Š\‹K›˜[YJJN–Ü]š›Ú[Š\‹K›˜[YJWJ_B˜ÛÛœÝ[[XYÙ\ÏVË‹‹Ø[Ê]š›Ú[Š›ÛÝ	Ø\ÜÙ]ËÛYYXKÝŒ‰ÊJK‹‹Ø[Ê]š›Ú[Š›ÛÝ	Ø\ÜÙ]ËÜËXÛÛ\Û™[ËÝŒIÊJWK™š[\ŠO™‹™[™ÕÚ]
-	ËÙXœ	ÊJNØÛÛœÝ[XYÙR\Ú\Ï^ßNØÛÛœÝ[˜[Y[XYÙ\ÏV×NÙ›ÜŠÛÛœÝˆÙˆ[[XYÙ\Ê^ØÛÛœÝ\™XYš[TÞ[˜ÊŠNÚYŠ‹›[™ÝLŸ‹ÔÝš[™Ê	Ø\ØÚZIË
-HOOIÔ’Q‘‰ß‹ÔÝš[™Ê	Ø\ØÚZIËLŠHOOIÕÑP”	ÊZ[˜[Y[XYÙ\Ëœ\Ú
-ŠNØÛÛœÝXÜ™X]R\Ú
-	ÜÚLM‰ÊK\]JŠK™YÙ\Ý
-	Ú^	ÊNÊ[XYÙR\Ú\ÖÚOÏÏV×JKœ\Ú
-Š_XÛÛœÝ\XØ]R[XYÙ\ÏSØš™XÝ˜[Y\Ê[XYÙR\Ú\ÊK™š[\ŠOO˜K›[™ÝŒJNØÚXÚÊ	Ð[ØØ[ÙX”YYXH\È˜[Y[™ž]K][š\]YIË[[XYÙ\Ë›[™ÝOOMM	‰ˆZ[˜[Y[XYÙ\Ë›[™Ý	‰ˆY\XØ]R[XYÙ\Ë›[™Ý	Ø[[XYÙ\Ë›[™ÝHš[\ÎÈ	Ú[˜[Y[XYÙ\Ë›[™ÝH[˜[YÈ	Ù\XØ]R[XYÙ\Ë›[™ÝH\XØ]HÜ›Ý\Ø
-NÂ˜ÛÛœÝ™\Ý[^ØÚXÚÜË\ÜÙY˜ÚXÚÜË™š[\ŠOžœ\ÜÊK›[™Ý˜Z[Y˜ÚXÚÜË™š[\ŠOˆ^œ\ÜÊK›[™ÝNØÛÛœÛÛK›ÙÊ	ÔÕUPÈPHÕSSPT–IË”ÓÓ‹œÝš[™ÚYžJ™\Ý[[ŠJNÚYŠ™\Ý[™˜Z[Y
-\›ØÙ\ÜË™^]ÛÙOLNÂ
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const htmlPath = path.join(ROOT, 'index.html');
+const html = readFileSync(htmlPath, 'utf8');
+const checks = [];
+const check = (name, pass, detail='') => {
+  checks.push({name, pass:Boolean(pass), detail});
+  console.log(`${pass?'PASS':'FAIL'}  ${name}${detail ? ' â€” '+detail : ''}`);
+};
+
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(([, attrs, body]) => !/\bsrc\s*=/.test(attrs) && !/type\s*=\s*["'](?:application\/(?:ld\+)?json|application\/json)["']/i.test(attrs) && body.trim());
+let syntaxErrors = [];
+scripts.forEach(([, , body], index) => {
+  try { new vm.Script(body, { filename:`index.html:inline-script-${index+1}.js` }); }
+  catch (error) { syntaxErrors.push({index:index+1,message:error.message}); }
+});
+check('Inline JavaScript blocks compile', scripts.length>0 && syntaxErrors.length===0, `${scripts.length} block(s); ${syntaxErrors.length} syntax error(s)`);
+
+const refs = [...new Set([...html.matchAll(/(?:src|href)\s*=\s*["'](\/?assets\/[^"'?#]+)["']/gi)].map(m=>m[1]))];
+const missing = refs.filter(ref => {
+  const file = path.resolve(ROOT, ref.replace(/^\//,''));
+  return !file.startsWith(ROOT+path.sep) || !existsSync(file) || !statSync(file).isFile();
+});
+check('Referenced local assets exist', missing.length===0, `${refs.length} reference(s); missing: ${missing.join(', ')||'none'}`);
+
+const componentDir = path.join(ROOT,'assets/pc-components');
+const webps = ['01_cpu_processor.webp','02_graphics_card.webp','03_motherboard.webp','04_memory_ram.webp','05_storage_ssd_hdd.webp','06_power_supply.webp','07_cpu_cooling.webp','08_pc_case.webp','09_case_fans.webp'];
+const badWebp = webps.filter(name=>{
+  const file=path.join(componentDir,name);
+  if(!existsSync(file)) return true;
+  const b=readFileSync(file);
+  return b.length<12 || b.toString('ascii',0,4)!=='RIFF' || b.toString('ascii',8,12)!=='WEBP';
+});
+check('Nine local PC component assets have valid WebP signatures', badWebp.length===0, badWebp.join(', ')||'all nine valid');
+
+const digitalBlock = html.slice(html.indexOf('const DIGITAL_OPTION_PROFILES = {'), html.indexOf('\n};', html.indexOf('const DIGITAL_OPTION_PROFILES = {')) + 3);
+const digitalCounts = [...digitalBlock.matchAll(/digitalEntry\(/g)].length;
+const categoryCounts = [...digitalBlock.matchAll(/"([^"]+)": \[/g)].map((match, index, all) => {
+  const start = match.index + match[0].length;
+  const end = all[index+1]?.index ?? digitalBlock.indexOf('\n};', start);
+  return {name:match[1], count:[...digitalBlock.slice(start,end).matchAll(/digitalEntry\(/g)].length};
+});
+check('Digital Library has at least 15 entries in every category', categoryCounts.length===6 && categoryCounts.every(x=>x.count>=15), categoryCounts.map(x=>x.name+': '+x.count).join('; '));
+check('Digital Library uses a fixed split-view dialog', html.includes('digital-detail-pane') && html.includes('digital-dialog-content') && html.includes('position:fixed!important'), 'separate format index and persistent detail pane');
+check('Digital Library option selection does not trigger page scrolling', !html.includes("digital-options-panel')?.scrollIntoView") && !html.includes("digital-option-detail').scrollIntoView"), 'no forced scroll on category or option selection');
+const detailStart = html.indexOf('function digitalOptionDetailMarkup(');
+const detailEnd = html.indexOf('\nfunction renderDigitalOptions(', detailStart);
+const detailFn = detailStart >= 0 && detailEnd > detailStart ? html.slice(detailStart, detailEnd) : '';
+let detailMarkup = '';
+let detailError = '';
+try {
+  const sandbox = { escapeHTML: value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])) };
+  vm.runInNewContext(detailFn + '\ndetailMarkup = digitalOptionDetailMarkup("Digital Games & Editions", {title:"Grand Theft Auto V â€” Editions",tag:"GAME EDITION",detail:"Compare editions",examples:"GTA V base game; Premium Edition; Expanded & Enhanced release",what:"Compare game editions."});', sandbox);
+  detailMarkup = sandbox.detailMarkup;
+} catch(error) { detailError = error.message; }
+check('Digital detail renderer accepts catalogue example strings', Boolean(detailMarkup) && detailMarkup.includes('GTA V base game') && detailMarkup.includes('Expanded &amp; Enhanced release'), detailError || 'string examples safely converted to list items');
+const digitalRenderFn = html.slice(html.indexOf('function renderDigitalOptions('), html.indexOf('function closeDigitalOptions(', html.indexOf('function renderDigitalOptions(')));
+check('Digital Library uses a native accessible dialog', html.includes('<dialog class="digital-options-panel" id="digital-options-panel"') && digitalRenderFn.includes('panel.showModal()') && html.includes('function closeDigitalOptions()') && html.slice(html.indexOf('function closeDigitalOptions()'),html.indexOf('function openCategory(',html.indexOf('function closeDigitalOptions()'))).includes('panel.close()'), 'native dialog with browser-managed focus and Escape handling');
+check('Digital Library renders dialog content before opening', digitalRenderFn.indexOf('panel.innerHTML =') >= 0 && digitalRenderFn.indexOf('panel.innerHTML =') < digitalRenderFn.indexOf('panel.showModal()'), 'content is built before showModal');
+check('Digital Library hero and category cards use the rebuilt layout', html.includes('digital-hero-art') && html.includes('digital-hero-stats') && html.includes('digital-platform-chip') && html.includes('digital-card-media'), 'hero visual, data summary, platform chips and category-specific imagery');
+check('Digital Library has responsive modal and category layouts', html.includes('grid-template-columns:minmax(290px,.78fr)') && html.includes('@media(max-width:680px)') && html.includes('height:min(820px,calc(100dvh - 52px))'), 'bounded native dialog with mobile layout');
+check('Digital Library contains no purchase availability disclaimer', !/not available for purchase|planning profiles only|no live offers|no prices|not for sale/i.test(html), 'no unwanted purchase or inventory disclaimer');
+check('Digital Library dialog has explicit dark-mode contrast tokens', html.includes('digital-library-dark-dialog') && html.includes('html[data-theme="dark"] #view-digital .digital-dialog-head') && html.includes('html[data-theme="dark"] #view-digital .digital-dialog-foot'), 'dark modal header, option list, detail pane and footer receive dedicated contrast styles');
+
+
+const result = { startedAt:new Date().toISOString(), scriptBlocks:scripts.length, localAssetReferences:refs.length, checks, passed:checks.filter(x=>x.pass).length, failed:checks.filter(x=>!x.pass).length };
+console.log('STATIC QA SUMMARY',JSON.stringify(result,null,2));
+if(result.failed) process.exitCode=1;
