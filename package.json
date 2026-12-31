@@ -4,9 +4,10 @@
   "private": true,
   "description": "GameZone static discovery and planning website with a pre-launch QA suite.",
   "scripts": {
-    "test": "npm run qa:static && npm run qa:stage6",
+    "test": "npm run qa:static && npm run qa:stage6 && npm run qa:fullsite",
     "qa:stage6": "node tests/stage6-prelaunch.mjs",
-    "qa:static": "node tests/static-prelaunch.mjs"
+    "qa:static": "node tests/static-prelaunch.mjs",
+    "qa:fullsite": "node tests/fullsite-stability-audit.mjs"
   },
   "devDependencies": {
     "axe-core": "4.10.3",
